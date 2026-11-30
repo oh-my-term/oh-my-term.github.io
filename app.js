@@ -1,5 +1,5 @@
 /* oh-my-term landing — page-level interactions
-   nav state, scroll reveal, bilingual toggle, hero typing.
+   nav state, scroll reveal, language and theme toggles.
    The phone demo (real Soft Keyboard v3) lives in demo-phone.js and runs
    inside the demo-phone.html iframe. */
 (function () {
@@ -35,6 +35,17 @@
 
   /* ---------- language toggle ---------- */
   var langToggle = document.getElementById('langToggle');
+  var themeToggle = document.getElementById('themeToggle');
+  var burger = document.getElementById('navBurger');
+
+  function updateControlLabels(lang) {
+    var zh = lang === 'zh';
+    if (langToggle) langToggle.setAttribute('aria-label', zh ? '切换到英文' : 'Switch to Chinese');
+    if (themeToggle) themeToggle.setAttribute('aria-label', zh ? '切换深色或浅色主题' : 'Toggle light or dark theme');
+    if (burger) burger.setAttribute('aria-label', zh ? '菜单' : 'Menu');
+  }
+
+  updateControlLabels(document.documentElement.lang);
   if (langToggle) {
     langToggle.addEventListener('click', function () {
       var root = document.documentElement;
@@ -43,7 +54,7 @@
       root.classList.add('lang-' + next);
       root.lang = next;
       try { localStorage.setItem('omt-lang', next); } catch (e) {}
-      var root = document.documentElement;
+      updateControlLabels(next);
       document.title = (next === 'zh'
         ? root.getAttribute('data-title-zh')
         : root.getAttribute('data-title-en')) || document.title;
@@ -55,7 +66,6 @@
   }
 
   /* ---------- theme toggle (light/dark; set pre-paint by the inline head script) ---------- */
-  var themeToggle = document.getElementById('themeToggle');
   function applyThemeSideEffects(t) {
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', t === 'light' ? '#f6f7f5' : '#08090d');
@@ -78,7 +88,6 @@
   applyThemeSideEffects(document.documentElement.getAttribute('data-theme') || 'dark');
 
   /* ---------- mobile nav burger ---------- */
-  var burger = document.getElementById('navBurger');
   var navLinks = document.querySelector('.nav-links');
   if (burger && navLinks) {
     burger.addEventListener('click', function () {
@@ -98,69 +107,10 @@
       }
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 860) {
+      if (window.innerWidth > 960) {
         navLinks.classList.remove('open');
         burger.setAttribute('aria-expanded', 'false');
       }
     });
-  }
-
-  /* ---------- desk: Terminal / Files view switch ---------- */
-  var termBtn = document.getElementById('deskViewTerm');
-  var filesBtn = document.getElementById('deskViewFiles');
-  var filesPane = document.querySelector('.desk-files');
-  var deskTui = document.querySelector('.desk-main .tui');
-  if (termBtn && filesBtn && filesPane && deskTui) {
-    var setView = function (files) {
-      termBtn.classList.toggle('primary', !files);
-      filesBtn.classList.toggle('primary', files);
-      filesPane.hidden = !files;
-      deskTui.style.display = files ? 'none' : '';
-    };
-    termBtn.addEventListener('click', function (ev) { ev.stopPropagation(); setView(false); });
-    filesBtn.addEventListener('click', function (ev) { ev.stopPropagation(); setView(true); });
-  }
-
-  /* ---------- hero visual: click a device to bring it in front;
-     the phone side switches back via demo-phone.js (same-origin) ---------- */
-  var heroVisual = document.querySelector('.hero-visual');
-  var desk = document.querySelector('.desk');
-  if (heroVisual && desk) {
-    desk.addEventListener('click', function () { heroVisual.dataset.front = 'desk'; });
-  }
-
-  /* ---------- desk sidebar: Sessions / Devices tabs ---------- */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.desk-tab[data-pane]'));
-  var panes = Array.prototype.slice.call(document.querySelectorAll('.side-pane[data-pane-body]'));
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function (ev) {
-      ev.stopPropagation(); /* don't trigger the desk click-to-front */
-      tabs.forEach(function (t2) { t2.classList.toggle('on', t2 === tab); });
-      panes.forEach(function (p) {
-        p.hidden = p.getAttribute('data-pane-body') !== tab.getAttribute('data-pane');
-      });
-    });
-  });
-
-  /* ---------- hero typing ---------- */
-  function typeInto(el, text, speed, startDelay) {
-    if (!el) return;
-    if (reduceMotion) { el.textContent = text; return; }
-    var i = 0;
-    setTimeout(function step() {
-      if (el._cancelled) return;
-      el.textContent = text.slice(0, ++i);
-      if (i < text.length) setTimeout(step, speed + Math.random() * 55);
-    }, startDelay);
-  }
-
-  var startTyping = function () {
-    typeInto(document.getElementById('heroType'), 'refactor the auth module to use middleware', 42, 900);
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', startTyping);
-  } else {
-    startTyping();
   }
 })();

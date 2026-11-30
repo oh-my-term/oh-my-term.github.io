@@ -261,18 +261,6 @@
     };
   }
 
-  /* clicking any non-keyboard part of the phone brings it back in front */
-  var phoneRoot = document.querySelector('.phone');
-  if (phoneRoot) {
-    phoneRoot.addEventListener('click', function (e) {
-      if (e.target.closest('#softKeyboard')) return;
-      try {
-        var hv = window.parent.document.querySelector('.hero-visual');
-        if (hv) hv.dataset.front = 'phone';
-      } catch (err) {}
-    });
-  }
-
   /* hamburger: session drawer with Sessions/Devices tabs */
   var burger = document.querySelector('.ph-burger');
   var drawer = document.querySelector('.ph-drawer');

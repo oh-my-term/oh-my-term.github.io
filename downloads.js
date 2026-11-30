@@ -10,7 +10,6 @@
   var LS_KEY = 'omt-dl-src';
   var PROBE_TIMEOUT = 2500;
   var API_TIMEOUT = 4000;
-  var PLATFORM_KEY = { windows: 'windows-amd64', macos: 'macos-arm64', linux: 'linux-amd64' };
 
   var SOURCES = {
     github: {
@@ -23,11 +22,11 @@
     },
     gitee: {
       api: 'https://gitee.com/api/v5/repos/oh-my-term/' + REPO + '/releases/latest',
-      page: 'https://gitee.com/oh-my-term/' + REPO + '/releases/latest',
+      page: 'https://gitee.com/oh-my-term/' + REPO + '/releases',
       asset: function (tag, name) {
         return 'https://gitee.com/oh-my-term/' + REPO + '/releases/download/' + tag + '/' + name;
       },
-      probe: 'https://gitee.com/oh-my-term/' + REPO // TTFB signal; refined with the tag below
+      probe: 'https://gitee.com/oh-my-term/' + REPO + '/releases'
     }
   };
 
@@ -39,7 +38,7 @@
 
   var mode = 'auto';     // 'auto' | 'github' | 'gitee' (the chosen mode)
   var effective = null;  // what auto picked, null until the probe settles
-  var release = null;    // { tag, names: [asset filenames] }
+  var releases = {};    // latest metadata per mirror
   try {
     var saved = localStorage.getItem(LS_KEY);
     if (saved === 'github' || saved === 'gitee' || saved === 'auto') mode = saved;
@@ -58,40 +57,14 @@
     }).finally(function () { clearTimeout(timer); });
   }
 
-  // Resolve the latest release from whichever API answers first.
-  function resolveRelease() {
-    function one(id) {
-      return fetchJson(SOURCES[id].api, API_TIMEOUT).then(function (d) {
-        if (!d || !d.tag_name || !Array.isArray(d.assets) || !d.assets.length) throw new Error('bad payload');
-        return { tag: d.tag_name, names: d.assets.map(function (a) { return a.name; }) };
-      });
-    }
-    return new Promise(function (resolve, reject) {
-      var pending = 2, settled = false;
-      ['github', 'gitee'].forEach(function (id) {
-        one(id).then(function (r) {
-          if (!settled) { settled = true; resolve(r); }
-        }).catch(function () {
-          if (--pending === 0 && !settled) reject(new Error('both APIs failed'));
-        });
-      });
-    });
-  }
-
-  // Latency probe: resolve time of a no-cors GET (headers received), Infinity on timeout.
-  function probeUrl(id) {
-    if (id === 'gitee' && release) {
-      return SOURCES.gitee.asset(release.tag, 'SHA256SUMS.txt');
-    }
-    return SOURCES[id].probe;
-  }
+  // Latency probe: time to response headers, Infinity on timeout.
   function probe(id) {
     var started = Date.now();
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, PROBE_TIMEOUT);
     var reqOpts = { mode: 'no-cors', cache: 'no-store' };
     if (ctl) reqOpts.signal = ctl.signal;
-    return fetch(probeUrl(id), reqOpts).then(function () {
+    return fetch(SOURCES[id].probe, reqOpts).then(function () {
       clearTimeout(timer);
       return Date.now() - started;
     }).catch(function () {
@@ -100,8 +73,7 @@
     });
   }
 
-  function assetName(names, plat) {
-    var key = PLATFORM_KEY[plat];
+  function assetName(names, key) {
     for (var i = 0; i < names.length; i++) {
       if (names[i].indexOf('omtn-desktop-' + key + '-') === 0) return names[i];
     }
@@ -129,6 +101,7 @@
       b.classList.toggle('on', b.getAttribute('data-src') === mode);
     });
     var src = currentSource();
+    var release = releases[src];
     Array.prototype.forEach.call(document.querySelectorAll('[data-dl]'), function (a) {
       var name = release ? assetName(release.names, a.getAttribute('data-dl')) : null;
       a.setAttribute('href', name ? SOURCES[src].asset(release.tag, name) : SOURCES[src].page);
@@ -136,9 +109,9 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-dl-page]'), function (a) {
       a.setAttribute('href', SOURCES[src].page);
     });
-    if (release && verEl) {
-      verEl.textContent = release.tag;
-      verEl.hidden = false;
+    if (verEl) {
+      verEl.textContent = release ? release.tag : '';
+      verEl.hidden = !release;
     }
   }
 
@@ -177,10 +150,13 @@
   });
 
   apply();
-  resolveRelease().then(function (r) {
-    release = r;
-    apply();
-  }).catch(function () { /* keep the release-page fallback links */ });
+  Object.keys(SOURCES).forEach(function (id) {
+    fetchJson(SOURCES[id].api, API_TIMEOUT).then(function (data) {
+      if (!data || !data.tag_name || !Array.isArray(data.assets) || !data.assets.length) return;
+      releases[id] = { tag: data.tag_name, names: data.assets.map(function (asset) { return asset.name; }) };
+      apply();
+    }).catch(function () { /* keep this mirror's release-page links */ });
+  });
   if (mode === 'auto') {
     autoPick();
   } else if (mode === 'gitee') {
@@ -200,10 +176,11 @@
   var detectZh = document.getElementById('dlDetectZh');
   var detectEn = document.getElementById('dlDetectEn');
   var OS_LABEL = { windows: 'Windows', macos: 'macOS', linux: 'Linux', android: 'Android', ios: 'iOS' };
-  // the release repo ships amd64 for windows/linux and arm64 for macOS today
   function hasBuild(os, arch) {
     if (!arch) return true;
     if (os === 'macos') return arch === 'arm64';
+    if (os === 'linux') return arch === 'arm64' || arch === 'x86_64';
+    if (os === 'android' || os === 'ios') return true;
     return arch === 'x86_64';
   }
 
@@ -218,9 +195,19 @@
     });
   }
 
+  var desktopRequested = new URLSearchParams(window.location.search).get('platform') === 'desktop';
+  var selectedByUser = false;
+  function selectDetected(os) {
+    if (selectedByUser) return;
+    var mobile = os === 'ios' || os === 'android';
+    select(!os || (desktopRequested && mobile) ? 'windows' : os);
+  }
+
   tabs.addEventListener('click', function (ev) {
     var b = ev.target.closest('.dl-tab');
-    if (b) select(b.getAttribute('data-tab'));
+    if (!b) return;
+    selectedByUser = true;
+    select(b.getAttribute('data-tab'));
   });
 
   function showDetect(os, arch) {
@@ -246,7 +233,7 @@
   if (/arm64|aarch64/i.test(ua)) arch = 'arm64';
   else if (/x86_64|amd64|WOW64|Win64/i.test(ua)) arch = 'x86_64';
 
-  select(os || 'windows');
+  selectDetected(os);
   showDetect(os, arch);
 
   // macOS UA strings are frozen at "Intel" even on Apple Silicon; UA-CH
@@ -257,7 +244,7 @@
       var a = d.architecture === 'arm' ? 'arm64' : (d.architecture === 'x86' ? 'x86_64' : d.architecture);
       var p = (d.platform || '').toLowerCase();
       var o = p.indexOf('mac') !== -1 ? 'macos' : (p.indexOf('windows') !== -1 ? 'windows' : (p.indexOf('linux') !== -1 ? 'linux' : os));
-      if (o) { os = o; select(o); }
+      if (o) { os = o; selectDetected(o); }
       arch = a;
       showDetect(os, arch);
     }).catch(function () {});

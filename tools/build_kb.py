@@ -81,7 +81,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--omta', required=True, help='path to omta web/src')
     ap.add_argument('--inject', action='store_true',
-                    help='re-inject the DOM fragment into demo-phone.html and og.html')
+                    help='re-inject the DOM fragment into demo-phone.html')
     args = ap.parse_args()
     src = pathlib.Path(args.omta).expanduser()
 
@@ -128,8 +128,7 @@ def main():
 
     # --- reinjection ---
     if args.inject:
-        for name in ('demo-phone.html', 'og.html'):
-            inject_markers(HERE / name, dom)
+        inject_markers(HERE / 'demo-phone.html', dom)
 
 
 if __name__ == '__main__':

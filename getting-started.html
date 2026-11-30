@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#08090d">
 <link rel="icon" type="image/svg+xml" href="favicon.ico">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=36a09ad2d2">
 <script>
 (function () {
   var t = null;
@@ -51,11 +51,11 @@
       <span class="brand-name">oh-my-term</span>
     </a>
     <nav class="nav-links">
-      <a href="getting-started.html" aria-current="page"><span class="l-zh">开始使用</span><span class="l-en">Get started</span></a>
-      <a href="docs.html"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+      <a class="nav-start nav-cta" href="getting-started.html" aria-current="page"><span class="l-zh">开始使用</span><span class="l-en">Get started</span></a>
       <a href="index.html#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
-      <a href="index.html#security"><span class="l-zh">安全</span><span class="l-en">Security</span></a>
+      <a href="docs.html"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
       <a href="index.html#deploy"><span class="l-zh">部署</span><span class="l-en">Deploy</span></a>
+      <a href="pricing.html"><span class="l-zh">价格</span><span class="l-en">Pricing</span></a>
       <a href="#download"><span class="l-zh">下载</span><span class="l-en">Download</span></a>
     </nav>
     <div class="nav-actions">
@@ -64,7 +64,7 @@
       <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">
         <span class="l-zh">EN</span><span class="l-en">中文</span>
       </button>
-      <a class="btn btn-primary btn-sm" href="getting-started.html" aria-current="page"><span class="l-zh">开始使用</span><span class="l-en">Get started</span></a>
+      <a class="btn btn-sm nav-cta" href="getting-started.html" aria-current="page"><span class="l-zh">开始使用</span><span class="l-en">Get started</span></a>
       <a class="btn btn-ghost btn-sm" href="https://github.com/oh-my-term" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         GitHub
@@ -82,8 +82,8 @@
       <span class="l-en">Three steps to your own AI terminal</span>
     </h1>
     <p class="sec-sub reveal d2">
-      <span class="l-zh">准备一个 omts 服务端（自建，或先用官方免费版）→ 安装客户端 → 添加设备。</span>
-      <span class="l-en">Get an omts server (self-hosted, or the free tier) → install the client → add a machine.</span>
+      <span class="l-zh">选择自建或官方免费的 omts 服务端，安装客户端，再添加设备。</span>
+      <span class="l-en">Choose a self-hosted omts server or the free public instance, install the client, then add a machine.</span>
     </p>
   </div>
 </section>
@@ -95,16 +95,16 @@
 
     <div class="gs-grid">
       <article class="gs-card reveal">
-        <div class="gs-card-head"><span class="gs-badge">Free · P2P only</span></div>
+        <div class="gs-card-head"><span class="gs-badge"><span class="l-zh">免费 · 仅 P2P 直连</span><span class="l-en">Free · P2P only</span></span></div>
         <h3><span class="l-zh">官方免费 omts</span><span class="l-en">Official free omts</span></h3>
-        <p><span class="l-zh">零部署直接用，实例部署在美国：只支持设备与客户端之间的 P2P 直连，不含中继转发——网络条件差时无法回落。客户端 Server 栏填：</span><span class="l-en">Zero setup, hosted in the US: devices and clients connect peer-to-peer only. No relay forwarding, so weak networks have no fallback. Set it as the Server in the client:</span></p>
+        <p><span class="l-zh">零部署直接用，实例部署在美国：只支持设备与客户端之间的 P2P 直连，不含中继转发——网络条件差时无法回落。客户端 Server 栏填：</span><span class="l-en">Zero setup, hosted in the US: devices and clients connect peer to peer (P2P) only. No relay forwarding, so weak networks have no fallback. Set it as the Server in the client:</span></p>
         <p class="gs-addr-row"><code class="gs-addr">https://public-us.ohmyterm.com</code></p>
       </article>
       <article class="gs-card gs-rec reveal d1">
-        <div class="gs-card-head"><span class="gs-badge gs-badge-amber">Recommended</span></div>
+        <div class="gs-card-head"><span class="gs-badge gs-badge-amber"><span class="l-zh">推荐</span><span class="l-en">Recommended</span></span></div>
         <h3><span class="l-zh">自建 omts（推荐）</span><span class="l-en">Self-host omts (recommended)</span></h3>
         <a class="gs-dl" href="docs/omts.html"><span class="l-zh">完整部署文档 →</span><span class="l-en">Full deploy guide →</span></a>
-        <p><span class="l-zh">数据完全在自己手里，解锁中继回退（弱网也能连）、企业登录与多节点扩容。分单机和集群两种形态，见下。</span><span class="l-en">Your data stays yours. Unlocks the relay fallback for weak networks, enterprise sign-in, and multi-node scaling. Single-node or cluster, below.</span></p>
+        <p><span class="l-zh">自己管理服务端与数据，可以按需要开启加密中继、配置第三方登录或部署多节点。</span><span class="l-en">Manage the server and data yourself. Enable encrypted relay, configure third-party sign-in, or deploy multiple nodes as needed.</span></p>
       </article>
     </div>
 
@@ -113,35 +113,31 @@
         <div class="dcard-head"><span class="dnum">01</span>
           <h3><span class="l-zh">单机部署</span><span class="l-en">Single node</span></h3>
         </div>
-        <p><span class="l-zh">一台 Linux 服务器：docker compose 拉起 omts + MySQL，nginx 做 TLS 反代公网入口。omts 只听 loopback，容器非 root、无 capability 运行。适合个人与小型团队。</span><span class="l-en">One Linux host: a docker compose file brings up omts + MySQL, with nginx in front as the TLS ingress. omts listens on loopback only; containers run non-root, no capabilities. For individuals and small teams.</span></p>
+        <p><span class="l-zh">在一台 Linux 服务器上用 Docker Compose 启动 omts 和 MySQL，由 nginx 处理 TLS。omts 只听 loopback，容器非 root、无 capability 运行。适合个人与小型团队。</span><span class="l-en">On one Linux host, run omts and MySQL with Docker Compose and use nginx to handle TLS. omts listens on loopback only; containers run non-root, no capabilities. For individuals and small teams.</span></p>
       </article>
       <article class="dcard reveal d1">
         <div class="dcard-head"><span class="dnum">02</span>
           <h3><span class="l-zh">集群部署（高可用）</span><span class="l-en">Cluster (high availability)</span></h3>
         </div>
-        <p><span class="l-zh">需要高可用时：云商 LB 挂多个 omts 实例，后端接高可用 MySQL（如 RDS）。节点无状态共享会话数据，滚动升级时在线任务不中断、客户端自动重连。</span><span class="l-en">For HA: put a cloud LB in front of several omts instances backed by a managed HA MySQL (e.g. RDS). Nodes are stateless and share session data — rolling upgrades keep live tasks attached while clients reconnect automatically.</span></p>
+        <p><span class="l-zh">需要高可用时：云商 LB 挂多个 omts 实例，后端接高可用 MySQL（如 RDS）。节点无状态共享会话数据，滚动升级时在线任务不中断、客户端自动重连。</span><span class="l-en">For HA: put a cloud LB in front of several omts instances backed by a managed HA MySQL (e.g. RDS). Nodes are stateless and share session data. During rolling upgrades, tasks continue on their hosts and clients reconnect automatically.</span></p>
       </article>
     </div>
 
-    <div class="dep-term reveal" aria-hidden="false">
-      <div class="dep-term-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span>your-agent@any-shell</span></div>
-      <pre><span class="t-faint"># <span class="l-zh">部署交给 agent：把这段贴给你的 Claude Code / Codex（推荐 docker 部署）</span><span class="l-en">hand it to your agent — paste this into Claude Code / Codex (docker is the recommended path)</span></span>
-<span class="l-zh">用 docker 在这台服务器上部署 omts（oh-my-term 服务端）：</span><span class="l-en">Deploy omts (the oh-my-term server) on this host with docker:</span>
-1. <span class="l-zh">docker 起 MySQL 8（数据落卷），创建 omts 数据库与用户</span><span class="l-en">Start MySQL 8 in docker (data on a volume), create the omts database and user</span>
-2. <span class="l-zh">从 github.com/oh-my-term/release-omts 取最新 omts 发行版，核对 SHA256SUMS</span><span class="l-en">Fetch the latest omts release from github.com/oh-my-term/release-omts and verify SHA256SUMS</span>
-3. <span class="l-zh">omts 以容器运行：非 root、只监听 127.0.0.1，数据库连接走环境变量注入</span><span class="l-en">Run omts in a container: non-root, listening on 127.0.0.1 only, DB injected via environment</span>
-4. <span class="l-zh">nginx 以 TLS 反代 443 到 omts</span><span class="l-en">Put nginx in front with TLS on :443, proxying to omts</span>
-5. <span class="l-zh">验证 </span><span class="l-en">Verify </span>https://&lt;my-domain&gt;/api/v1/version <span class="l-zh">返回 200</span><span class="l-en">returns 200</span>
-6. <span class="l-zh">放行 P2P STUN 端口（UDP 3478）：iptables 与云防火墙/安全组两层都要放</span><span class="l-en">Open the P2P STUN port (UDP 3478) in BOTH the host iptables and the cloud firewall / security group</span></pre>
+    <div class="dep-term reveal">
+      <div class="dep-term-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span class="l-zh">给 CLI 智能体的部署提示词</span><span class="l-en">Deployment prompt for CLI agents</span></div>
+      <pre><span class="l-zh">按下面的指南在这台 Linux 主机部署 omts。</span><span class="l-en">Deploy omts on this Linux host using the guide below.</span>
+https://ohmyterm.com/docs/omts.html#deploy
+
+<span class="l-zh">下载后校验发布文件，配置 MySQL 和 nginx。部署完成后，</span><span class="l-en">Verify the release download and configure MySQL and nginx.</span>
+<span class="l-zh">检查 /healthz 和 /api/v1/version，再用客户端验证登录和连接设备。</span><span class="l-en">Check /healthz and /api/v1/version, then verify sign-in and device connection from the client.</span></pre>
     </div>
-    <p class="gs-note reveal"><span class="l-zh">集群部署同理：把第 1 步换成托管高可用 MySQL，第 3 步在每台节点重复，入口换成云商 LB。详细 runbook 随发行版提供。注意：每个节点的 STUN 端口（UDP 3478）都要在云商防火墙/安全组放行，只改 iptables 不够。</span><span class="l-en">The cluster path is the same recipe: managed HA MySQL in step 1, repeat step 3 per node, and swap the ingress for your cloud LB. The detailed runbook ships with each release. Mind the STUN port (UDP 3478) per node: it must be open in the cloud firewall / security group too — iptables alone is not enough.</span></p>
   </div>
 </section>
 
 <!-- ============================== STEP 2: CLIENTS ============================== -->
 <section class="gs-sec" id="download">
   <div class="wrap">
-    <h2 class="gs-step reveal"><span class="gs-num">2</span><span class="l-zh">客户端：桌面直接下，移动端即将上架</span><span class="l-en">Clients: desktop today, mobile soon</span><span class="gs-ver" id="dlVer" hidden></span></h2>
+    <h2 class="gs-step reveal"><span class="gs-num">2</span><span class="l-zh">客户端下载</span><span class="l-en">Download the client</span><span class="gs-ver" id="dlVer" hidden></span></h2>
 
     <div class="src-bar reveal d1">
       <span class="src-label"><span class="l-zh">下载源</span><span class="l-en">Source</span></span>
@@ -166,51 +162,52 @@
       <div class="dl-pane" data-pane="windows" role="tabpanel">
         <div class="dl-desc">
           <h3>Windows</h3>
-          <p><span class="l-zh">x64（x86_64）构建，zip 压缩包，附 SHA-256 校验和。</span><span class="l-en">x86_64 build as a zip, with SHA-256 checksum.</span></p>
+          <p><span class="l-zh">x64（x86_64）构建，zip 压缩包，附 SHA-256 校验和。</span><span class="l-en">x64 (x86_64) build as a zip, with a SHA-256 checksum.</span></p>
         </div>
         <div class="dl-actions">
-          <a class="gs-dl-btn" data-dl="windows" href="https://github.com/oh-my-term/release-omtn/releases/latest"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 3v10.6l3.8-3.8 1.4 1.4-6.2 6.2-6.2-6.2 1.4-1.4 3.8 3.8V3h2ZM5 19h14v2H5v-2Z"/></svg><span class="l-zh">下载</span><span class="l-en">Download</span></a>
+          <a class="gs-dl-btn" data-dl="windows-amd64" href="https://github.com/oh-my-term/release-omtn/releases/latest"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 3v10.6l3.8-3.8 1.4 1.4-6.2 6.2-6.2-6.2 1.4-1.4 3.8 3.8V3h2ZM5 19h14v2H5v-2Z"/></svg><span class="l-zh">下载</span><span class="l-en">Download</span></a>
           <a class="gs-dl" data-dl-page href="https://github.com/oh-my-term/release-omtn/releases/latest" target="_blank" rel="noopener"><span class="l-zh">全部版本 ↗</span><span class="l-en">All releases ↗</span></a>
         </div>
       </div>
       <div class="dl-pane" data-pane="macos" role="tabpanel" hidden>
         <div class="dl-desc">
           <h3>macOS</h3>
-          <p><span class="l-zh">Apple Silicon（M 系列）构建，签名分发。</span><span class="l-en">Apple Silicon build, signed.</span></p>
+          <p><span class="l-zh">Apple Silicon（M 系列）构建，签名分发。</span><span class="l-en">Signed build for Apple Silicon (M series).</span></p>
         </div>
         <div class="dl-actions">
-          <a class="gs-dl-btn" data-dl="macos" href="https://github.com/oh-my-term/release-omtn/releases/latest"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 3v10.6l3.8-3.8 1.4 1.4-6.2 6.2-6.2-6.2 1.4-1.4 3.8 3.8V3h2ZM5 19h14v2H5v-2Z"/></svg><span class="l-zh">下载</span><span class="l-en">Download</span></a>
+          <a class="gs-dl-btn" data-dl="macos-arm64" href="https://github.com/oh-my-term/release-omtn/releases/latest"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 3v10.6l3.8-3.8 1.4 1.4-6.2 6.2-6.2-6.2 1.4-1.4 3.8 3.8V3h2ZM5 19h14v2H5v-2Z"/></svg><span class="l-zh">下载</span><span class="l-en">Download</span></a>
           <a class="gs-dl" data-dl-page href="https://github.com/oh-my-term/release-omtn/releases/latest" target="_blank" rel="noopener"><span class="l-zh">全部版本 ↗</span><span class="l-en">All releases ↗</span></a>
         </div>
       </div>
       <div class="dl-pane" data-pane="linux" role="tabpanel" hidden>
         <div class="dl-desc">
           <h3>Linux</h3>
-          <p><span class="l-zh">x64（x86_64）构建；omtc 设备端由客户端生成的安装命令自动部署。</span><span class="l-en">x86_64 build; the omtc agent installs via the command your client generates.</span></p>
+          <p><span class="l-zh">免费桌面版，提供 x64（x86_64）和 ARM64（AArch64）构建。</span><span class="l-en">Free desktop app for x64 (x86_64) and ARM64 (AArch64).</span></p>
         </div>
         <div class="dl-actions">
-          <a class="gs-dl-btn" data-dl="linux" href="https://github.com/oh-my-term/release-omtn/releases/latest"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 3v10.6l3.8-3.8 1.4 1.4-6.2 6.2-6.2-6.2 1.4-1.4 3.8 3.8V3h2ZM5 19h14v2H5v-2Z"/></svg><span class="l-zh">下载</span><span class="l-en">Download</span></a>
+          <a class="gs-dl-btn" data-dl="linux-amd64" href="https://github.com/oh-my-term/release-omtn/releases/latest"><span class="l-zh">下载 x64</span><span class="l-en">Download x64</span></a>
+          <a class="gs-dl-btn" data-dl="linux-arm64" href="https://github.com/oh-my-term/release-omtn/releases/latest"><span class="l-zh">下载 ARM64</span><span class="l-en">Download ARM64</span></a>
           <a class="gs-dl" data-dl-page href="https://github.com/oh-my-term/release-omtn/releases/latest" target="_blank" rel="noopener"><span class="l-zh">全部版本 ↗</span><span class="l-en">All releases ↗</span></a>
         </div>
       </div>
       <div class="dl-pane" data-pane="android" role="tabpanel" hidden>
         <div class="dl-desc">
           <h3>Google Play</h3>
-          <p><span class="l-zh">Android 客户端，含定制软键盘。</span><span class="l-en">The Android client, custom keyboard included.</span></p>
+          <p><span class="l-zh">Android 客户端正在提交 Google Play 审核。</span><span class="l-en">The Android app is being submitted for Google Play review.</span></p>
         </div>
-        <div class="dl-actions"><span class="gs-soon-tag"><span class="l-zh">即将上架</span><span class="l-en">Coming soon</span></span></div>
+        <div class="dl-actions"><a class="gs-dl" href="pricing.html"><span class="l-zh">查看价格与上架进度 ↗</span><span class="l-en">Pricing and availability ↗</span></a></div>
       </div>
       <div class="dl-pane" data-pane="ios" role="tabpanel" hidden>
         <div class="dl-desc">
           <h3>App Store</h3>
-          <p><span class="l-zh">iOS 客户端。</span><span class="l-en">The iOS client.</span></p>
+          <p><span class="l-zh">iPhone 和 iPad 客户端正在提交 App Store 审核。</span><span class="l-en">The iPhone and iPad app is being submitted for App Store review.</span></p>
         </div>
-        <div class="dl-actions"><span class="gs-soon-tag"><span class="l-zh">即将上架</span><span class="l-en">Coming soon</span></span></div>
+        <div class="dl-actions"><a class="gs-dl" href="pricing.html"><span class="l-zh">查看价格与上架进度 ↗</span><span class="l-en">Pricing and availability ↗</span></a></div>
       </div>
     </div>
 
 
-    <p class="gs-note reveal"><span class="l-zh">桌面产物在 GitHub 与 Gitee 镜像同步发布，文件名一致；下载后可用对应仓的 SHA256SUMS.txt 校验。</span><span class="l-en">Desktop artifacts ship to GitHub and the Gitee mirror in sync, with identical filenames; verify against the repo's SHA256SUMS.txt after download.</span></p>
+    <p class="gs-note reveal"><span class="l-zh">桌面版免费下载。GitHub Releases 和 Gitee 镜像都提供桌面安装包及 SHA256SUMS.txt 校验文件。</span><span class="l-en">The desktop app is free. GitHub Releases and the Gitee mirror carry desktop downloads and SHA256SUMS.txt checksum files.</span></p>
   </div>
 </section>
 
@@ -218,6 +215,10 @@
 <section class="gs-sec" id="pair">
   <div class="wrap">
     <h2 class="gs-step reveal"><span class="gs-num">3</span><span class="l-zh">添加设备，创建会话</span><span class="l-en">Add a machine, open a session</span></h2>
+    <p class="gs-note reveal">
+      <span class="l-zh">能通过 SSH 登录目标机器时，可以在桌面客户端的「添加机器」向导中选择 SSH 安装。也可以按下面的步骤手动添加。</span>
+      <span class="l-en">If you can reach the target over SSH, choose SSH install in the desktop app’s Add a machine wizard. You can also follow these steps to add it manually.</span>
+    </p>
     <div class="gs-pair reveal">
       <div class="gs-pair-item"><b>1</b><span class="l-zh">客户端里点「添加机器」：它生成一条安装命令（一次性令牌，1 小时有效），复制下来</span><span class="l-en">In the client, click "Add a machine": it generates an install command (one-time token, valid 1 hour) — copy it</span></div>
       <div class="gs-pair-item"><b>2</b><span class="l-zh">在要纳管的机器上执行这条命令完成注册；设备的 16 位指纹就在机器上：<code>~/.omt/bootstrap-commit</code>（或运行 <code>omtc init --bootstrap-only</code>）</span><span class="l-en">Run that command on the machine you want to manage; its 16-character fingerprint is on the machine: <code>~/.omt/bootstrap-commit</code> (or run <code>omtc init --bootstrap-only</code>)</span></div>
@@ -241,7 +242,7 @@ $ cat ~/.omt/bootstrap-commit
     <div class="foot-brand">
       <img class="brand-mark" src="logo-mark.png" alt="" aria-hidden="true">
       <span class="foot-name">oh-my-term</span>
-      <span class="foot-tag"><span class="l-zh">为 Vibe Coding 而生的终端管理器</span><span class="l-en">The terminal manager built for Vibe Coding</span></span>
+      <span class="foot-tag"><span class="l-zh">为 Vibe Coding 而生的终端管理器</span><span class="l-en">The terminal built for Vibe Coding</span></span>
     </div>
     <div class="foot-links">
       <a href="index.html"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
@@ -253,7 +254,7 @@ $ cat ~/.omt/bootstrap-commit
   </div>
 </footer>
 
-<script src="app.js"></script>
-<script src="downloads.js"></script>
+<script src="app.js?v=152469be4a"></script>
+<script src="downloads.js?v=da8173d2f6"></script>
 </body>
 </html>

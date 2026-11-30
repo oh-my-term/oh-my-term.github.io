@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh" class="lang-zh" data-title-zh="价格 — oh-my-term" data-title-en="Pricing — oh-my-term">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>价格 — oh-my-term</title>
+<meta name="description" content="oh-my-term 桌面版免费下载。iOS App Store 和 Android Google Play 版正在提交审核，商店价格敬请期待。">
+<meta property="og:title" content="Pricing — oh-my-term">
+<meta property="og:description" content="Free on Windows, macOS, and Linux. App Store and Google Play pricing is coming soon.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ohmyterm.com/pricing.html">
+<link rel="canonical" href="https://ohmyterm.com/pricing.html">
+<meta name="theme-color" content="#08090d">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=36a09ad2d2">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('omt-theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', t === 'light' ? '#f6f7f5' : '#08090d');
+})();
+</script>
+<script>
+(function () {
+  var l = null;
+  try { l = localStorage.getItem('omt-lang'); } catch (e) {}
+  if (l !== 'zh' && l !== 'en') {
+    l = (navigator.language || 'en').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+  }
+  var r = document.documentElement;
+  r.classList.remove('lang-zh', 'lang-en');
+  r.classList.add('lang-' + l);
+  r.lang = l;
+  document.title = (l === 'zh'
+    ? r.getAttribute('data-title-zh')
+    : r.getAttribute('data-title-en')) || document.title;
+})();
+</script>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="oh-my-term">
+      <img class="brand-mark" src="logo-mark.png" alt="" aria-hidden="true">
+      <span class="brand-name">oh-my-term</span>
+    </a>
+    <nav class="nav-links">
+      <a class="nav-start nav-cta" href="getting-started.html"><span class="l-zh">开始使用</span><span class="l-en">Get started</span></a>
+      <a href="index.html#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+      <a href="docs.html"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+      <a href="index.html#deploy"><span class="l-zh">部署</span><span class="l-en">Deploy</span></a>
+      <a href="pricing.html" aria-current="page"><span class="l-zh">价格</span><span class="l-en">Pricing</span></a>
+      <a href="getting-started.html#download"><span class="l-zh">下载</span><span class="l-en">Download</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light / dark theme"><span class="t-light">☀</span><span class="t-dark">☾</span></button>
+      <button id="navBurger" class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+      <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">
+        <span class="l-zh">EN</span><span class="l-en">中文</span>
+      </button>
+      <a class="btn btn-sm nav-cta" href="getting-started.html"><span class="l-zh">开始使用</span><span class="l-en">Get started</span></a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/oh-my-term" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="pricing">
+  <div class="wrap">
+    <div class="pricing-intro reveal">
+      <h1 class="sec-title"><span class="l-zh">价格</span><span class="l-en">Pricing</span></h1>
+      <p class="sec-sub">
+        <span class="l-zh">桌面版可免费下载使用。移动版正在提交商店审核。</span>
+        <span class="l-en">The desktop app is free to download and use. Mobile store submissions are in progress.</span>
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+      <article class="price-card price-card-desktop reveal">
+        <h2><span class="l-zh">桌面版</span><span class="l-en">Desktop</span></h2>
+        <p class="price-platform">Windows · macOS · Linux</p>
+        <p class="price-amount"><span class="l-zh">免费</span><span class="l-en">Free</span></p>
+        <p class="price-description">
+          <span class="l-zh">包含分屏、多个会话同时连接和远端文件管理。</span>
+          <span class="l-en">Includes Split View, concurrent sessions, and remote file management.</span>
+        </p>
+        <a class="btn btn-primary" href="getting-started.html?platform=desktop#download"><span class="l-zh">下载桌面版</span><span class="l-en">Download for desktop</span></a>
+      </article>
+      <article class="price-card reveal d1">
+        <h2>App Store</h2>
+        <p class="price-platform">iPhone · iPad</p>
+        <p class="price-amount"><span class="l-zh">敬请期待</span><span class="l-en">Coming soon</span></p>
+        <p class="price-description">
+          <span class="l-zh">正在提交 App Store 审核，价格待公布。</span>
+          <span class="l-en">App Store submission in progress. Pricing to be announced.</span>
+        </p>
+      </article>
+      <article class="price-card reveal d2">
+        <h2>Google Play</h2>
+        <p class="price-platform">Android</p>
+        <p class="price-amount"><span class="l-zh">敬请期待</span><span class="l-en">Coming soon</span></p>
+        <p class="price-description">
+          <span class="l-zh">正在提交 Google Play 审核，价格待公布。</span>
+          <span class="l-en">Google Play submission in progress. Pricing to be announced.</span>
+        </p>
+      </article>
+    </div>
+    <p class="pricing-note gs-note">
+      <span class="l-zh">连接设备需要 omts 服务端。可以用官方免费的 P2P 直连服务，也可以<a href="docs/omts.html#deploy">自己部署 omts</a>。</span>
+      <span class="l-en">Connecting to your machines requires an omts server. Use the free public P2P service or <a href="docs/omts.html#deploy">host omts yourself</a>.</span>
+    </p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img class="brand-mark" src="logo-mark.png" alt="" aria-hidden="true">
+      <div>
+        <div class="foot-name">oh-my-term</div>
+        <div class="foot-tag"><span class="l-zh">为 Vibe Coding 而生的终端管理器</span><span class="l-en">The terminal built for Vibe Coding</span></div>
+      </div>
+    </div>
+    <nav class="foot-links">
+      <a href="index.html"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+      <a href="https://github.com/oh-my-term" target="_blank" rel="noopener">GitHub</a>
+      <a href="getting-started.html#download"><span class="l-zh">下载</span><span class="l-en">Download</span></a>
+      <a href="docs.html"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+      <a href="index.html#security"><span class="l-zh">安全模型</span><span class="l-en">Security</span></a>
+      <a href="privacy.html"><span class="l-zh">隐私政策</span><span class="l-en">Privacy</span></a>
+      <a href="terms.html"><span class="l-zh">服务条款</span><span class="l-en">Terms</span></a>
+      <a href="account-deletion.html"><span class="l-zh">账号删除</span><span class="l-en">Delete account</span></a>
+    </nav>
+    <div class="foot-meta">Apache-2.0 · © 2026 oh-my-term · <span class="l-zh">与 Oh My Zsh 等 oh-my-* 项目无关联</span><span class="l-en">Not affiliated with Oh My Zsh or other oh-my-* projects</span></div>
+  </div>
+</footer>
+
+<script src="app.js?v=152469be4a"></script>
+</body>
+</html>
