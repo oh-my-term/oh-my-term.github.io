@@ -94,7 +94,8 @@
         <tr role="row"><td role="cell">Windows x64</td><td role="cell"><span class="l-zh">可下载（zip）。</span><span class="l-en">Available (zip).</span></td></tr>
         <tr role="row"><td role="cell">macOS Apple Silicon</td><td role="cell"><span class="l-zh">可下载（签名 .app.tar.gz）。</span><span class="l-en">Available (signed .app.tar.gz).</span></td></tr>
         <tr role="row"><td role="cell">Linux x64 / ARM64</td><td role="cell"><span class="l-zh">可下载。</span><span class="l-en">Available.</span></td></tr>
-        <tr role="row"><td role="cell">Android / iOS</td><td role="cell"><span class="l-zh">正在提交商店审核，见<a href="../pricing.html">价格与上架进度</a>。</span><span class="l-en">Store submissions in progress. See <a href="../pricing.html">pricing and availability</a>.</span></td></tr>
+        <tr role="row"><td role="cell">Android</td><td role="cell"><span class="l-zh">可在 <a href="https://play.google.com/store/apps/details?id=com.ohmyterm.mobile">Google Play</a> 免费下载使用。并发限制和 Pro 方案见<a href="../pricing.html#google-play">价格页</a>。</span><span class="l-en">Free to download and use on <a href="https://play.google.com/store/apps/details?id=com.ohmyterm.mobile">Google Play</a>. See <a href="../pricing.html#google-play">pricing</a> for the session limit and Pro options.</span></td></tr>
+        <tr role="row"><td role="cell">iOS</td><td role="cell"><span class="l-zh">正在提交 App Store 审核。</span><span class="l-en">App Store submission in progress.</span></td></tr>
       </tbody>
     </table></div>
     <p>
@@ -214,7 +215,7 @@
       <li><span class="l-zh"><b>窗口</b>：主窗口 + 多终端窗口（可直达指定会话）+ 独立 admin 窗口；窗口标题跟随当前会话。</span><span class="l-en"><b>Windows</b>: main window plus multiple terminal windows (deep-linking a session) plus a standalone admin window; the window title follows the current session.</span></li>
       <li><span class="l-zh"><b>托盘</b>（Windows / macOS）：托盘菜单 Show / Reload / Change omts URL / Quit；关最后一个终端窗即隐藏到托盘；macOS Dock 点击恢复。Linux 无托盘，关窗即退出。</span><span class="l-en"><b>Tray</b> (Windows / macOS): Show / Reload / Change omts URL / Quit; closing the last terminal window hides to tray; macOS restores from the Dock. Linux has no tray — closing quits.</span></li>
       <li><span class="l-zh"><b>更新与安全</b>：壳永不加载远端页面——构建期内嵌 omta，运行期只信通过验签的 OTA 产物；服务器地址改动、更新通道变更都要原生确认。</span><span class="l-en"><b>Update &amp; safety</b>: the shell never loads remote pages — omta is embedded at build time and only signature-verified OTA output is trusted at runtime; server-URL and channel changes need native confirmation.</span></li>
-      <li><span class="l-zh"><b>移动端</b>：OAuth 走系统会话（iOS ASWebAuthenticationSession / Android 系统浏览器 + 回跳）；Android 有原生快捷键桥、APK 自更新、分享身份备份；iOS 键盘直连（inputmode=none）。</span><span class="l-en"><b>Mobile</b>: OAuth rides the system session (iOS ASWebAuthenticationSession / Android browser + return hop); Android adds a native shortcut bridge, APK self-update, and share-to-backup of identity; iOS drives the keyboard directly (inputmode=none).</span></li>
+      <li><span class="l-zh"><b>移动端</b>：OAuth 走系统会话（iOS ASWebAuthenticationSession / Android 系统浏览器 + 回跳）；Android 有原生快捷键桥，可通过系统分享备份身份。Google Play 版通过商店更新，直装 APK 支持应用内更新。iOS 键盘直连（inputmode=none）。</span><span class="l-en"><b>Mobile</b>: OAuth rides the system session (iOS ASWebAuthenticationSession / Android browser + return hop); Android adds native keyboard shortcuts and identity backup via the system share sheet. Android apps installed from Google Play update through the store. Direct APK installs support in-app updates. iOS drives the keyboard directly (inputmode=none).</span></li>
     </ul>
     </section>
 
