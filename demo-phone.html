@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>oh-my-term mobile demo</title>
+<title>oh-my-term terminal demo</title>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=36a09ad2d2">
-<link rel="stylesheet" href="assets/kb.css">
+<link rel="stylesheet" href="assets/kb.css?v=23c9cff9af">
+<link rel="stylesheet" href="assets/xterm/xterm.css?v=ba8e698566">
+<link rel="stylesheet" href="demo-phone.css?v=ff334920f0">
 <script>
 /* Storage shim BEFORE any component script: the demo keyboard must not read or
    write the product's real keys (terminal_kb_*, terminal_snippets), and a
@@ -26,69 +27,192 @@
   } catch (e) { /* very old engines: component falls back to defaults */ }
 })();
 </script>
-<style>
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #0b0d12; }
-  .phone { width: 100%; height: 100%; border: none; border-radius: 0; box-shadow: none; transform: none; }
-</style>
+<script>
+(function () {
+  var root = document.documentElement;
+  var query = new URLSearchParams(location.search);
+  root.dataset.device = query.get('device') === 'desktop' ? 'desktop' : 'mobile';
+  root.dataset.view = query.get('view') === 'split' ? 'split' : 'normal';
+  var lang = (navigator.language || 'en').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  var theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  try {
+    var parentRoot = window.parent.document.documentElement;
+    if (parentRoot !== root) {
+      if (parentRoot.lang === 'en' || parentRoot.lang === 'zh') lang = parentRoot.lang;
+      if (parentRoot.dataset.theme) theme = parentRoot.dataset.theme;
+    }
+  } catch (e) {}
+  root.lang = lang;
+  root.className = 'lang-' + lang;
+  root.dataset.theme = theme;
+})();
+</script>
 </head>
 <body>
+<svg class="demo-icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="icon-terminal" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.3"/><path d="m5 6 2 2-2 2m4 0h2"/></symbol>
+  <symbol id="icon-split" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.3"/><path d="M8 3v10m0-5h6"/></symbol>
+  <symbol id="icon-sessions" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.3"/><path d="M6 3v10m2.5-7h3m-3 3h3"/></symbol>
+  <symbol id="icon-files" viewBox="0 0 16 16"><path d="M2 4.5a1 1 0 0 1 1-1h3l1.5 1.5H13a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="icon-keyboard" viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9" rx="1.3"/><path d="M4.5 6.5h.1m2.2 0h.1m2.2 0h.1m2.2 0h.1m-6 3h5"/></symbol>
+  <symbol id="icon-broadcast" viewBox="0 0 16 16"><path d="M8 10v3m-2 0h4M5.5 9a3.7 3.7 0 0 1 0-4m5 0a3.7 3.7 0 0 1 0 4M3.5 11a6 6 0 0 1 0-8m9 0a6 6 0 0 1 0 8"/><circle cx="8" cy="7" r="1"/></symbol>
+  <symbol id="icon-minimize" viewBox="0 0 16 16"><path d="M4 11h8"/></symbol>
+  <symbol id="icon-expand" viewBox="0 0 16 16"><path d="m5 6 3-3 3 3m-6 4 3 3 3-3"/></symbol>
+  <symbol id="icon-restore" viewBox="0 0 16 16"><path d="m5 4 3 3 3-3m-6 8 3-3 3 3"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></symbol>
+  <symbol id="icon-device" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="10" height="8" rx="1"/><path d="M4 13h4"/><rect x="10" y="7" width="4.5" height="7" rx=".8"/></symbol>
+</svg>
 <div class="phone">
-  <div class="phone-notch"></div>
-  <div class="phone-status"><span>21:14</span><span class="ps-right"><i class="ps-sig"></i><i class="ps-wifi"></i><i class="ps-bat"></i></span></div>
-  <div class="phone-head">
-    <span class="ph-burger" role="button" aria-label="Sessions"><i></i><i></i><i></i></span>
-    <span class="ph-live"></span>
-    <span class="ph-title">claude [build-server-01]</span>
-    <span class="ph-actions"><i class="on" id="phTermBtn">&gt;_</i><i id="phFilesBtn" role="button">▣</i><i aria-hidden="true">▥</i><i aria-hidden="true">⚙</i></span>
+  <div class="demo-phone-status" aria-hidden="true">
+    <span>9:41</span><span class="demo-notch"></span>
+    <svg class="demo-signal" viewBox="0 0 50 12" fill="currentColor"><path d="M0 8h2v3H0zm3-2h2v5H3zm3-2h2v7H6zm3-2h2v9H9zM16 4a9 9 0 0 1 12 0l-1 1.5a7 7 0 0 0-10 0zm2 2.5a6 6 0 0 1 8 0L25 8a4.5 4.5 0 0 0-6 0zM20.5 9a2.6 2.6 0 0 1 3 0L22 11z"/><rect x="32" y="3" width="15" height="6" rx="1"/><rect x="47.5" y="4.6" width="1.5" height="2.8" rx=".5"/></svg>
   </div>
-  <div class="phone-term">
-    <div class="ph-drawer" hidden>
-      <div class="phd-tabs">
-        <span class="phd-tab on" data-phd="sessions">Sessions</span>
-        <span class="phd-tab" data-phd="devices">Devices</span>
+  <header class="demo-toolbar">
+    <svg class="demo-icon demo-brand-icon" aria-hidden="true"><use href="#icon-terminal"/></svg>
+    <button id="demoSessionToggle" type="button" class="demo-session-toggle demo-icon-button" aria-expanded="false" aria-controls="demoSessions">
+      <svg class="demo-icon" aria-hidden="true"><use href="#icon-sessions"/></svg><span class="demo-visually-hidden"><span class="l-zh">会话</span><span class="l-en">Sessions</span></span>
+    </button>
+    <div class="demo-view-title">
+      <strong class="demo-normal-name">Oh My Term</strong>
+      <strong class="demo-split-name"><span class="l-zh">发布工作区</span><span class="l-en">Release workspace</span></strong>
+      <span class="demo-view-target" id="demoTarget"></span>
+    </div>
+    <div class="demo-toolbar-actions">
+      <span class="demo-normal-tag"><svg class="demo-icon" aria-hidden="true"><use href="#icon-terminal"/></svg><span class="l-zh">终端</span><span class="l-en">Terminal</span></span>
+      <div class="demo-grid-controls">
+        <button id="demoGridToggle" type="button" aria-expanded="false" aria-controls="demoGridOptions" aria-label="Grid size"><svg class="demo-icon" aria-hidden="true"><use href="#icon-split"/></svg><span>2 × 2</span></button>
+        <div id="demoGridOptions" class="demo-grid-options">
+          <label><span class="l-zh">列</span><span class="l-en">Columns</span><select id="demoColumns"></select></label>
+          <label><span class="l-zh">行</span><span class="l-en">Rows</span><select id="demoRows"></select></label>
+        </div>
       </div>
-      <div class="phd-pane" data-phd-body="sessions">
-        <div class="phd-dev">▾ build-server-01</div>
-        <div data-sess="claude [build-server-01]" class="phd-row phd-sel"><span class="s-dot"></span><span class="phd-name">claude [build-server-01]</span><span class="s-act work" title="Working"></span></div>
-        <div data-sess="deploy [build-server-01]" class="phd-row"><span class="s-dot"></span><span class="phd-name">deploy [build-server-01]</span></div>
-        <div data-sess="cargo [build-server-01]" class="phd-row"><span class="s-dot"></span><span class="phd-name">cargo [build-server-01]</span><span class="s-done">✓</span></div>
-        <div class="phd-dev">▾ gpu-rig</div>
-        <div data-sess="train [gpu-rig]" class="phd-row"><span class="s-dot"></span><span class="phd-name">train [gpu-rig]</span><span class="s-act work"></span></div>
-        <div data-sess="bench [gpu-rig]" class="phd-row"><span class="s-dot"></span><span class="phd-name">bench [gpu-rig]</span><span class="s-done">✓</span></div>
-        <div class="phd-dev">▾ macbook-pro</div>
-        <div data-sess="vim [macbook-pro]" class="phd-row"><span class="s-dot"></span><span class="phd-name">vim [macbook-pro]</span></div>
-        <div data-sess="htop [macbook-pro]" class="phd-row"><span class="s-dot"></span><span class="phd-name">htop [macbook-pro]</span><span class="s-done">✓</span></div>
+      <button id="demoKeyboardToggle" type="button" class="demo-icon-button" aria-pressed="true">
+        <svg class="demo-icon" aria-hidden="true"><use href="#icon-keyboard"/></svg><span class="demo-visually-hidden"><span class="l-zh">软键盘</span><span class="l-en">Soft keyboard</span></span>
+      </button>
+      <button id="demoMinimized" type="button" aria-expanded="false" aria-controls="demoMinimizedList"><svg class="demo-icon" aria-hidden="true"><use href="#icon-minimize"/></svg><span class="l-zh">已收起</span><span class="l-en">Minimized</span> <span id="demoMinimizedCount">0</span><span aria-hidden="true">▾</span></button>
+      <button id="demoBroadcast" type="button" aria-haspopup="dialog">
+        <svg class="demo-icon" aria-hidden="true"><use href="#icon-broadcast"/></svg><span class="l-zh">群发</span><span class="l-en">Broadcast</span>
+      </button>
+      <button id="demoFilesToggle" type="button" aria-pressed="false" aria-controls="demoFiles">
+        <svg class="demo-icon" aria-hidden="true"><use href="#icon-files"/></svg><span class="l-zh">文件</span><span class="l-en">Files</span>
+      </button>
+    </div>
+  </header>
+  <main class="demo-workspace">
+    <div id="demoMinimizedList" class="demo-popover demo-minimized-list" hidden></div>
+    <aside class="demo-sessions" id="demoSessions" hidden>
+      <div class="demo-sidebar-tabs" id="demoSidebarTabs" role="tablist" aria-label="Workspace">
+        <button id="demoSessionsTab" type="button" role="tab" aria-controls="demoSessionPanel" aria-selected="true"><span class="l-zh">会话</span><span class="l-en">Sessions</span></button>
+        <button id="demoDevicesTab" type="button" role="tab" aria-controls="demoDevicePanel" aria-selected="false"><span class="l-zh">设备</span><span class="l-en">Devices</span></button>
       </div>
-      <div class="phd-pane" data-phd-body="devices" hidden>
-        <div class="phd-row"><span class="s-dot"></span><span class="phd-name">build-server-01</span><span class="phd-meta">p2p ✓</span></div>
-        <div class="phd-row"><span class="s-dot"></span><span class="phd-name">gpu-rig</span><span class="phd-meta">p2p ⇄</span></div>
-        <div class="phd-row"><span class="s-dot"></span><span class="phd-name">macbook-pro</span><span class="phd-meta">p2p ✓</span></div>
-        <div class="phd-row"><span class="s-dot"></span><span class="phd-name">fermi</span><span class="phd-meta">p2p ✓</span></div>
+      <div id="demoSessionPanel" role="tabpanel" aria-labelledby="demoSessionsTab">
+        <button type="button" id="demoAddSession" class="demo-sidebar-add"><span class="l-zh">+ 会话</span><span class="l-en">+ Session</span></button>
+        <label class="demo-search"><span class="demo-visually-hidden"><span class="l-zh">搜索会话</span><span class="l-en">Search sessions</span></span><input id="demoSessionSearch" type="search" autocomplete="off"></label>
+        <p class="demo-session-group"><span><span class="l-zh">默认</span><span class="l-en">Default</span></span><span id="demoSessionCount">3</span></p>
+        <div id="demoSessionList"></div>
+      </div>
+      <div id="demoDevicePanel" role="tabpanel" aria-labelledby="demoDevicesTab" hidden>
+        <button type="button" id="demoAddDevice" class="demo-sidebar-add"><span class="l-zh">+ 设备</span><span class="l-en">+ Device</span></button>
+        <label class="demo-search"><span class="demo-visually-hidden"><span class="l-zh">搜索设备</span><span class="l-en">Search devices</span></span><input id="demoDeviceSearch" type="search" autocomplete="off"></label>
+        <div id="demoDeviceList"></div>
+      </div>
+    </aside>
+    <div class="demo-grid"></div>
+    <section class="demo-files" id="demoFiles" hidden>
+      <p><span class="l-zh">示例目录</span><span class="l-en">Sample directory</span> <code id="demoFilePath"></code></p>
+      <ul id="demoFileList"></ul>
+    </section>
+  </main>
+  <template id="demoPaneTemplate">
+    <section class="demo-pane">
+      <header class="demo-pane-header">
+        <button type="button" class="demo-pane-heading"><span></span><small></small></button>
+        <div class="demo-pane-actions">
+          <button type="button" data-demo-files aria-expanded="false" aria-controls="demoFiles"><svg class="demo-icon" aria-hidden="true"><use href="#icon-files"/></svg><span class="demo-visually-hidden"><span class="l-zh">文件</span><span class="l-en">Files</span></span></button>
+          <div class="demo-font-size">
+            <button type="button" data-demo-font="-1"><span aria-hidden="true">−</span><span class="demo-visually-hidden"><span class="l-zh">缩小字号</span><span class="l-en">Decrease font size</span></span></button>
+            <output>12px</output>
+            <button type="button" data-demo-font="1"><span aria-hidden="true">+</span><span class="demo-visually-hidden"><span class="l-zh">放大字号</span><span class="l-en">Increase font size</span></span></button>
+          </div>
+          <div class="demo-window-actions">
+            <button type="button" data-pane-action="minimize"><svg class="demo-icon" aria-hidden="true"><use href="#icon-minimize"/></svg><span class="demo-visually-hidden"><span class="l-zh">收起格子，保持连接</span><span class="l-en">Minimize, keep connected</span></span></button>
+            <button type="button" data-pane-action="expand"><svg class="demo-icon" aria-hidden="true"><use href="#icon-expand"/></svg><span class="demo-visually-hidden"><span class="l-zh">临时放大会话</span><span class="l-en">Enlarge session</span></span></button>
+            <button type="button" data-pane-action="close"><svg class="demo-icon" aria-hidden="true"><use href="#icon-close"/></svg><span class="demo-visually-hidden"><span class="l-zh">断开会话</span><span class="l-en">Detach session</span></span></button>
+          </div>
+        </div>
+      </header>
+      <div class="demo-viewport"></div>
+    </section>
+  </template>
+  <dialog class="demo-dialog" id="demoBroadcastDialog" aria-labelledby="demoBroadcastTitle">
+    <h2 id="demoBroadcastTitle"><span class="l-zh">群发</span><span class="l-en">Broadcast</span></h2>
+    <form id="demoBroadcastForm">
+      <label class="demo-visually-hidden" for="demoBroadcastText"><span class="l-zh">输入要发送的内容</span><span class="l-en">Text to send</span></label>
+      <textarea id="demoBroadcastText" rows="5" maxlength="2000" autofocus></textarea>
+      <fieldset><legend><span class="l-zh">会话</span><span class="l-en">Sessions</span></legend><div id="demoBroadcastTargets"></div></fieldset>
+      <p id="demoBroadcastWarning" class="demo-warning" hidden></p>
+      <div class="demo-dialog-actions"><label class="demo-vibe"><input type="checkbox" id="demoVibe"> Vibe</label><button type="button" data-demo-close><span class="l-zh">关闭</span><span class="l-en">Close</span></button><button class="demo-primary" type="submit" id="demoBroadcastSend"><span class="l-zh">发送</span><span class="l-en">Send</span></button></div>
+    </form>
+  </dialog>
+  <dialog class="demo-dialog" id="demoGridConfirm" aria-labelledby="demoGridConfirmTitle">
+    <h2 id="demoGridConfirmTitle"><span class="l-zh">缩减分屏格数？</span><span class="l-en">Shrink the Split View grid?</span></h2>
+    <p id="demoGridConfirmMessage"></p>
+    <form method="dialog" class="demo-dialog-actions"><button value="cancel"><span class="l-zh">取消</span><span class="l-en">Cancel</span></button><button class="demo-primary" value="shrink"><span class="l-zh">缩减格数</span><span class="l-en">Shrink grid</span></button></form>
+  </dialog>
+  <dialog class="demo-dialog" id="demoSessionPicker" aria-labelledby="demoSessionPickerTitle">
+    <h2 id="demoSessionPickerTitle"><span class="l-zh">添加会话</span><span class="l-en">Add session</span></h2>
+    <div id="demoPickerList" class="demo-dialog-list"></div>
+    <div class="demo-dialog-actions"><button type="button" data-demo-close><span class="l-zh">关闭</span><span class="l-en">Close</span></button><button class="demo-primary" type="button" id="demoPickerNew"><span class="l-zh">+ 新建会话</span><span class="l-en">+ New session</span></button></div>
+  </dialog>
+  <dialog class="demo-dialog demo-new-session" id="demoNewSession" aria-labelledby="demoNewSessionTitle">
+    <h2 id="demoNewSessionTitle"><span class="l-zh">新建终端会话</span><span class="l-en">New Terminal Session</span></h2>
+    <form id="demoNewSessionForm">
+      <div class="demo-create-grid">
+        <div><label class="demo-search"><span class="demo-visually-hidden"><span class="l-zh">搜索设备</span><span class="l-en">Search devices</span></span><input id="demoNewDeviceSearch" type="search"></label><div id="demoDeviceChoices" class="demo-dialog-list"></div></div>
+        <div class="demo-form-fields">
+          <label><span class="l-zh">会话名称（可选）</span><span class="l-en">Session Name (optional)</span><input name="name" type="text" placeholder="My terminal" maxlength="120" autofocus></label>
+          <details><summary><span class="l-zh">高级参数</span><span class="l-en">Advanced parameters</span></summary><div class="demo-form-fields">
+            <label><span class="l-zh">命令</span><span class="l-en">Command</span><input name="command" type="text" placeholder="bash" maxlength="120" value="bash"></label>
+            <label><span class="l-zh">参数</span><span class="l-en">Arguments</span><input name="args" type="text" placeholder="[&quot;-l&quot;]" maxlength="120" ></label>
+            <label><span class="l-zh">工作目录</span><span class="l-en">Working Directory</span><input name="cwd" type="text" placeholder="~/workspace/api" maxlength="120" ></label>
+            <label><span class="l-zh">分组（可选）</span><span class="l-en">Group (optional)</span><input name="group" type="text" placeholder="Default" maxlength="120" ></label>
+          </div></details>
+        </div>
+      </div>
+      <p id="demoSessionHint" class="demo-warning" hidden></p>
+      <div class="demo-dialog-actions"><button type="button" data-demo-close><span class="l-zh">关闭</span><span class="l-en">Close</span></button><button class="demo-primary" type="submit"><span class="l-zh">创建</span><span class="l-en">Create</span></button></div>
+    </form>
+  </dialog>
+  <dialog class="demo-dialog" id="demoNewDevice" aria-labelledby="demoNewDeviceTitle">
+    <h2 id="demoNewDeviceTitle"><span class="l-zh">添加机器</span><span class="l-en">Add a machine</span></h2>
+    <p class="demo-modal-hint"><span class="l-zh">安装方法演示。提交后只会添加示例设备。</span><span class="l-en">Installation preview. Submitting adds a sample device to the demo.</span></p>
+    <div class="demo-sidebar-tabs" role="tablist" aria-label="Installation method">
+      <button id="demoSshTab" type="button" role="tab" aria-controls="demoSshPanel" aria-selected="true"><span class="l-zh">SSH 安装</span><span class="l-en">SSH install</span></button>
+      <button id="demoCopyTab" type="button" role="tab" aria-controls="demoCopyPanel" aria-selected="false"><span class="l-zh">复制粘贴命令</span><span class="l-en">Copy-paste command</span></button>
+    </div>
+    <div id="demoSshPanel" role="tabpanel" aria-labelledby="demoSshTab">
+      <form id="demoDeviceForm" autocomplete="off">
+        <div class="demo-device-fields">
+          <label><span class="l-zh">地址</span><span class="l-en">Host</span><input name="host" type="text" placeholder="demo.example" maxlength="120" ></label>
+          <label><span class="l-zh">端口</span><span class="l-en">Port</span><input name="port" type="number" min="1" max="65535" value="22"></label>
+          <label><span class="l-zh">用户名</span><span class="l-en">Username</span><input name="user" type="text" placeholder="demo" maxlength="120" ></label>
+          <label><span class="l-zh">设备名称</span><span class="l-en">Device name</span><input name="name" type="text" placeholder="demo-box" maxlength="120" required></label>
+        </div>
+        <div class="demo-dialog-actions"><button type="button" data-demo-close><span class="l-zh">关闭</span><span class="l-en">Close</span></button><button class="demo-primary" type="submit"><span class="l-zh">添加示例设备</span><span class="l-en">Add sample device</span></button></div>
+      </form>
+    </div>
+    <div id="demoCopyPanel" role="tabpanel" aria-labelledby="demoCopyTab" hidden>
+      <label class="demo-mirror"><span class="l-zh">安装镜像</span><span class="l-en">Install mirror</span><select id="demoMirror"><option value="github">GitHub</option><option value="gitee">Gitee</option></select></label>
+      <pre id="demoInstallExample"></pre>
+      <p class="demo-modal-hint"><span class="l-zh">真实安装时会显示带一次性令牌的命令。</span><span class="l-en">In the app, this shows an install command with a one-time token.</span></p>
+      <div class="demo-dialog-actions">
+        <span id="demoCopyStatus" class="demo-copy-status" role="status"></span>
+        <button type="button" id="demoCopyExample" class="demo-primary"><span class="l-zh">复制示例</span><span class="l-en">Copy example</span></button>
+        <button type="button" data-demo-close><span class="l-zh">关闭</span><span class="l-en">Close</span></button>
       </div>
     </div>
-    <div class="ph-files" hidden>
-      <div class="phf-crumb">~/code/oh-my-term <span class="t-faint">/ crates</span></div>
-      <div class="phf-row"><i>▾</i><b>crates/</b></div>
-      <div class="phf-row phf-ind"><i>▸</i><b>omts/</b><span class="phf-meta">server</span></div>
-      <div class="phf-row phf-ind"><i>▸</i><b>omtc/</b><span class="phf-meta">agent</span></div>
-      <div class="phf-row phf-ind"><i>▸</i><b>omt-common/</b></div>
-      <div class="phf-row"><i>▸</i><b>vendor/</b><span class="phf-meta">vt100</span></div>
-      <div class="phf-row"><i>·</i><b>Cargo.toml</b><span class="phf-meta">9 KB</span></div>
-    </div>
-    <div class="tui tui-compact">
-      <div class="tui-welcome"><span class="t-amber">✻</span> <span class="t-dim">Welcome to</span> Claude Code!</div>
-      <div class="tool"><span class="t-cyan">⏺</span> Read<span class="t-faint">(session.rs)</span></div>
-      <div class="tool-out t-faint">&nbsp;⎿ <span class="t-green">142 lines</span></div>
-      <div class="tool"><span class="t-cyan">⏺</span> Edit<span class="t-faint">(middleware.rs)</span></div>
-      <div class="tool-out t-faint">&nbsp;⎿ <span class="t-green">+18</span> <span class="t-red">-6</span></div>
-      <div class="tool"><span class="t-cyan">⏺</span> Bash<span class="t-faint">(cargo test -r auth)</span></div>
-      <div class="tool-out t-faint">&nbsp;⎿ <span class="t-green">47 passed · 0 failed</span></div>
-      <div class="tui-status"><span class="t-amber spin">✻</span> <span class="l-zh">思考中…</span><span class="l-en">Pondering…</span> <span class="t-faint">(esc to interrupt)</span></div>
-      <div class="tui-input">
-        <div class="tui-box"><span class="t-prompt">&gt;</span> <span id="phoneType"></span><span class="caret-block" aria-hidden="true"></span></div>
-      </div>
-    </div>
-  </div>
+  </dialog>
+  <div id="demoToast" class="demo-toast" role="status" hidden></div>
   <!--KB:START-->
         <div id="softKeyboard">
             <div id="kbCollapsed">
@@ -99,49 +223,66 @@
                     <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowUp" data-i18n-title="softkey_arrow_up">&#x2191;</button>
                     <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="End" data-i18n="softkey_end" data-i18n-title="softkey_end">End</button>
                     <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="PageUp" data-i18n="softkey_page_up" data-i18n-title="softkey_page_up">PgUp</button>
-                    <button class="kb-key kb-special" data-act="toggle-snippet-panel" data-i18n="softkey_snippets" data-i18n-title="softkey_snippets">Snip</button>
+                    <button type="button" class="kb-key kb-special kb-icon" data-lp="snippets" data-act="toggle-clipboard-panel" data-i18n-title="kb_clipboard_key" data-i18n-aria-label="kb_clipboard_key" aria-label="Clipboard history (hold for snippets)"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12h8m-8 4h8"/></svg></button>
                     <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="Backspace" data-i18n-title="softkey_backspace">&#x232B;</button>
                 </div>
                 <div class="kb-row">
-                    <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="Tab" data-i18n="softkey_tab" data-i18n-title="softkey_tab">Tab</button>
-                    <button class="kb-key kb-mod" id="skAlt" data-act="toggle-modifier" data-arg-mod="alt" data-i18n="softkey_alt" data-i18n-title="softkey_alt">Alt</button>
+                    <button class="kb-key kb-special" data-lp="combos" data-grid="tab" data-act="soft-key" data-arg-key="Tab" data-i18n="softkey_tab" data-i18n-title="softkey_tab_combos">Tab</button>
+                    <button class="kb-key kb-mod" data-lp="combos" data-grid="alt" id="skAlt" data-act="toggle-modifier" data-arg-mod="alt" data-i18n="softkey_alt" data-i18n-title="softkey_alt">Alt</button>
                     <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowLeft" data-i18n-title="softkey_arrow_left">&#x2190;</button>
                     <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowDown" data-i18n-title="softkey_arrow_down">&#x2193;</button>
                     <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowRight" data-i18n-title="softkey_arrow_right">&#x2192;</button>
                     <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="PageDown" data-i18n="softkey_page_down" data-i18n-title="softkey_page_down">PgDn</button>
-                    <button class="kb-key kb-special kb-icon" data-act="expand-soft-keyboard" data-i18n-title="softkey_expand_keyboard">&#x25B2;</button>
+                    <button class="kb-key kb-special kb-icon" data-lp="layouts" data-act="expand-soft-keyboard" data-i18n-title="softkey_expand_keyboard" data-i18n-aria-label="softkey_expand_keyboard" aria-label="Open keyboard (hold to choose)">&#x25B2;</button>
                     <button class="kb-key kb-special kb-icon kb-enter" data-lp="repeat" data-act="soft-key" data-arg-key="Enter" data-i18n-title="softkey_enter"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M17 5.5 V13 H8"/><path d="M11.5 9.5 L8 13 L11.5 16.5"/></svg></button>
                 </div>
             </div>
 
-            <div id="kbFull" style="display:none">
-                <div class="kb-row">
-                    <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="Escape" data-i18n="softkey_escape" data-i18n-title="softkey_escape">Esc</button>
-                    <button class="kb-key kb-mod" data-lp="combos" id="skCtrl2" data-act="toggle-modifier" data-arg-mod="ctrl" data-i18n="softkey_ctrl" data-i18n-title="softkey_ctrl">Ctrl</button>
-                    <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="Home" data-i18n="softkey_home" data-i18n-title="softkey_home">Home</button>
-                    <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowUp" data-i18n-title="softkey_arrow_up">&#x2191;</button>
-                    <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="End" data-i18n="softkey_end" data-i18n-title="softkey_end">End</button>
-                    <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="PageUp" data-i18n="softkey_page_up" data-i18n-title="softkey_page_up">PgUp</button>
-                    <button class="kb-key kb-special" data-act="toggle-snippet-panel" data-i18n="softkey_snippets" data-i18n-title="softkey_snippets">Snip</button>
-                    <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="Delete" data-i18n="softkey_delete" data-i18n-title="softkey_delete">Del</button>
+            <div id="kbFull" data-kb-surface="controls" style="display:none">
+                <div id="kbControls">
+                    <div class="kb-row">
+                        <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="Escape" data-i18n="softkey_escape" data-i18n-title="softkey_escape">Esc</button>
+                        <button class="kb-key kb-mod" data-lp="combos" id="skCtrl2" data-act="toggle-modifier" data-arg-mod="ctrl" data-i18n="softkey_ctrl" data-i18n-title="softkey_ctrl">Ctrl</button>
+                        <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="Home" data-i18n="softkey_home" data-i18n-title="softkey_home">Home</button>
+                        <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowUp" data-i18n-title="softkey_arrow_up">&#x2191;</button>
+                        <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="End" data-i18n="softkey_end" data-i18n-title="softkey_end">End</button>
+                        <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="PageUp" data-i18n="softkey_page_up" data-i18n-title="softkey_page_up">PgUp</button>
+                        <button type="button" class="kb-key kb-special kb-icon" data-lp="snippets" data-act="toggle-clipboard-panel" data-i18n-title="kb_clipboard_key" data-i18n-aria-label="kb_clipboard_key" aria-label="Clipboard history (hold for snippets)"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12h8m-8 4h8"/></svg></button>
+                        <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="Delete" data-i18n="softkey_delete" data-i18n-title="softkey_delete">Del</button>
+                    </div>
+                    <div class="kb-row">
+                        <button class="kb-key kb-special" data-lp="combos" data-grid="tab" data-act="soft-key" data-arg-key="Tab" data-i18n="softkey_tab" data-i18n-title="softkey_tab_combos">Tab</button>
+                        <button class="kb-key kb-mod" data-lp="combos" data-grid="alt" id="skAlt2" data-act="toggle-modifier" data-arg-mod="alt" data-i18n="softkey_alt" data-i18n-title="softkey_alt">Alt</button>
+                        <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowLeft" data-i18n-title="softkey_arrow_left">&#x2190;</button>
+                        <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowDown" data-i18n-title="softkey_arrow_down">&#x2193;</button>
+                        <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowRight" data-i18n-title="softkey_arrow_right">&#x2192;</button>
+                        <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="PageDown" data-i18n="softkey_page_down" data-i18n-title="softkey_page_down">PgDn</button>
+                        <button class="kb-key kb-special kb-icon" data-act="collapse-soft-keyboard" data-i18n-title="softkey_collapse_keyboard">▼</button>
+                        <button class="kb-key kb-special kb-icon" data-act="toggle-settings-panel" data-i18n-title="softkey_settings">&#x2699;</button>
+                    </div>
                 </div>
-                <div class="kb-row">
-                    <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="Tab" data-i18n="softkey_tab" data-i18n-title="softkey_tab">Tab</button>
-                    <button class="kb-key kb-mod" id="skAlt2" data-act="toggle-modifier" data-arg-mod="alt" data-i18n="softkey_alt" data-i18n-title="softkey_alt">Alt</button>
-                    <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowLeft" data-i18n-title="softkey_arrow_left">&#x2190;</button>
-                    <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowDown" data-i18n-title="softkey_arrow_down">&#x2193;</button>
-                    <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowRight" data-i18n-title="softkey_arrow_right">&#x2192;</button>
-                    <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="PageDown" data-i18n="softkey_page_down" data-i18n-title="softkey_page_down">PgDn</button>
-                    <button class="kb-key kb-special kb-icon" data-act="collapse-soft-keyboard" data-i18n-title="softkey_collapse_keyboard">▼</button>
-                    <button class="kb-key kb-special kb-icon" data-act="toggle-settings-panel" data-i18n-title="softkey_settings">&#x2699;</button>
+                <div id="kbIme" class="kb-ime">
+                    <span class="kb-ime-input"></span>
+                    <div class="kb-ime-candidates"></div>
+                    <div class="kb-ime-actions">
+                        <button type="button" id="kbImeClear" class="kb-key kb-special kb-icon" data-i18n-title="kb_ime_clear" data-i18n-aria-label="kb_ime_clear">
+                            <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="m5 5 8 8m0-8-8 8"/></svg>
+                        </button>
+                        <button type="button" id="kbImeExpand" class="kb-key kb-special kb-icon" aria-expanded="false" data-i18n-title="kb_ime_expand" data-i18n-aria-label="kb_ime_expand">
+                            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m5 6 4-4 4 4m-8 6 4 4 4-4"/></svg>
+                        </button>
+                    </div>
                 </div>
 
                 <div id="qwertyLayer"></div>
+                <div id="numPadLayer" style="display:none"></div>
 
                 <div id="symbolLayer" style="display:none">
                     <div id="symGrid"></div>
                     <div class="kb-row" id="symTabRow">
-                        <button class="kb-key kb-wide-1_5 kb-special" data-act="toggle-symbol-layer" data-i18n="sym_abc">ABC</button>
+                        <button class="kb-key kb-symbol-toggle kb-special" data-act="toggle-symbol-layer" data-i18n="sym_abc">ABC</button>
+                        <div class="kb-symbol-tabs" id="symTabs"></div>
+                        <button type="button" class="kb-key kb-symbol-backspace kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="Backspace" data-i18n-title="softkey_backspace" data-i18n-aria-label="softkey_backspace" aria-label="Backspace">&#x232B;</button>
                     </div>
                 </div>
             </div>
@@ -166,6 +307,14 @@
                     <button data-act="toggle-settings-panel" data-i18n="close">Close</button>
                 </div>
                 <div class="st-body">
+                    <label class="st-toggle" hidden>
+                        <input type="checkbox" data-act="set-normal-floating-keyboard">
+                        <span data-i18n="kb_floating_mode">Floating mode</span>
+                    </label>
+                    <fieldset class="kb-input-settings">
+                        <legend data-i18n="kb_input_layouts">Keyboards</legend>
+                        <div class="kb-input-layouts"></div>
+                    </fieldset>
                     <label class="st-toggle">
                         <input type="checkbox" id="setFlick" checked data-act="set-flick-gesture">
                         <span data-i18n="softkey_flick_anim">Letter animation on flick</span>
@@ -173,6 +322,10 @@
                     <label class="st-toggle">
                         <input type="checkbox" id="setHaptic" checked data-act="set-haptic">
                         <span data-i18n="softkey_haptic">Vibration feedback</span>
+                    </label>
+                    <label class="st-toggle">
+                        <input type="checkbox" id="setExpandNative" data-act="set-expand-native">
+                        <span data-i18n="softkey_expand_native">Tap the expand key to open the system keyboard</span>
                     </label>
                     <div class="st-row">
                         <span data-i18n="softkey_lp_delay">Long-press delay</span>
@@ -212,37 +365,62 @@
                 </div>
             </div>
 
-            <div id="snippetPanel">
-                <div class="sp-header">
-                    <span data-i18n="snippets">Snippets</span>
-                    <button data-act="start-add-snippet"><span aria-hidden="true">+</span> <span data-i18n="snippets_add">Add</span></button>
-                    <button id="spSortBtn" data-act="toggle-sort-mode" data-i18n="snippets_sort">Sort</button>
-                    <button data-act="toggle-snippet-panel" data-i18n="close">Close</button>
-                </div>
-                <div class="sp-form" id="spForm">
-                    <input type="text" id="spLabel" data-i18n-placeholder="snippets_label_placeholder" placeholder="Label (e.g. list files)" />
-                    <textarea id="spContent" rows="3" data-i18n-placeholder="snippets_content_placeholder" placeholder="Content (e.g. ls -la)"></textarea>
-                    <div class="sp-insert">
-                        <span data-i18n="snippets_insert">Insert:</span>
-                        <button type="button" data-act="insert-snippet-char" data-arg-char="nl" data-i18n="snippets_ins_newline">Newline</button>
-                        <button type="button" data-act="insert-snippet-char" data-arg-char="tab" data-i18n="snippets_ins_tab">Tab</button>
-                        <button type="button" data-act="insert-snippet-char" data-arg-char="esc" data-i18n="snippets_ins_esc">ESC</button>
+            <div id="kbLibraryPanel" hidden>
+                <div class="kb-library-header">
+                    <div class="kb-library-tabs" role="tablist" data-i18n-aria-label="kb_clipboard_key">
+                        <button type="button" id="kbClipboardTab" role="tab" aria-controls="kbClipboardPanel" aria-selected="true" data-i18n="kb_clipboard_title">Clipboard</button>
+                        <button type="button" id="kbSnippetTab" role="tab" aria-controls="snippetPanel" aria-selected="false" data-i18n="snippets">Snippets</button>
                     </div>
-                    <div class="sp-form-btns">
-                        <button class="sp-save" data-act="save-snippet" data-i18n="save">Save</button>
-                        <button class="sp-cancel" data-act="cancel-snippet-form" data-i18n="cancel">Cancel</button>
-                    </div>
+                    <button type="button" id="kbClipboardClear" data-i18n="clear">Clear</button>
+                    <button type="button" data-kb-snippet-action hidden data-act="start-add-snippet" data-i18n="snippets_add">Add</button>
+                    <button type="button" data-kb-snippet-action hidden id="spSortBtn" data-act="toggle-sort-mode" data-i18n="snippets_sort">Sort</button>
+                    <button type="button" id="kbLibraryClose" data-i18n="close">Close</button>
                 </div>
-                <div class="sp-list" id="spList"></div>
+                <section id="kbClipboardPanel" role="tabpanel" aria-labelledby="kbClipboardTab" hidden>
+                    <div class="sp-list"></div>
+                </section>
+                <section id="snippetPanel" role="tabpanel" aria-labelledby="kbSnippetTab" hidden>
+                    <div class="sp-list" id="spList"></div>
+                </section>
             </div>
+            <dialog id="kbClipboardEdit" class="kb-library-editor" aria-labelledby="kbClipboardEditTitle">
+                <form method="dialog">
+                    <h3 id="kbClipboardEditTitle" data-i18n="kb_clipboard_edit">Edit and paste</h3>
+                    <textarea rows="5" autofocus spellcheck="false" aria-labelledby="kbClipboardEditTitle"></textarea>
+                    <div class="modal-actions">
+                        <button type="button" class="modal-btn" data-i18n="cancel">Cancel</button>
+                        <button type="submit" class="modal-btn primary" data-i18n="kb_clipboard_paste">Paste</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <dialog id="spForm" class="kb-library-editor sp-form" aria-labelledby="kbSnippetEditTitle">
+                <h3 id="kbSnippetEditTitle" data-i18n="snippets">Snippets</h3>
+                <input type="text" id="spLabel" data-i18n-placeholder="snippets_label_placeholder" placeholder="Label (e.g. list files)" autofocus>
+                <textarea id="spContent" rows="3" data-i18n-placeholder="snippets_content_placeholder" placeholder="Content (e.g. ls -la)"></textarea>
+                <div class="sp-insert">
+                    <span data-i18n="snippets_insert">Insert:</span>
+                    <button type="button" data-act="insert-snippet-char" data-arg-char="nl" data-i18n="snippets_ins_newline">Newline</button>
+                    <button type="button" data-act="insert-snippet-char" data-arg-char="tab" data-i18n="snippets_ins_tab">Tab</button>
+                    <button type="button" data-act="insert-snippet-char" data-arg-char="esc" data-i18n="snippets_ins_esc">ESC</button>
+                </div>
+                <div class="sp-form-btns">
+                    <button type="button" class="sp-cancel" data-act="cancel-snippet-form" data-i18n="cancel">Cancel</button>
+                    <button type="button" class="sp-save" data-act="save-snippet" data-i18n="save">Save</button>
+                </div>
+            </dialog>
         </div>
 <!--KB:END-->
-  <div class="phone-home"></div>
+  <div class="demo-home-indicator" aria-hidden="true"></div>
 </div>
 <!-- stub the component's visualViewport refit target -->
 <div id="app" hidden></div>
-<script src="assets/kb-i18n.js"></script>
-<script src="assets/kb.js"></script>
-<script src="demo-phone.js?v=7bd9627f72"></script>
+<script src="assets/kb-i18n.js?v=a7f034f771"></script>
+<script src="assets/kb.js?v=50bd91bad4"></script>
+<script src="assets/xterm/xterm.js?v=5697350a5a"></script>
+<script src="assets/xterm/addon-fit.js?v=4df3789fa7"></script>
+<script src="demo-terminal.js?v=f5657576db"></script>
+<script src="demo-workspace.js?v=fe324618b5"></script>
+<script src="demo-phone.js?v=ec5989360b"></script>
 </body>
 </html>

@@ -1,22 +1,29 @@
-/* oh-my-term landing — phone demo logic (runs inside demo-phone.html iframe)
-   Hosts the real Soft Keyboard v3 against a demo terminal line:
-   - memory storage shim (installed in demo-phone.html <head>, before kb.js)
-   - minimal i18n bridge so the component never shows raw key names
-   - pointer→touch shim so desktop mice can drive the touch-bound keys
-   - typing animation hands the buffer to the keyboard on first keypress */
+/* Connect the product soft keyboard to the offline terminal preview. */
 (function () {
   'use strict';
 
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var lang = 'zh';
-  try {
-    var pl = window.parent.document.documentElement;
-    if (pl.classList.contains('lang-en')) lang = 'en';
-  } catch (e) {}
-  var phoneLine = document.getElementById('phoneType');
-  var phoneTerm = document.querySelector('.phone-term');
+  var root = document.documentElement;
+  var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lang = root.lang;
   var sent = [];
-  var currentSess = 'claude [build-server-01]';
+  var floatingKeyboard = false;
+  var workspace = new window.DemoWorkspace();
+
+  window.__setDemo = function (device, view, theme, nextLang) {
+    if (device !== root.dataset.device || view !== root.dataset.view) {
+      root.dataset.device = device;
+      root.dataset.view = view;
+      root.dataset.nativeInput = 'false';
+      workspace.modeChanged();
+      for (var session of workspace.sessions.values()) session.screen.terminal.textarea.inputMode = device === 'mobile' ? 'none' : 'text';
+    }
+    if (theme && theme !== root.dataset.theme) {
+      root.dataset.theme = theme;
+      document.body.classList.toggle('theme-light', theme === 'light');
+      for (var session of workspace.sessions.values()) session.screen.theme(theme);
+    }
+    if (nextLang && nextLang !== lang) window.__setLang(nextLang);
+  };
 
   /* ---------- i18n bridge (softkey/snippets/sym keys from omta) ---------- */
   var dict = window.OMT_KB_I18N || {};
@@ -41,6 +48,9 @@
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
       el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
     });
+    document.querySelectorAll('[data-i18n-aria-label]').forEach(function (el) {
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria-label')));
+    });
     if (window.__omtKb) {
       try {
         window.__omtKb.renderQwerty();
@@ -58,84 +68,47 @@
     document.documentElement.lang = next;
     document.documentElement.classList.toggle('lang-zh', next === 'zh');
     document.documentElement.classList.toggle('lang-en', next === 'en');
+    document.title = next === 'zh' ? 'oh-my-term 终端演示' : 'oh-my-term terminal demo';
+    var labels = { demoSessionSearch: ['搜索会话', 'Search sessions'], demoDeviceSearch: ['搜索设备', 'Search devices'],
+      demoNewDeviceSearch: ['搜索设备', 'Search devices'] };
+    for (var id in labels) document.getElementById(id).placeholder = labels[id][next === 'zh' ? 0 : 1];
     applyI18n();
+    workspace.render();
   };
-
-  /* ---------- demo terminal line ---------- */
-  function renderLine() { if (phoneLine) phoneLine.textContent = phoneLine._buf || ''; }
-
-  function pushToolLine(html) {
-    if (!phoneTerm) return;
-    var tui = phoneTerm.querySelector('.tui');
-    var status = tui.querySelector('.tui-status');
-    var div = document.createElement('div');
-    div.className = 'tool';
-    div.innerHTML = html;
-    tui.insertBefore(div, status);
-    while (tui.querySelectorAll('.tool, .tool-out').length > 7) {
-      var first = tui.querySelector('.tool, .tool-out');
-      if (!first || first === status) break;
-      first.remove();
-    }
-  }
-
-  function kbSend(seq) {
-    if (!phoneLine) return;
-    /* first keypress takes the buffer over from the typing animation */
-    if (phoneLine._buf === undefined) {
-      phoneLine._cancelled = true;
-      phoneLine._buf = phoneLine.textContent;
-    }
-    if (seq === '\r' || seq === '\n') {
-      var text = (phoneLine._buf || '').trim();
-      phoneLine._buf = '';
-      renderLine();
-      if (text) {
-        pushToolLine('<span class="t-cyan">⏺</span> <span class="t-dim">' + text.replace(/</g, '&lt;') + '</span>');
-        pushToolLine('<span class="t-faint">&nbsp;⎿ </span><span class="t-green">✓ <span class="l-zh">已送达 ' + currentSess + '</span><span class="l-en">sent to ' + currentSess + '</span></span>');
-      }
-      return;
-    }
-    if (seq === '\x7f') { phoneLine._buf = (phoneLine._buf || '').slice(0, -1); renderLine(); return; }
-    if (seq === '\x1b') { phoneLine._buf = ''; renderLine(); return; }
-    if (seq === '\x03') { /* Ctrl+C: show the caret notation, like a real TUI */
-      phoneLine._buf = '';
-      renderLine();
-      pushToolLine('<span class="t-faint">^C</span>');
-      return;
-    }
-    if (seq.length > 0 && seq.charCodeAt(0) >= 32) {
-      phoneLine._buf = (phoneLine._buf || '') + seq;
-      renderLine();
-    }
-    /* arrows, tab and other control sequences: visual no-op in the demo */
-  }
-
-  /* ---------- typing animation ---------- */
-  function typeInto(el, text, speed, startDelay) {
-    if (!el) return;
-    if (reduceMotion) { el.textContent = text; return; }
-    var i = 0;
-    setTimeout(function step() {
-      if (el._cancelled) return;
-      el.textContent = text.slice(0, ++i);
-      if (i < text.length) setTimeout(step, speed + Math.random() * 55);
-    }, startDelay);
-  }
 
   /* ---------- host contract ---------- */
   var host = {
-    isMobile: function () { return true; },
-    canSend: function () { return true; },
-    send: function (seq) { sent.push(seq); kbSend(seq); },
-    requestFit: function () {},
+    isMobile: function () { return root.dataset.device === 'mobile'; },
+    canSend: function () { return workspace.visible.length > 0; },
+    send: function (seq) { sent.push(seq); workspace.send(seq); },
+    requestFit: function () { for (var id of workspace.visible) workspace.sessions.get(id).screen.resize(); },
     syncGeometry: function () {},
     inputSuppressed: function () { return false; },
-    forEachTextarea: function () {},
+    forEachTextarea: function (visit) { for (var id of workspace.visible) visit(workspace.sessions.get(id).screen.terminal.textarea); },
     focusTerminal: function () {},
+    normalFloatingKeyboardMode: function () { return root.dataset.view === 'normal' ? floatingKeyboard : null; },
+    isFloatingKeyboard: function () { return root.dataset.view === 'normal' && floatingKeyboard; },
+    toggleNormalFloatingKeyboard: function () { setFloatingKeyboard(!floatingKeyboard); },
+    keyboardExpansionChanged: function (expanded) { if (expanded) root.dataset.nativeInput = 'false'; },
+    switchToNativeKeyboard: function () {
+      window.__omtKb.collapseSoftKeyboard();
+      root.dataset.nativeInput = 'true';
+      var session = workspace.activeSession;
+      if (session) {
+        session.screen.terminal.textarea.inputMode = 'text';
+        session.screen.terminal.focus();
+      }
+    },
+    readClipboardText: function () { return ''; },
     t: t,
     tHtml: tHtml
   };
+
+  function setFloatingKeyboard(enabled) {
+    floatingKeyboard = enabled;
+    root.dataset.floatingKeyboard = String(enabled);
+    document.querySelector('[data-act="set-normal-floating-keyboard"]').checked = enabled;
+  }
 
   /* Host-side data-act delegation for the static DOM keys — mirrors the
      reference implementation in the kb-harness page. */
@@ -145,7 +118,8 @@
         'soft-key': function (el) { kb.sendSoftKey(el.getAttribute('data-arg-key')); },
         'toggle-modifier': function (el) { kb.toggleModifier(el.getAttribute('data-arg-mod')); },
         'toggle-snippet-panel': function () { kb.toggleSnippetPanel(); },
-        'expand-soft-keyboard': function () { kb.toggleSoftKeyboard(); },
+        'toggle-clipboard-panel': function () { kb.toggleClipboardPanel(); },
+        'expand-soft-keyboard': function () { kb.expandKeyAction(); },
         'collapse-soft-keyboard': function () { kb.collapseSoftKeyboard(); },
         'toggle-settings-panel': function () { kb.toggleSettingsPanel(); },
         'toggle-symbol-layer': function () { kb.toggleSymbolLayer(); },
@@ -164,7 +138,9 @@
       },
       change: {
         'set-flick-gesture': function (el) { kb.setFlickGesture(el.checked); },
-        'set-haptic': function (el) { kb.setHaptic(el.checked); }
+        'set-haptic': function (el) { kb.setHaptic(el.checked); },
+        'set-expand-native': function (el) { kb.setExpandNative(el.checked); },
+        'set-normal-floating-keyboard': function (el) { setFloatingKeyboard(el.checked); }
       },
       contextmenu: {
         'snippet-handle': function (el, ev) { ev.preventDefault(); ev.stopPropagation(); }
@@ -238,17 +214,20 @@
   }
 
   function init() {
-    if (!window.SoftKeyboard || !document.getElementById('softKeyboard')) return;
+    if (!window.__omtSoftKeyboard || !document.getElementById('softKeyboard')) return;
     try {
-      var kb = new SoftKeyboard(host);
-      kb.setup();
+      var component = window.__omtSoftKeyboard;
+      var kb = new component.SoftKeyboard(host, component.lookupPinyin);
+      kb.setup({ floating: true });
+      document.getElementById('softKeyboard').style.display = 'block';
       window.__omtKb = kb;
+      kb.rememberClipboardText('cargo test');
       installKbActs(kb);
       installTouchShim(document.getElementById('softKeyboard'));
       window.__setLang(lang);
       if (reduceMotion && kb.setFlickGesture) kb.setFlickGesture(false);
       /* lead with the full layout: it is the product's signature view */
-      if (!location.hash.includes('collapsed')) kb.toggleSoftKeyboard();
+      if (!location.hash.includes('collapsed')) kb.expandSoftKeyboard();
     } catch (err) {
       if (window.console) console.warn('soft keyboard unavailable:', err);
     }
@@ -256,74 +235,17 @@
       ready: true,
       kb: window.__omtKb || null,
       sent: sent,
-      phoneLine: phoneLine,
+      screen: function (id) { return workspace.sessions.get(id).screen; },
       lang: function () { return lang; }
     };
   }
 
-  /* hamburger: session drawer with Sessions/Devices tabs */
-  var burger = document.querySelector('.ph-burger');
-  var drawer = document.querySelector('.ph-drawer');
-  var phdTabs = Array.prototype.slice.call(document.querySelectorAll('.phd-tab'));
-  var phdPanes = Array.prototype.slice.call(document.querySelectorAll('.phd-pane'));
-  if (burger && drawer) {
-    burger.addEventListener('click', function () {
-      drawer.hidden = !drawer.hidden;
-      if (!drawer.hidden && typeof closeFiles === 'function') closeFiles();
-    });
-    phdTabs.forEach(function (tab) {
-      tab.addEventListener('click', function (e) {
-        e.stopPropagation();
-        phdTabs.forEach(function (t2) { t2.classList.toggle('on', t2 === tab); });
-        phdPanes.forEach(function (p) {
-          p.hidden = p.getAttribute('data-phd-body') !== tab.getAttribute('data-phd');
-        });
-      });
-    });
-    var sessRows = Array.prototype.slice.call(drawer.querySelectorAll('.phd-pane[data-phd-body="sessions"] .phd-row'));
-    sessRows.forEach(function (row) {
-      row.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var name = row.getAttribute('data-sess');
-        if (!name) return;
-        currentSess = name;
-        sessRows.forEach(function (r2) { r2.classList.toggle('phd-sel', r2 === row); });
-        var title = document.querySelector('.ph-title');
-        if (title) title.textContent = name;
-        drawer.hidden = true; /* picked a session */
-      });
-    });
-  }
-  if (location.hash.includes('drawer') && drawer) drawer.hidden = false; /* debug hook */
-
-  /* header ▣ swaps the terminal for a file listing; >_ swaps back */
-  var filesBtn = document.getElementById('phFilesBtn');
-  var termBtn = document.getElementById('phTermBtn');
-  var filesPane = document.querySelector('.ph-files');
-  var tuiEl = document.querySelector('.phone-term .tui');
-  var closeFiles = function () {
-    if (filesPane) filesPane.hidden = true;
-    if (termBtn && filesBtn) { termBtn.classList.add('on'); filesBtn.classList.remove('on'); }
-    if (tuiEl) tuiEl.style.display = '';
-  };
-  if (filesBtn && termBtn && filesPane && tuiEl) {
-    var setView = function (files) {
-      filesBtn.classList.toggle('on', files);
-      termBtn.classList.toggle('on', !files);
-      filesPane.hidden = !files;
-      tuiEl.style.display = files ? 'none' : '';
-    };
-    filesBtn.addEventListener('click', function () { if (drawer) drawer.hidden = true; setView(true); });
-    termBtn.addEventListener('click', function () { setView(false); });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      typeInto(phoneLine, 'run the tests and fix what breaks', 62, 1200);
-      init();
-    });
-  } else {
-    typeInto(phoneLine, 'run the tests and fix what breaks', 62, 1200);
-    init();
-  }
+  var keyboardToggle = document.getElementById('demoKeyboardToggle');
+  keyboardToggle.addEventListener('click', function () {
+    var hidden = root.dataset.keyboardHidden !== 'true';
+    root.dataset.keyboardHidden = String(hidden);
+    keyboardToggle.setAttribute('aria-pressed', String(!hidden));
+  });
+  document.body.classList.toggle('theme-light', root.dataset.theme === 'light');
+  init();
 })();

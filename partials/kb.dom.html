@@ -7,49 +7,66 @@
                     <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowUp" data-i18n-title="softkey_arrow_up">&#x2191;</button>
                     <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="End" data-i18n="softkey_end" data-i18n-title="softkey_end">End</button>
                     <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="PageUp" data-i18n="softkey_page_up" data-i18n-title="softkey_page_up">PgUp</button>
-                    <button class="kb-key kb-special" data-act="toggle-snippet-panel" data-i18n="softkey_snippets" data-i18n-title="softkey_snippets">Snip</button>
+                    <button type="button" class="kb-key kb-special kb-icon" data-lp="snippets" data-act="toggle-clipboard-panel" data-i18n-title="kb_clipboard_key" data-i18n-aria-label="kb_clipboard_key" aria-label="Clipboard history (hold for snippets)"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12h8m-8 4h8"/></svg></button>
                     <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="Backspace" data-i18n-title="softkey_backspace">&#x232B;</button>
                 </div>
                 <div class="kb-row">
-                    <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="Tab" data-i18n="softkey_tab" data-i18n-title="softkey_tab">Tab</button>
-                    <button class="kb-key kb-mod" id="skAlt" data-act="toggle-modifier" data-arg-mod="alt" data-i18n="softkey_alt" data-i18n-title="softkey_alt">Alt</button>
+                    <button class="kb-key kb-special" data-lp="combos" data-grid="tab" data-act="soft-key" data-arg-key="Tab" data-i18n="softkey_tab" data-i18n-title="softkey_tab_combos">Tab</button>
+                    <button class="kb-key kb-mod" data-lp="combos" data-grid="alt" id="skAlt" data-act="toggle-modifier" data-arg-mod="alt" data-i18n="softkey_alt" data-i18n-title="softkey_alt">Alt</button>
                     <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowLeft" data-i18n-title="softkey_arrow_left">&#x2190;</button>
                     <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowDown" data-i18n-title="softkey_arrow_down">&#x2193;</button>
                     <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowRight" data-i18n-title="softkey_arrow_right">&#x2192;</button>
                     <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="PageDown" data-i18n="softkey_page_down" data-i18n-title="softkey_page_down">PgDn</button>
-                    <button class="kb-key kb-special kb-icon" data-act="expand-soft-keyboard" data-i18n-title="softkey_expand_keyboard">&#x25B2;</button>
+                    <button class="kb-key kb-special kb-icon" data-lp="layouts" data-act="expand-soft-keyboard" data-i18n-title="softkey_expand_keyboard" data-i18n-aria-label="softkey_expand_keyboard" aria-label="Open keyboard (hold to choose)">&#x25B2;</button>
                     <button class="kb-key kb-special kb-icon kb-enter" data-lp="repeat" data-act="soft-key" data-arg-key="Enter" data-i18n-title="softkey_enter"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M17 5.5 V13 H8"/><path d="M11.5 9.5 L8 13 L11.5 16.5"/></svg></button>
                 </div>
             </div>
 
-            <div id="kbFull" style="display:none">
-                <div class="kb-row">
-                    <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="Escape" data-i18n="softkey_escape" data-i18n-title="softkey_escape">Esc</button>
-                    <button class="kb-key kb-mod" data-lp="combos" id="skCtrl2" data-act="toggle-modifier" data-arg-mod="ctrl" data-i18n="softkey_ctrl" data-i18n-title="softkey_ctrl">Ctrl</button>
-                    <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="Home" data-i18n="softkey_home" data-i18n-title="softkey_home">Home</button>
-                    <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowUp" data-i18n-title="softkey_arrow_up">&#x2191;</button>
-                    <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="End" data-i18n="softkey_end" data-i18n-title="softkey_end">End</button>
-                    <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="PageUp" data-i18n="softkey_page_up" data-i18n-title="softkey_page_up">PgUp</button>
-                    <button class="kb-key kb-special" data-act="toggle-snippet-panel" data-i18n="softkey_snippets" data-i18n-title="softkey_snippets">Snip</button>
-                    <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="Delete" data-i18n="softkey_delete" data-i18n-title="softkey_delete">Del</button>
+            <div id="kbFull" data-kb-surface="controls" style="display:none">
+                <div id="kbControls">
+                    <div class="kb-row">
+                        <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="Escape" data-i18n="softkey_escape" data-i18n-title="softkey_escape">Esc</button>
+                        <button class="kb-key kb-mod" data-lp="combos" id="skCtrl2" data-act="toggle-modifier" data-arg-mod="ctrl" data-i18n="softkey_ctrl" data-i18n-title="softkey_ctrl">Ctrl</button>
+                        <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="Home" data-i18n="softkey_home" data-i18n-title="softkey_home">Home</button>
+                        <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowUp" data-i18n-title="softkey_arrow_up">&#x2191;</button>
+                        <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="End" data-i18n="softkey_end" data-i18n-title="softkey_end">End</button>
+                        <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="PageUp" data-i18n="softkey_page_up" data-i18n-title="softkey_page_up">PgUp</button>
+                        <button type="button" class="kb-key kb-special kb-icon" data-lp="snippets" data-act="toggle-clipboard-panel" data-i18n-title="kb_clipboard_key" data-i18n-aria-label="kb_clipboard_key" aria-label="Clipboard history (hold for snippets)"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12h8m-8 4h8"/></svg></button>
+                        <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="Delete" data-i18n="softkey_delete" data-i18n-title="softkey_delete">Del</button>
+                    </div>
+                    <div class="kb-row">
+                        <button class="kb-key kb-special" data-lp="combos" data-grid="tab" data-act="soft-key" data-arg-key="Tab" data-i18n="softkey_tab" data-i18n-title="softkey_tab_combos">Tab</button>
+                        <button class="kb-key kb-mod" data-lp="combos" data-grid="alt" id="skAlt2" data-act="toggle-modifier" data-arg-mod="alt" data-i18n="softkey_alt" data-i18n-title="softkey_alt">Alt</button>
+                        <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowLeft" data-i18n-title="softkey_arrow_left">&#x2190;</button>
+                        <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowDown" data-i18n-title="softkey_arrow_down">&#x2193;</button>
+                        <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowRight" data-i18n-title="softkey_arrow_right">&#x2192;</button>
+                        <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="PageDown" data-i18n="softkey_page_down" data-i18n-title="softkey_page_down">PgDn</button>
+                        <button class="kb-key kb-special kb-icon" data-act="collapse-soft-keyboard" data-i18n-title="softkey_collapse_keyboard">▼</button>
+                        <button class="kb-key kb-special kb-icon" data-act="toggle-settings-panel" data-i18n-title="softkey_settings">&#x2699;</button>
+                    </div>
                 </div>
-                <div class="kb-row">
-                    <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="Tab" data-i18n="softkey_tab" data-i18n-title="softkey_tab">Tab</button>
-                    <button class="kb-key kb-mod" id="skAlt2" data-act="toggle-modifier" data-arg-mod="alt" data-i18n="softkey_alt" data-i18n-title="softkey_alt">Alt</button>
-                    <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowLeft" data-i18n-title="softkey_arrow_left">&#x2190;</button>
-                    <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowDown" data-i18n-title="softkey_arrow_down">&#x2193;</button>
-                    <button class="kb-key kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="ArrowRight" data-i18n-title="softkey_arrow_right">&#x2192;</button>
-                    <button class="kb-key kb-special" data-lp="repeat" data-act="soft-key" data-arg-key="PageDown" data-i18n="softkey_page_down" data-i18n-title="softkey_page_down">PgDn</button>
-                    <button class="kb-key kb-special kb-icon" data-act="collapse-soft-keyboard" data-i18n-title="softkey_collapse_keyboard">▼</button>
-                    <button class="kb-key kb-special kb-icon" data-act="toggle-settings-panel" data-i18n-title="softkey_settings">&#x2699;</button>
+                <div id="kbIme" class="kb-ime">
+                    <span class="kb-ime-input"></span>
+                    <div class="kb-ime-candidates"></div>
+                    <div class="kb-ime-actions">
+                        <button type="button" id="kbImeClear" class="kb-key kb-special kb-icon" data-i18n-title="kb_ime_clear" data-i18n-aria-label="kb_ime_clear">
+                            <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="m5 5 8 8m0-8-8 8"/></svg>
+                        </button>
+                        <button type="button" id="kbImeExpand" class="kb-key kb-special kb-icon" aria-expanded="false" data-i18n-title="kb_ime_expand" data-i18n-aria-label="kb_ime_expand">
+                            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m5 6 4-4 4 4m-8 6 4 4 4-4"/></svg>
+                        </button>
+                    </div>
                 </div>
 
                 <div id="qwertyLayer"></div>
+                <div id="numPadLayer" style="display:none"></div>
 
                 <div id="symbolLayer" style="display:none">
                     <div id="symGrid"></div>
                     <div class="kb-row" id="symTabRow">
-                        <button class="kb-key kb-wide-1_5 kb-special" data-act="toggle-symbol-layer" data-i18n="sym_abc">ABC</button>
+                        <button class="kb-key kb-symbol-toggle kb-special" data-act="toggle-symbol-layer" data-i18n="sym_abc">ABC</button>
+                        <div class="kb-symbol-tabs" id="symTabs"></div>
+                        <button type="button" class="kb-key kb-symbol-backspace kb-special kb-icon" data-lp="repeat" data-act="soft-key" data-arg-key="Backspace" data-i18n-title="softkey_backspace" data-i18n-aria-label="softkey_backspace" aria-label="Backspace">&#x232B;</button>
                     </div>
                 </div>
             </div>
@@ -74,6 +91,14 @@
                     <button data-act="toggle-settings-panel" data-i18n="close">Close</button>
                 </div>
                 <div class="st-body">
+                    <label class="st-toggle" hidden>
+                        <input type="checkbox" data-act="set-normal-floating-keyboard">
+                        <span data-i18n="kb_floating_mode">Floating mode</span>
+                    </label>
+                    <fieldset class="kb-input-settings">
+                        <legend data-i18n="kb_input_layouts">Keyboards</legend>
+                        <div class="kb-input-layouts"></div>
+                    </fieldset>
                     <label class="st-toggle">
                         <input type="checkbox" id="setFlick" checked data-act="set-flick-gesture">
                         <span data-i18n="softkey_flick_anim">Letter animation on flick</span>
@@ -81,6 +106,10 @@
                     <label class="st-toggle">
                         <input type="checkbox" id="setHaptic" checked data-act="set-haptic">
                         <span data-i18n="softkey_haptic">Vibration feedback</span>
+                    </label>
+                    <label class="st-toggle">
+                        <input type="checkbox" id="setExpandNative" data-act="set-expand-native">
+                        <span data-i18n="softkey_expand_native">Tap the expand key to open the system keyboard</span>
                     </label>
                     <div class="st-row">
                         <span data-i18n="softkey_lp_delay">Long-press delay</span>
@@ -120,27 +149,48 @@
                 </div>
             </div>
 
-            <div id="snippetPanel">
-                <div class="sp-header">
-                    <span data-i18n="snippets">Snippets</span>
-                    <button data-act="start-add-snippet"><span aria-hidden="true">+</span> <span data-i18n="snippets_add">Add</span></button>
-                    <button id="spSortBtn" data-act="toggle-sort-mode" data-i18n="snippets_sort">Sort</button>
-                    <button data-act="toggle-snippet-panel" data-i18n="close">Close</button>
-                </div>
-                <div class="sp-form" id="spForm">
-                    <input type="text" id="spLabel" data-i18n-placeholder="snippets_label_placeholder" placeholder="Label (e.g. list files)" />
-                    <textarea id="spContent" rows="3" data-i18n-placeholder="snippets_content_placeholder" placeholder="Content (e.g. ls -la)"></textarea>
-                    <div class="sp-insert">
-                        <span data-i18n="snippets_insert">Insert:</span>
-                        <button type="button" data-act="insert-snippet-char" data-arg-char="nl" data-i18n="snippets_ins_newline">Newline</button>
-                        <button type="button" data-act="insert-snippet-char" data-arg-char="tab" data-i18n="snippets_ins_tab">Tab</button>
-                        <button type="button" data-act="insert-snippet-char" data-arg-char="esc" data-i18n="snippets_ins_esc">ESC</button>
+            <div id="kbLibraryPanel" hidden>
+                <div class="kb-library-header">
+                    <div class="kb-library-tabs" role="tablist" data-i18n-aria-label="kb_clipboard_key">
+                        <button type="button" id="kbClipboardTab" role="tab" aria-controls="kbClipboardPanel" aria-selected="true" data-i18n="kb_clipboard_title">Clipboard</button>
+                        <button type="button" id="kbSnippetTab" role="tab" aria-controls="snippetPanel" aria-selected="false" data-i18n="snippets">Snippets</button>
                     </div>
-                    <div class="sp-form-btns">
-                        <button class="sp-save" data-act="save-snippet" data-i18n="save">Save</button>
-                        <button class="sp-cancel" data-act="cancel-snippet-form" data-i18n="cancel">Cancel</button>
-                    </div>
+                    <button type="button" id="kbClipboardClear" data-i18n="clear">Clear</button>
+                    <button type="button" data-kb-snippet-action hidden data-act="start-add-snippet" data-i18n="snippets_add">Add</button>
+                    <button type="button" data-kb-snippet-action hidden id="spSortBtn" data-act="toggle-sort-mode" data-i18n="snippets_sort">Sort</button>
+                    <button type="button" id="kbLibraryClose" data-i18n="close">Close</button>
                 </div>
-                <div class="sp-list" id="spList"></div>
+                <section id="kbClipboardPanel" role="tabpanel" aria-labelledby="kbClipboardTab" hidden>
+                    <div class="sp-list"></div>
+                </section>
+                <section id="snippetPanel" role="tabpanel" aria-labelledby="kbSnippetTab" hidden>
+                    <div class="sp-list" id="spList"></div>
+                </section>
             </div>
+            <dialog id="kbClipboardEdit" class="kb-library-editor" aria-labelledby="kbClipboardEditTitle">
+                <form method="dialog">
+                    <h3 id="kbClipboardEditTitle" data-i18n="kb_clipboard_edit">Edit and paste</h3>
+                    <textarea rows="5" autofocus spellcheck="false" aria-labelledby="kbClipboardEditTitle"></textarea>
+                    <div class="modal-actions">
+                        <button type="button" class="modal-btn" data-i18n="cancel">Cancel</button>
+                        <button type="submit" class="modal-btn primary" data-i18n="kb_clipboard_paste">Paste</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <dialog id="spForm" class="kb-library-editor sp-form" aria-labelledby="kbSnippetEditTitle">
+                <h3 id="kbSnippetEditTitle" data-i18n="snippets">Snippets</h3>
+                <input type="text" id="spLabel" data-i18n-placeholder="snippets_label_placeholder" placeholder="Label (e.g. list files)" autofocus>
+                <textarea id="spContent" rows="3" data-i18n-placeholder="snippets_content_placeholder" placeholder="Content (e.g. ls -la)"></textarea>
+                <div class="sp-insert">
+                    <span data-i18n="snippets_insert">Insert:</span>
+                    <button type="button" data-act="insert-snippet-char" data-arg-char="nl" data-i18n="snippets_ins_newline">Newline</button>
+                    <button type="button" data-act="insert-snippet-char" data-arg-char="tab" data-i18n="snippets_ins_tab">Tab</button>
+                    <button type="button" data-act="insert-snippet-char" data-arg-char="esc" data-i18n="snippets_ins_esc">ESC</button>
+                </div>
+                <div class="sp-form-btns">
+                    <button type="button" class="sp-cancel" data-act="cancel-snippet-form" data-i18n="cancel">Cancel</button>
+                    <button type="button" class="sp-save" data-act="save-snippet" data-i18n="save">Save</button>
+                </div>
+            </dialog>
         </div>

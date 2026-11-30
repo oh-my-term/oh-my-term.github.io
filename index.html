@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=36a09ad2d2">
+<link rel="stylesheet" href="styles.css?v=f446fd593c">
 <script>
 (function () {
   var t = null;
@@ -101,17 +101,19 @@
       </div>
       <p class="hero-note reveal d4">Windows · macOS · Linux</p>
     </div>
-    <figure class="split-preview reveal d2">
-      <a class="split-screenshot-dark" href="assets/split-view.webp" target="_blank" rel="noopener" aria-labelledby="split-caption">
-        <img src="assets/split-view.webp" width="1560" height="848" loading="lazy" fetchpriority="high" alt="">
-      </a>
-      <a class="split-screenshot-light" href="assets/split-view-light.webp" target="_blank" rel="noopener" aria-labelledby="split-caption">
-        <img src="assets/split-view-light.webp" width="1560" height="848" loading="lazy" fetchpriority="high" alt="">
-      </a>
-      <figcaption id="split-caption">
-        <span class="l-zh">分屏截图 · 智能体、测试和日志示例</span>
-        <span class="l-en">Split View screenshot · Example agent, test, and log sessions</span>
-      </figcaption>
+    <figure class="terminal-demo reveal d2" id="terminal-demo" data-device="desktop">
+      <div class="demo-switches" hidden>
+        <div class="demo-switch-group" role="group" aria-label="Device" data-label-zh="设备" data-label-en="Device">
+          <button type="button" data-demo-device="desktop" aria-pressed="true"><span class="l-zh">桌面端</span><span class="l-en">Desktop</span></button>
+          <button type="button" data-demo-device="mobile" aria-pressed="false"><span class="l-zh">移动端</span><span class="l-en">Mobile</span></button>
+        </div>
+        <div class="demo-switch-group" role="group" aria-label="View" data-label-zh="视图" data-label-en="View">
+          <button type="button" data-demo-view="split" aria-pressed="true"><span class="l-zh">分屏</span><span class="l-en">Split View</span></button>
+          <button type="button" data-demo-view="normal" aria-pressed="false"><span class="l-zh">普通视图</span><span class="l-en">Normal View</span></button>
+        </div>
+      </div>
+      <iframe class="terminal-demo-frame phone-frame" src="demo-phone.html?device=desktop&amp;view=split&amp;v=1f12c954e9" title="Interactive oh-my-term terminal demo" width="656" height="398"></iframe>
+      <figcaption><span class="l-zh">示例会话 · 可切换窗格、试输入</span><span class="l-en">Sample sessions · Switch panes and try typing</span></figcaption>
     </figure>
   </div>
 </section>
@@ -195,10 +197,7 @@
       </p>
       <a class="detail-link" href="pricing.html"><span class="l-zh">查看 App Store 和 Google Play 的上架进度与价格 →</span><span class="l-en">See App Store and Google Play pricing and availability →</span></a>
     </div>
-    <figure class="phone-demo reveal d1">
-      <iframe class="phone-frame" src="demo-phone.html" title="Interactive oh-my-term terminal keyboard demo" loading="lazy" width="318" height="660"></iframe>
-      <figcaption><span class="l-zh">试试 Esc、Ctrl 或方向键</span><span class="l-en">Try Esc, Ctrl, or the arrow keys</span></figcaption>
-    </figure>
+    <a class="btn btn-ghost reveal d1" href="#terminal-demo" data-demo-preset="mobile"><span class="l-zh">试用移动端演示 ↑</span><span class="l-en">Try the mobile demo ↑</span></a>
   </div>
 </section>
 
@@ -360,5 +359,6 @@
 </footer>
 
 <script src="app.js?v=152469be4a"></script>
+<script src="home-demo.js?v=b133504e38"></script>
 </body>
 </html>

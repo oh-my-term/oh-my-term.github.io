@@ -7,10 +7,16 @@ detected from the browser and switchable in the nav (persisted in `localStorage`
 
 ## Notable
 
-- The mobile soft keyboard in the homepage phone demo is the **real Soft Keyboard v3
-  component** from the product, published in the same minified form it ships to
-  users. It runs inside `demo-phone.html` (a same-origin iframe) so the
-  component keeps its own viewport and its own memory-backed storage.
+- The homepage demo switches between desktop and mobile, with Normal View and
+  Split View on each. Hover with a mouse, tap on a touchscreen, or use the buttons
+  with a keyboard. The terminal shares the client's xterm.js 5.5.0 and Fit addon
+  (MIT, see `assets/xterm/`). The workspace runs locally with sample devices,
+  sessions, commands and output. Split View supports broadcast, grid sizing,
+  draggable dividers and pane actions.
+- The mobile demo uses the product's **Soft Keyboard v3** from omta 4.2.106,
+  including the Pinyin dictionary and clipboard history. It runs inside the
+  same-origin `demo-phone.html` iframe with memory-backed storage and a sample
+  clipboard entry.
   `tools/build_kb.py` re-extracts and minifies it from an omta checkout
   (anchor-based, validates required ids, regenerates `assets/` and re-injects
   the DOM into `demo-phone.html`):
@@ -20,7 +26,7 @@ detected from the browser and switchable in the nav (persisted in `localStorage`
   ```
 
 - `test-kb.html` drives the iframe demo headlessly and asserts the full chain
-  (expand-by-default, Esc / Ctrl+C through the pointer shim, buffer handoff,
+  (expand-by-default, Esc / Ctrl+C through the pointer shim, input rendered by xterm,
   storage isolation, i18n bridge): all 15 checks print PASS.
 - The social preview (`assets/og.png`) is a 1200 × 630 screenshot of `og.html`.
 - Fonts are self-hosted latin subsets (IBM Plex Mono, Instrument Serif — both
