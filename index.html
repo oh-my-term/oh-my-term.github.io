@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>oh-my-term — 为 Vibe Coding 而生的终端管理器</title>
-<meta name="description" content="在自己的机器上运行命令行智能体，随时换设备接着看同一会话。用分屏并排查看智能体、测试和日志。Windows、macOS 和 Linux 桌面版免费下载。">
+<meta name="description" content="把命令行智能体跑在自己的机器上，关掉客户端或手机电脑断网也不影响任务运行，换台设备随时接手。支持分屏并排查看智能体、测试和日志，桌面版免费下载。">
 <meta property="og:title" content="oh-my-term — The terminal manager built for Vibe Coding">
-<meta property="og:description" content="Run CLI agents on your own machines. Follow agents, tests, and logs in Split View, and pick up the same sessions on another device.">
+<meta property="og:description" content="Run CLI agents on your own machines. Tasks keep running even if you close the client or lose network on your phone or laptop. Follow agents, tests, and logs in Split View.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ohmyterm.com/">
 <link rel="canonical" href="https://ohmyterm.com/">
@@ -92,8 +92,8 @@
         <span class="l-en">The terminal manager built for <em>Vibe&nbsp;Coding</em></span>
       </h1>
       <p class="hero-sub reveal d2">
-        <span class="l-zh">让 Codex、Claude Code、Antigravity、Pi 等命令行智能体在自己的机器上运行。关掉客户端或断网，任务照常跑。换台设备，接着看原来的会话。</span>
-        <span class="l-en">Let CLI agents (Codex, Claude Code, Antigravity, Pi, and more) work on your own machines. Tasks keep running if you close the app or lose your connection. Pick up the same sessions from another device.</span>
+        <span class="l-zh">把 Codex、Claude Code、Antigravity、Pi 等命令行智能体跑在自己的机器上。就算关掉客户端，或者手机、电脑断了网，目标机器上的任务依然照常运行；换一台设备打开，也能接着看原来的会话。</span>
+        <span class="l-en">Run CLI agents (Codex, Claude Code, Antigravity, Pi, and more) on your own machines. Closing the client or losing network on your phone or laptop won't stop tasks running on the host. Open another device and pick up the same session.</span>
       </p>
       <div class="hero-cta reveal d3">
         <a class="btn btn-primary" href="getting-started.html?platform=desktop#download"><span class="l-zh">免费下载桌面版</span><span class="l-en">Free desktop download</span></a>
@@ -137,15 +137,15 @@
     <div class="split-grid">
       <article class="split-detail reveal">
         <h3><span class="l-zh">按任务排窗格</span><span class="l-en">Arrange panes around the work</span></h3>
-        <p><span class="l-zh">把不同设备的会话放进同一张网格，拖动窗格换位置或调整大小。在宽屏上可以临时放大某一格，再回到原布局。</span><span class="l-en">Put sessions from different machines in one grid, then drag panes to move or resize them. On a wide screen, expand a pane for a closer look, then return to your layout.</span></p>
+        <p><span class="l-zh">把不同机器上的会话放进同一张网格，拖动窗格就能换位置或调大小。宽屏下可以临时放大某一格，看完再恢复原布局。</span><span class="l-en">Put sessions from different machines in one grid, then drag panes to move or resize them. On a wide screen, expand a pane for a closer look, then return to your layout.</span></p>
       </article>
       <article class="split-detail reveal d1">
         <h3><span class="l-zh">同一条指令，发给多个会话</span><span class="l-en">Send one instruction to several sessions</span></h3>
-        <p><span class="l-zh">选中要接收的会话，一次发出相同的提示词。各自的输出留在各自的窗格，方便同时跟进。</span><span class="l-en">Choose the recipients and send the same prompt in one go. Each session keeps its output in its own pane so you can follow their progress side by side.</span></p>
+        <p><span class="l-zh">勾选要接收的会话，一次发出同一段指令。各自的输出留在各自的窗格里，方便并排对比和跟进。</span><span class="l-en">Choose the recipients and send the same prompt in one go. Each session keeps its output in its own pane so you can compare and follow progress side by side.</span></p>
       </article>
       <article class="split-detail reveal d2">
         <h3><span class="l-zh">给布局起名，下次接着用</span><span class="l-en">Name a layout and reopen it later</span></h3>
-        <p><span class="l-zh">把常用的会话组合存成有名字的分屏。每个窗格还可以单独调字号、暂停输出或打开文件。</span><span class="l-en">Save familiar sets of sessions as named Split Views. Adjust the font, pause output, or open Files separately for each pane.</span></p>
+        <p><span class="l-zh">把常用的会话组合存成命名分屏，下次直接打开。每个窗格还能单独调字号、暂停滚动输出或打开文件面板。</span><span class="l-en">Save familiar sets of sessions as named Split Views to reopen anytime. Adjust the font, pause output, or open Files separately for each pane.</span></p>
       </article>
     </div>
     <a class="detail-link" href="docs/omtn.html#omtn-split"><span class="l-zh">分屏使用指南 →</span><span class="l-en">Split View guide →</span></a>
@@ -161,27 +161,27 @@
     <div class="bento">
       <article class="cell reveal">
         <h3><span class="l-zh">离开客户端，任务照跑</span><span class="l-en">Tasks keep running when you leave</span></h3>
-        <p><span class="l-zh">终端会话留在你的机器上。关掉客户端或遇到断网，任务仍在设备上运行。重新连接时恢复终端画面和最近输出。</span><span class="l-en">Sessions live on your machines. Close the app or lose your connection and the task keeps going on the host. Reconnect to restore the screen and recent output.</span></p>
+        <p><span class="l-zh">终端会话实际跑在你自己的机器上。关掉客户端，或者手机、电脑临时断网，都不会打断目标机器上的任务；重新连上时，画面和最近输出会自动恢复。</span><span class="l-en">Sessions run on your own machines. Closing the client or losing network on your phone or laptop never interrupts tasks on the host. Reconnect anytime to restore the screen and recent output.</span></p>
       </article>
       <article class="cell reveal d1">
         <h3><span class="l-zh">直接处理远端文件</span><span class="l-en">Work with remote files</span></h3>
-        <p><span class="l-zh">从会话打开文件面板，浏览、预览、编辑、上传或下载文件。终端里识别出的路径也可以直接跳到文件面板。</span><span class="l-en">Open Files from a session to browse, preview, edit, upload, or download. Jump straight to Files from a recognized path in the terminal.</span></p>
+        <p><span class="l-zh">在会话里直接打开文件面板，浏览、预览、编辑或上传下载，不用另开 scp。终端输出里的文件路径也可以一键定位到文件面板。</span><span class="l-en">Open Files right from a session to browse, preview, edit, upload, or download without opening scp. Recognized paths in terminal output jump straight to Files.</span></p>
       </article>
       <article class="cell reveal d2">
         <h3><span class="l-zh">设备之间直传</span><span class="l-en">Send files and text between devices</span></h3>
-        <p><span class="l-zh">在「直传」面板把文字和文件发到同一账号下可直接连通的设备，传输内容端到端加密。</span><span class="l-en">Use Peers to send end-to-end encrypted text and files to directly reachable devices on the same account.</span></p>
+        <p><span class="l-zh">在「直传」面板里，把文字和文件直接发给同一账号下可连通的另一台设备，传输内容全程端到端加密。</span><span class="l-en">Use Peers to send end-to-end encrypted text and files directly to another reachable device on the same account.</span></p>
       </article>
       <article class="cell reveal">
         <h3><span class="l-zh">在侧栏查看任务状态</span><span class="l-en">See task status in the sidebar</span></h3>
-        <p><span class="l-zh">按项目给会话分组，看哪些任务还在运行、哪些已经完成待查看。切换设备后也能看到同步的状态。</span><span class="l-en">Group sessions by project and see which tasks are working or ready for review. Status follows you when you switch devices.</span></p>
+        <p><span class="l-zh">按项目给会话分组，侧栏直接标出哪些任务还在运行、哪些已经跑完等你查看，换台设备打开也能看到同步后的状态。</span><span class="l-en">Group sessions by project and see in the sidebar which tasks are still running or finished and waiting for review. Status stays synced across your devices.</span></p>
       </article>
       <article class="cell reveal d1">
-        <h3><span class="l-zh">用 SSH 添加设备</span><span class="l-en">Add a machine over SSH</span></h3>
-        <p><span class="l-zh">有 SSH 访问权限时，可以在桌面客户端里安装并注册设备端。也可以复制安装命令，在目标机器上执行。</span><span class="l-en">If you have SSH access, install and register the device agent from the desktop app. You can also copy the install command and run it on the target machine.</span></p>
+        <h3><span class="l-zh">用 SSH 添加机器</span><span class="l-en">Add a machine over SSH</span></h3>
+        <p><span class="l-zh">只要目标机器开着 SSH，在桌面客户端里就能直接装好并注册设备端（omtc）；也可以复制安装命令，自己贴到目标机器上执行。</span><span class="l-en">If you have SSH access, install and register the device agent (omtc) right from the desktop client. You can also copy the install command and run it on the target machine.</span></p>
       </article>
       <article class="cell reveal d2">
         <h3><span class="l-zh">直连与加密中继</span><span class="l-en">Direct connections and encrypted relay</span></h3>
-        <p><span class="l-zh">网络条件允许时可走 P2P 直连。启用中继的服务端也能在直连不可用时转发加密数据。</span><span class="l-en">Connect peer to peer (P2P) when the network allows. A server with relay enabled can forward encrypted traffic when a direct connection is unavailable.</span></p>
+        <p><span class="l-zh">网络条件允许时优先走 P2P 直连，延迟更低；直连不通时，只要服务端开了中继，就会自动改走加密中继转发。</span><span class="l-en">Connect peer to peer (P2P) for lower latency when the network allows. When a direct path fails, a server with relay enabled automatically forwards the encrypted traffic.</span></p>
       </article>
     </div>
   </div>
@@ -213,13 +213,13 @@
       <span class="l-zh">会话是怎么流动的</span><span class="l-en">How a session flows</span>
     </h2>
     <p class="sec-sub reveal d2">
-      <span class="l-zh">omtn 连接运行会话的 omtc。网络允许时走直连，启用中继的 omts 也可以转发加密数据。</span>
-      <span class="l-en">omtn connects to the omtc agent running your session. It can connect directly or send encrypted data through omts when relay is enabled.</span>
+      <span class="l-zh">客户端（omtn）直接连向跑在目标机器上的设备端（omtc）。网络允许时两端直连；连不通时，由开启中继的服务端（omts）转发加密数据。</span>
+      <span class="l-en">The client (omtn) connects to the device agent (omtc) running on your machine. They connect directly when the network allows, or route encrypted traffic through the server (omts) when relay is enabled.</span>
     </p>
     <figure class="arch-fig reveal">
       <iframe class="arch-live" src="architecture/overview.html?theme=dark&embed=1" title="oh-my-term architecture diagram" loading="lazy" width="1280" height="800"></iframe>
       <figcaption>
-        <span class="fig-cap"><span class="l-zh">整体架构：omtn 客户端 · omts 中继 · omtc 设备端</span><span class="l-en">The whole picture: omtn client · omts relay · omtc device agent</span></span>
+        <span class="fig-cap"><span class="l-zh">整体架构：omtn 客户端 · omts 服务端/中继 · omtc 设备端</span><span class="l-en">The whole picture: omtn client · omts server/relay · omtc device agent</span></span>
         <a class="arch-link" href="architecture/overview.html" target="_blank" rel="noopener"><span class="l-zh">英文交互图 ↗</span><span class="l-en">Interactive diagram ↗</span></a>
       </figcaption>
     </figure>
@@ -240,19 +240,19 @@
     </p>
 
     <div class="chain reveal d2" aria-hidden="true">
-      <div class="ch-node"><span class="ch-k">Ed25519</span><span class="ch-v l-zh">设备密钥本地生成</span><span class="ch-v l-en">keys born on device</span></div>
+      <div class="ch-node"><span class="ch-k">Ed25519</span><span class="ch-v l-zh">机器密钥本地生成</span><span class="ch-v l-en">keys born on device</span></div>
       <div class="ch-link"><span class="ch-lab">16-hex commit</span></div>
-      <div class="ch-node"><span class="ch-k">TOFU</span><span class="ch-v l-zh">首次接入人工确认</span><span class="ch-v l-en">pinned on first connect</span></div>
+      <div class="ch-node"><span class="ch-k">TOFU</span><span class="ch-v l-zh">首次连接核对指纹</span><span class="ch-v l-en">verified on first connect</span></div>
       <div class="ch-link"><span class="ch-lab">AES-256-GCM</span></div>
-      <div class="ch-node"><span class="ch-k">E2E</span><span class="ch-v l-zh">中继只见密文</span><span class="ch-v l-en">relay sees ciphertext</span></div>
+      <div class="ch-node"><span class="ch-k">E2E</span><span class="ch-v l-zh">中继只转发密文</span><span class="ch-v l-en">relay sees ciphertext</span></div>
       <div class="ch-link"><span class="ch-lab">signed metainfo</span></div>
-      <div class="ch-node"><span class="ch-k">UPDATE</span><span class="ch-v l-zh">验签后才自升级</span><span class="ch-v l-en">verify, then update</span></div>
+      <div class="ch-node"><span class="ch-k">UPDATE</span><span class="ch-v l-zh">验签通过才更新</span><span class="ch-v l-en">verify, then update</span></div>
     </div>
 
     <figure class="arch-fig reveal d1">
       <iframe class="arch-live" src="architecture/trust.html?theme=dark&embed=1" title="oh-my-term trust chain diagram" loading="lazy" width="1280" height="800"></iframe>
       <figcaption>
-        <span class="fig-cap"><span class="l-zh">会话身份（TOFU）与签名更新，各自成链</span><span class="l-en">Session identity (TOFU) and signed updates — two separate chains</span></span>
+        <span class="fig-cap"><span class="l-zh">设备身份核验（TOFU）与签名更新，各自独立</span><span class="l-en">Device identity (TOFU) and signed updates, verified independently</span></span>
         <a class="arch-link" href="architecture/trust.html" target="_blank" rel="noopener"><span class="l-zh">英文交互图 ↗</span><span class="l-en">Interactive diagram ↗</span></a>
       </figcaption>
     </figure>
@@ -260,15 +260,15 @@
     <div class="sec-grid">
       <article class="scard reveal">
         <h3><span class="l-zh">中继读不到内容</span><span class="l-en">The relay reads no content</span></h3>
-        <p><span class="l-zh">终端与文件载荷全程 AES-256-GCM 端到端加密——中继服务器只转发它读不懂的密文。</span><span class="l-en">Terminal and file payloads travel end-to-end encrypted with AES-256-GCM. The relay forwards ciphertext it cannot read — session content does not exist for it.</span></p>
+        <p><span class="l-zh">终端内容和传输的文件全程采用 AES-256-GCM 端到端加密。中继服务器只管转发密文，读不到明文。</span><span class="l-en">Terminal data and file transfers are end-to-end encrypted with AES-256-GCM. The relay only forwards ciphertext it cannot read.</span></p>
       </article>
       <article class="scard reveal d1">
-        <h3><span class="l-zh">Ed25519 身份 + TOFU</span><span class="l-en">Ed25519 identity, TOFU-pinned</span></h3>
-        <p><span class="l-zh">设备密钥在设备本地生成，首次接入核对 16 位校验码（Bootstrap Commit），此后双向验证，拦截冒名设备。</span><span class="l-en">Device keys are generated on the device; the first connection is pinned by verifying a 16-character Bootstrap Commit, then verified mutually — impostor devices are rejected.</span></p>
+        <h3><span class="l-zh">Ed25519 身份 + 首次核验</span><span class="l-en">Ed25519 identity + first-connect check</span></h3>
+        <p><span class="l-zh">身份密钥在目标机器本地生成。首次连接时核对 16 位设备指纹（Bootstrap Commit，类似 SSH 首次连新主机），此后自动双向验证，拦截冒充设备。</span><span class="l-en">Identity keys are generated locally on the target machine. On first connect, verify its 16-character fingerprint (Bootstrap Commit, much like SSH); after that, both sides authenticate automatically and reject impostors.</span></p>
       </article>
       <article class="scard reveal d2">
-        <h3><span class="l-zh">签名更新信任链</span><span class="l-en">Signed update chain</span></h3>
-        <p><span class="l-zh">发布物经 Ed25519 签名，设备核对钉住公钥的签名与产物哈希后才执行自升级；二进制在 GitHub 公开分发，附 SHA-256 校验和。</span><span class="l-en">Releases are Ed25519-signed; devices verify the signature against the pinned key and check payload hashes before any self-update. Binaries ship publicly on GitHub with SHA-256 checksums.</span></p>
+        <h3><span class="l-zh">签名验证更新</span><span class="l-en">Signed updates</span></h3>
+        <p><span class="l-zh">每个发布版本都附带 Ed25519 签名。自动更新前，程序会用内置的发布公钥核对签名和文件哈希，通过后才替换；所有安装包也在 GitHub 公开，附带 SHA-256 校验和。</span><span class="l-en">Every release carries an Ed25519 signature. Before self-updating, the agent verifies the signature against its pinned release key and checks the file hash. All binaries also ship publicly on GitHub with SHA-256 checksums.</span></p>
       </article>
     </div>
   </div>
@@ -288,19 +288,19 @@
         <div class="dcard-head"><span class="dnum">01</span>
           <h3><span class="l-zh">单机上线</span><span class="l-en">Single node</span></h3>
         </div>
-        <p><span class="l-zh">用 Docker Compose 启动 omts 和 MySQL，由 nginx 提供公网入口。omts 只听 loopback，容器非 root、无 capability 运行。</span><span class="l-en">Run omts and MySQL with Docker Compose and use nginx as the public entry point. omts listens on loopback only; containers run non-root, with no capabilities.</span></p>
+        <p><span class="l-zh">用 Docker Compose 启动 omts 和 MySQL，由 nginx 提供公网入口。omts 默认只监听本机（127.0.0.1），容器以非 root 用户运行并移除多余权限。</span><span class="l-en">Run omts and MySQL with Docker Compose behind nginx as the public entry point. omts listens on 127.0.0.1 only, and containers run as non-root with capabilities dropped.</span></p>
       </article>
       <article class="dcard reveal d1">
         <div class="dcard-head"><span class="dnum">02</span>
           <h3><span class="l-zh">集群滚动升级</span><span class="l-en">Cluster, rolling updates</span></h3>
         </div>
-        <p><span class="l-zh">多节点共享 MySQL，滚动升级时，任务继续在设备上运行，客户端自动重连。会话与设备状态保存在数据库中。</span><span class="l-en">Multiple nodes share MySQL. During rolling upgrades, tasks keep running on the devices and clients reconnect automatically. The database stores session and device state.</span></p>
+        <p><span class="l-zh">多个 omts 节点共享同一个 MySQL。滚动升级时，任务继续在目标机器上运行，客户端会自动重连；会话与设备状态保存在数据库中。</span><span class="l-en">Multiple omts nodes share one MySQL database. During rolling upgrades, tasks keep running on the target machines and clients reconnect automatically. Session and device state stay in the database.</span></p>
       </article>
       <article class="dcard reveal d2">
         <div class="dcard-head"><span class="dnum">03</span>
-          <h3><span class="l-zh">设备端一行接入</span><span class="l-en">Devices join in one line</span></h3>
+          <h3><span class="l-zh">机器一行接入</span><span class="l-en">Add a machine in one step</span></h3>
         </div>
-        <p><span class="l-zh">用桌面客户端通过 SSH 安装 omtc，或在目标机器上执行向导生成的命令。omtc 支持签名自升级。</span><span class="l-en">Install omtc over SSH from the desktop app or run the command generated by the wizard on the target machine. omtc supports signed self-updates.</span></p>
+        <p><span class="l-zh">用桌面客户端通过 SSH 自动安装 omtc，或把向导生成的命令贴到目标机器上执行。omtc 支持验签后的自动升级。</span><span class="l-en">Install omtc over SSH from the desktop client, or run the command generated by the wizard on the target machine. omtc supports signature-verified self-updates.</span></p>
       </article>
     </div>
     <figure class="arch-fig reveal d1">
@@ -346,7 +346,7 @@
       <img class="brand-mark" src="logo-mark.png" alt="" aria-hidden="true">
       <div>
         <div class="foot-name">oh-my-term</div>
-        <div class="foot-tag"><span class="l-zh">为 Vibe Coding 而生的终端管理器</span><span class="l-en">The terminal built for Vibe Coding</span></div>
+        <div class="foot-tag"><span class="l-zh">为 Vibe Coding 而生的终端管理器</span><span class="l-en">The terminal manager built for Vibe Coding</span></div>
       </div>
     </div>
     <nav class="foot-links">

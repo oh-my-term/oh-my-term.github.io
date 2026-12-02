@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>oh-my-term — 开始使用 · Get Started</title>
-<meta name="description" content="三步开始使用 oh-my-term：部署（或选用）omts 服务端、安装桌面/移动客户端、配对设备。Get started with oh-my-term in three steps.">
+<meta name="description" content="三步开始使用 oh-my-term：准备 omts 服务端（自建或免费试用）、安装桌面或移动客户端、连接目标机器。Get started with oh-my-term in three steps.">
 <link rel="canonical" href="https://ohmyterm.com/getting-started.html">
 <meta property="og:title" content="oh-my-term — Get Started">
 <meta property="og:description" content="Deploy a server (or use the free P2P tier), install the client, pair your devices.">
@@ -82,7 +82,7 @@
       <span class="l-en">Three steps to your own AI terminal</span>
     </h1>
     <p class="sec-sub reveal d2">
-      <span class="l-zh">选择自建或官方免费的 omts 服务端，安装客户端，再添加设备。</span>
+      <span class="l-zh">先选好 omts 服务端（自建或免费试用），再装客户端，最后把目标机器接进来。</span>
       <span class="l-en">Choose a self-hosted omts server or the free public instance, install the client, then add a machine.</span>
     </p>
   </div>
@@ -97,14 +97,14 @@
       <article class="gs-card reveal">
         <div class="gs-card-head"><span class="gs-badge"><span class="l-zh">免费 · 仅 P2P 直连</span><span class="l-en">Free · P2P only</span></span></div>
         <h3><span class="l-zh">官方免费 omts</span><span class="l-en">Official free omts</span></h3>
-        <p><span class="l-zh">零部署直接用，实例部署在美国：只支持设备与客户端之间的 P2P 直连，不含中继转发——网络条件差时无法回落。客户端 Server 栏填：</span><span class="l-en">Zero setup, hosted in the US: devices and clients connect peer to peer (P2P) only. No relay forwarding, so weak networks have no fallback. Set it as the Server in the client:</span></p>
+        <p><span class="l-zh">免部署直接试用（实例在美国）。只负责协助客户端与目标机器建立 P2P 直连，不提供中继转发；如果两边网络无法直连，就无法改走中继。客户端登录页的 Server 栏填：</span><span class="l-en">Zero setup, hosted in the US. Helps your client and target machines connect peer to peer (P2P) only, with no relay forwarding; if a direct connection cannot be established, it cannot fall back to a relay. Enter this as the Server in the client:</span></p>
         <p class="gs-addr-row"><code class="gs-addr">https://public-us.ohmyterm.com</code></p>
       </article>
       <article class="gs-card gs-rec reveal d1">
         <div class="gs-card-head"><span class="gs-badge gs-badge-amber"><span class="l-zh">推荐</span><span class="l-en">Recommended</span></span></div>
         <h3><span class="l-zh">自建 omts（推荐）</span><span class="l-en">Self-host omts (recommended)</span></h3>
         <a class="gs-dl" href="docs/omts.html"><span class="l-zh">完整部署文档 →</span><span class="l-en">Full deploy guide →</span></a>
-        <p><span class="l-zh">自己管理服务端与数据，可以按需要开启加密中继、配置第三方登录或部署多节点。</span><span class="l-en">Manage the server and data yourself. Enable encrypted relay, configure third-party sign-in, or deploy multiple nodes as needed.</span></p>
+        <p><span class="l-zh">自己掌控服务端和数据，可以按需开启加密中继（直连不通也能连）、配置飞书/钉钉/GitHub 等第三方登录，或部署多节点高可用。</span><span class="l-en">Keep full control of your server and data. Enable encrypted relay for restricted networks, set up third-party sign-in, or deploy multiple nodes for high availability.</span></p>
       </article>
     </div>
 
@@ -113,13 +113,13 @@
         <div class="dcard-head"><span class="dnum">01</span>
           <h3><span class="l-zh">单机部署</span><span class="l-en">Single node</span></h3>
         </div>
-        <p><span class="l-zh">在一台 Linux 服务器上用 Docker Compose 启动 omts 和 MySQL，由 nginx 处理 TLS。omts 只听 loopback，容器非 root、无 capability 运行。适合个人与小型团队。</span><span class="l-en">On one Linux host, run omts and MySQL with Docker Compose and use nginx to handle TLS. omts listens on loopback only; containers run non-root, no capabilities. For individuals and small teams.</span></p>
+        <p><span class="l-zh">在一台 Linux 服务器上用 Docker Compose 启动 omts 和 MySQL，由 nginx 处理 HTTPS。omts 默认只监听本机（127.0.0.1），容器以非 root 用户运行并移除多余权限。适合个人与小型团队。</span><span class="l-en">On one Linux host, run omts and MySQL with Docker Compose and let nginx handle HTTPS. omts listens on 127.0.0.1 only, and containers run as non-root with capabilities dropped. Suits individuals and small teams.</span></p>
       </article>
       <article class="dcard reveal d1">
         <div class="dcard-head"><span class="dnum">02</span>
           <h3><span class="l-zh">集群部署（高可用）</span><span class="l-en">Cluster (high availability)</span></h3>
         </div>
-        <p><span class="l-zh">需要高可用时：云商 LB 挂多个 omts 实例，后端接高可用 MySQL（如 RDS）。节点无状态共享会话数据，滚动升级时在线任务不中断、客户端自动重连。</span><span class="l-en">For HA: put a cloud LB in front of several omts instances backed by a managed HA MySQL (e.g. RDS). Nodes are stateless and share session data. During rolling upgrades, tasks continue on their hosts and clients reconnect automatically.</span></p>
+        <p><span class="l-zh">需要高可用时，在云商负载均衡（LB）后挂多个 omts 实例，共用高可用 MySQL（如 RDS）。节点本身无状态，滚动升级时目标机器上的任务不受影响，客户端会自动重连。</span><span class="l-en">For HA, place several omts instances behind a cloud load balancer backed by a managed HA MySQL (such as RDS). Nodes are stateless: during rolling upgrades, tasks keep running on the target machines and clients reconnect automatically.</span></p>
       </article>
     </div>
 
@@ -223,25 +223,25 @@ https://ohmyterm.com/docs/omts.html#deploy
 <!-- ============================== STEP 3: PAIR ============================== -->
 <section class="gs-sec" id="pair">
   <div class="wrap">
-    <h2 class="gs-step reveal"><span class="gs-num">3</span><span class="l-zh">添加设备，创建会话</span><span class="l-en">Add a machine, open a session</span></h2>
+    <h2 class="gs-step reveal"><span class="gs-num">3</span><span class="l-zh">添加机器，创建会话</span><span class="l-en">Add a machine, open a session</span></h2>
     <p class="gs-note reveal">
-      <span class="l-zh">能通过 SSH 登录目标机器时，可以在桌面客户端的「添加机器」向导中选择 SSH 安装。也可以按下面的步骤手动添加。</span>
-      <span class="l-en">If you can reach the target over SSH, choose SSH install in the desktop app’s Add a machine wizard. You can also follow these steps to add it manually.</span>
+      <span class="l-zh">如果电脑能通过 SSH 连上目标机器，直接在桌面客户端的「添加机器」向导里选 SSH 安装即可；也可以按下面三步手动安装。</span>
+      <span class="l-en">If you can reach the target over SSH, choose SSH install in the desktop client's Add a machine wizard. You can also follow these three steps to add it manually.</span>
     </p>
     <div class="gs-pair reveal">
-      <div class="gs-pair-item"><b>1</b><span class="l-zh">客户端里点「添加机器」：它生成一条安装命令（一次性令牌，1 小时有效），复制下来</span><span class="l-en">In the client, click "Add a machine": it generates an install command (one-time token, valid 1 hour) — copy it</span></div>
-      <div class="gs-pair-item"><b>2</b><span class="l-zh">在要纳管的机器上执行这条命令完成注册；设备的 16 位指纹就在机器上：<code>~/.omt/bootstrap-commit</code>（或运行 <code>omtc init --bootstrap-only</code>）</span><span class="l-en">Run that command on the machine you want to manage; its 16-character fingerprint is on the machine: <code>~/.omt/bootstrap-commit</code> (or run <code>omtc init --bootstrap-only</code>)</span></div>
-      <div class="gs-pair-item"><b>3</b><span class="l-zh">回到客户端创建会话：首次连接时填入机器上展示的指纹，完成 TOFU 信任锚定（防中间人）</span><span class="l-en">Back in the client, create a session: on first connect, enter the fingerprint shown on the machine — TOFU anchoring against man-in-the-middle</span></div>
+      <div class="gs-pair-item"><b>1</b><span class="l-zh">在客户端里点「添加机器」，复制向导生成的一次性安装命令（1 小时内有效）。</span><span class="l-en">In the client, click "Add a machine" and copy the generated install command (one-time token, valid for 1 hour).</span></div>
+      <div class="gs-pair-item"><b>2</b><span class="l-zh">到目标机器上执行这条命令完成安装与注册。注册后会生成 16 位设备指纹，保存在 <code>~/.omt/bootstrap-commit</code>（也可运行 <code>omtc init --bootstrap-only</code> 查看）。</span><span class="l-en">Run that command on the target machine to install and register omtc. Its 16-character fingerprint is saved at <code>~/.omt/bootstrap-commit</code> (or run <code>omtc init --bootstrap-only</code> to print it).</span></div>
+      <div class="gs-pair-item"><b>3</b><span class="l-zh">回到客户端创建会话。首次连接时填入目标机器上的 16 位指纹完成身份核验（类似 SSH 首次连新主机，防止中间人冒充），之后再连无需重复核对。</span><span class="l-en">Back in the client, open a session. On first connect, enter the machine's 16-character fingerprint to verify its identity (TOFU, similar to SSH) and prevent man-in-the-middle attacks.</span></div>
     </div>
-    <p class="gs-note reveal"><span class="l-zh">在设备上查看指纹：</span><span class="l-en">Reading the fingerprint on the device:</span></p>
+    <p class="gs-note reveal"><span class="l-zh">在目标机器上查看指纹：</span><span class="l-en">Reading the fingerprint on the target machine:</span></p>
     <div class="dep-term reveal">
       <div class="dep-term-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span>omtc@build-server</span></div>
-      <pre><span class="t-faint"># <span class="l-zh">在要纳管的机器上，运行客户端「添加机器」给出的安装命令，然后：</span><span class="l-en">on the machine you are adding, run the install command from the client, then:</span></span>
+      <pre><span class="t-faint"># <span class="l-zh">在目标机器上执行「添加机器」生成的安装命令，然后查看指纹：</span><span class="l-en">on the target machine, run the install command from the client, then check the fingerprint:</span></span>
 $ cat ~/.omt/bootstrap-commit
 <span class="t-amber">a3f9 27c1 88b4 0e6d</span>   <span class="t-faint"># 16-character device fingerprint</span>
 <span class="t-green">✓ registered — omtc is up and will start on boot</span></pre>
     </div>
-    <p class="gs-note reveal"><span class="l-zh">首次连接的 TOFU 对话里有三选：填入指纹（推荐）、跳过验证（浏览器将信任看到的第一个公钥，有中间人风险）、拒绝（安全默认）。如果你没有动过这台设备而指纹对不上，请拒绝并排查。</span><span class="l-en">The first-connect TOFU dialog offers three choices: enter the fingerprint (recommended), skip verification (the browser will trust the first key it sees — MITM risk), or reject (safe default). If you have not touched the machine and the fingerprint does not match, reject and investigate.</span></p>
+    <p class="gs-note reveal"><span class="l-zh">首次连接弹出的信任确认框有三个选项：填入指纹（推荐）、跳过验证（客户端会直接信任第一次收到的公钥，存在中间人风险）、拒绝（默认安全选项）。如果你没动过这台机器，指纹却对不上，请点拒绝并排查原因。</span><span class="l-en">The first-connect trust dialog gives three choices: enter the fingerprint (recommended), skip verification (the client trusts the first key it receives, carrying MITM risk), or reject (safe default). If you have not changed the machine and the fingerprint does not match, reject and investigate.</span></p>
   </div>
 </section>
 
@@ -251,7 +251,7 @@ $ cat ~/.omt/bootstrap-commit
     <div class="foot-brand">
       <img class="brand-mark" src="logo-mark.png" alt="" aria-hidden="true">
       <span class="foot-name">oh-my-term</span>
-      <span class="foot-tag"><span class="l-zh">为 Vibe Coding 而生的终端管理器</span><span class="l-en">The terminal built for Vibe Coding</span></span>
+      <span class="foot-tag"><span class="l-zh">为 Vibe Coding 而生的终端管理器</span><span class="l-en">The terminal manager built for Vibe Coding</span></span>
     </div>
     <div class="foot-links">
       <a href="index.html"><span class="l-zh">首页</span><span class="l-en">Home</span></a>

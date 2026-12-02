@@ -118,26 +118,26 @@
           </tbody>
         </table>
       </div>
-      <p><span class="l-zh">下文以「单机 · 仅 API」为主线——最常见的自托管形态；完整形态与双节点的差异在文中单独标注。</span><span class="l-en">The walkthrough follows the single-node API-only shape — the common self-host case; deltas for the full shape and HA are called out inline.</span></p>
+      <p><span class="l-zh">下文以最常见的「单机 · 仅 API」为主线，完整形态与双节点的差异在对应步骤里单独说明。</span><span class="l-en">This guide walks through the common single-node API-only setup, calling out differences for the full and two-node setups inline.</span></p>
     </section>
 
     <section class="doc-sec" id="deploy">
       <h2><span class="l-zh">部署</span><span class="l-en">Deploy</span></h2>
 
       <h3 id="d-host"><span class="l-zh">2.1 主机准备</span><span class="l-en">2.1 Host preparation</span></h3>
-      <p><span class="l-zh">一台 Linux 主机（任何能跑 docker 的发行版），一个解析到它的域名，TLS 在 nginx 侧（或你的 CDN/LB）终结。目录与属主：</span><span class="l-en">One Linux host (any distro that runs docker), a domain pointing at it, TLS terminated at nginx (or your CDN/LB). Directories and ownership:</span></p>
+      <p><span class="l-zh">准备一台能运行 Docker 的 Linux 主机和一个指向它的域名，由 nginx（或你的 CDN / 负载均衡）处理 HTTPS。先建好目录并设好属主：</span><span class="l-en">Start with a Linux host that runs Docker and a domain pointed to it, with TLS handled by nginx (or your CDN/LB). Create the directories and set ownership:</span></p>
       <pre class="doc-pre" tabindex="0">sudo mkdir -p /opt/omts/{bin,data,mysql-data} &amp;&amp; cd /opt/omts
-sudo install -d -o 65532 -g 65532 data          <span class="l-zh"># omts 容器内 UID（bootstrap 密码写在这里）</span><span class="l-en"># omts container UID (bootstrap password lands here)</span>
+sudo install -d -o 65532 -g 65532 data          <span class="l-zh"># omts 容器内 UID（初始管理员密码写在这里）</span><span class="l-en"># omts container UID (bootstrap password lands here)</span>
 sudo install -d -o 999 -g 999 mysql-data         <span class="l-zh"># MySQL 容器内 UID</span><span class="l-en"># MySQL container UID</span></pre>
       <div class="doc-note">
-        <b><span class="l-zh">属主别配错</span><span class="l-en">Mind the owners</span></b> —
-        <span class="l-zh">data/ 写不进时 omts 会反复重启（fail-closed：bootstrap 密码必须能落盘）；MySQL 指到错误属主同样起不来。容器起来又退出，先查这两处属主。</span>
-        <span class="l-en">if omts cannot write data/ it crash-loops (fail-closed by design: the bootstrap password must land on disk); MySQL refuses a wrong owner the same way. A container that exits right after start — check these two first.</span>
+        <b><span class="l-zh">属主别配错</span><span class="l-en">Mind the owners</span></b>：
+        <span class="l-zh">如果 <code>data/</code> 不可写，omts 会直接退出并反复重启（初始密码必须落盘才能启动）；MySQL 目录属主不对同样起不来。容器启动后立刻退出，先查这两处目录权限。</span>
+        <span class="l-en">if omts cannot write to <code>data/</code> it exits and restarts (the bootstrap password must be written to disk); MySQL fails the same way if ownership is wrong. Check these two directories first if a container exits right away.</span>
       </div>
-      <p><span class="l-zh">端口：omts 只监听 <code>127.0.0.1</code>（默认 8443，被占就换并同步 nginx）；MySQL 只绑 loopback；公网只暴露 443（nginx）。完整端口矩阵见<a href="#network">网络与 P2P</a>。</span><span class="l-en">Ports: omts listens on <code>127.0.0.1</code> only (default 8443 — pick another if taken and update nginx); MySQL binds loopback; the public surface is 443 (nginx) alone. See <a href="#network">Network &amp; P2P</a> for the full matrix.</span></p>
+      <p><span class="l-zh">端口规划：omts 默认只监听本机 <code>127.0.0.1:8443</code>（端口被占可改，并同步修改 nginx）；MySQL 同样只绑本机；公网只暴露 nginx 的 443。完整端口表见<a href="#network">网络与 P2P</a>。</span><span class="l-en">Ports: omts listens on <code>127.0.0.1:8443</code> by default (change it if in use and update nginx); MySQL also binds loopback only; only nginx port 443 is exposed publicly. See <a href="#network">Network &amp; P2P</a> for the full list.</span></p>
 
       <h3 id="d-mysql"><span class="l-zh">2.2 MySQL</span><span class="l-en">2.2 MySQL</span></h3>
-      <p><span class="l-zh">独立 compose project——这样重启 omts 永远不影响数据库：</span><span class="l-en">A dedicated compose project — restarting omts never touches the database:</span></p>
+      <p><span class="l-zh">用单独的 Compose 项目运行 MySQL，这样以后重启 omts 不会影响数据库：</span><span class="l-en">Run MySQL in its own Compose project so restarting omts never touches the database:</span></p>
       <pre class="doc-pre" tabindex="0"><span class="l-zh"># docker-compose.mysql.yml</span><span class="l-en"># docker-compose.mysql.yml</span>
 services:
   mysql:
@@ -195,7 +195,7 @@ services:
       <p><span class="l-zh">双节点：两个节点用不同的 <code>OMT_NODE_ID</code>（1 / 2）与监听端口，共享同一个 MySQL；重启逐台滚动，给在线会话留 drain 时间（compose 里 <code>stop_grace_period: 75s</code>），前面挂 LB。</span><span class="l-en">Two nodes: distinct <code>OMT_NODE_ID</code> (1/2) and ports per node over the SAME MySQL; restart one node at a time and give live sessions drain time (<code>stop_grace_period: 75s</code>) behind an LB.</span></p>
 
       <h3 id="d-nginx"><span class="l-zh">2.5 nginx 入口</span><span class="l-en">2.5 nginx ingress</span></h3>
-      <p><span class="l-zh">omts 自己不回 CORS 头，跨源调用的白名单在 nginx 配。路由合同：</span><span class="l-en">omts never emits CORS headers itself — the allowlist lives in nginx. Routing contract:</span></p>
+      <p><span class="l-zh">omts 本身不返回 CORS 头，跨域白名单统一在 nginx 里配置。各路径的路由规则如下：</span><span class="l-en">omts does not emit CORS headers itself; configure the allowlist in nginx. Routing rules:</span></p>
       <div class="doc-table-wrap">
         <table role="table" class="doc-table">
           <thead role="rowgroup"><tr role="row">
@@ -209,11 +209,11 @@ services:
             </tr>
             <tr role="row">
               <td role="cell"><code>/ws/</code></td>
-              <td role="cell"><span class="l-zh">反代 omts + WebSocket upgrade 头；超时给足（终端长连接，如 3600s）；此处不做 CORS（omts 自己校验 ws origin）</span><span class="l-en">proxy to omts with upgrade headers; generous timeouts (terminal sessions, e.g. 3600s); no CORS here (omts validates ws origins itself)</span></td>
+              <td role="cell"><span class="l-zh">反代 omts 并转发 WebSocket upgrade 头；超时设长一些（终端长连接建议 3600s）；此处不加 CORS（omts 自己校验 WebSocket origin）</span><span class="l-en">proxy to omts with upgrade headers; generous timeouts (terminal sessions, e.g. 3600s); no CORS here (omts validates ws origins itself)</span></td>
             </tr>
             <tr role="row">
               <td role="cell"><code>/healthz</code></td>
-              <td role="cell"><span class="l-zh">反代 omts（存活探活）</span><span class="l-en">proxy to omts (liveness)</span></td>
+              <td role="cell"><span class="l-zh">反代 omts（存活检查）</span><span class="l-en">proxy to omts (liveness check)</span></td>
             </tr>
             <tr role="row">
               <td role="cell"><code>/oauth-callback*</code></td>
@@ -253,9 +253,9 @@ $ curl -s -X POST https://omts.example.com/api/v1/devices/setup-token \
 $ curl -s https://omts.example.com/api/v1/devices/setup-token/&lt;setup_token&gt;
 {"reg_token":"…"}
 
-<span class="l-zh"># 3）被纳管机器上注册（用的是第 2 步的 reg token）</span><span class="l-en"># 3) register on the managed machine (with the STEP-2 reg token)</span>
+<span class="l-zh"># 3）在目标机器上注册（用的是第 2 步的 reg token）</span><span class="l-en"># 3) register on the target machine (with the STEP-2 reg token)</span>
 $ omtc register --code 'https://omts.example.com/&lt;reg_token&gt;'</pre>
-      <p><span class="l-zh">401 多半是把 setup token 当注册令牌用了，或它已被消费。注册成功后设备的 16 位指纹在 <code>~/.omt/bootstrap-commit</code>；客户端首次连接时填入指纹完成 TOFU 信任锚定。</span><span class="l-en">A 401 usually means the setup token was used where the registration token belongs, or it was already consumed. After registration the device's 16-character fingerprint lives at <code>~/.omt/bootstrap-commit</code>; enter it on first connect to anchor TOFU trust.</span></p>
+      <p><span class="l-zh">如果返回 401，多半是把 setup token 当成注册令牌用了，或者令牌已被使用过。注册成功后，目标机器的 16 位设备指纹保存在 <code>~/.omt/bootstrap-commit</code>，客户端首次连接时填入即可完成身份核验（TOFU）。</span><span class="l-en">A 401 usually means the setup token was used instead of the registration token, or the token was already consumed. After registration, the target machine's 16-character fingerprint is saved in <code>~/.omt/bootstrap-commit</code>; enter it on first connect to verify its identity (TOFU).</span></p>
     </section>
 
     <section class="doc-sec" id="cli">
@@ -268,7 +268,7 @@ $ omtc register --code 'https://omts.example.com/&lt;reg_token&gt;'</pre>
             <th role="columnheader"><span class="l-zh">说明</span><span class="l-en">Notes</span></th>
           </tr></thead>
           <tbody role="rowgroup">
-            <tr role="row"><td role="cell"><code>--listen</code></td><td role="cell"><span class="l-zh">监听地址，默认 <code>127.0.0.1:8443</code>（只听 loopback）。反代终结 TLS 时配合 <code>--allow-plaintext-listen</code> 绑非 loopback</span><span class="l-en">listen address, default <code>127.0.0.1:8443</code> (loopback only). Pair with <code>--allow-plaintext-listen</code> to bind non-loopback behind a TLS-terminating proxy</span></td></tr>
+            <tr role="row"><td role="cell"><code>--listen</code></td><td role="cell"><span class="l-zh">监听地址，默认 <code>127.0.0.1:8443</code>（只监听本机）。如果在反向代理后需要监听非本机地址，配合 <code>--allow-plaintext-listen</code> 使用</span><span class="l-en">listen address, default <code>127.0.0.1:8443</code> (loopback only). Pair with <code>--allow-plaintext-listen</code> to bind non-loopback behind a TLS-terminating proxy</span></td></tr>
             <tr role="row"><td role="cell"><code>OMT_DB_URL</code></td><td role="cell"><span class="l-zh">MySQL DSN（<code>mysql://user:pass@host:3306/db</code>），仅环境变量</span><span class="l-en">MySQL DSN (<code>mysql://user:pass@host:3306/db</code>), env-only</span></td></tr>
             <tr role="row"><td role="cell"><code>OMT_JWT_SECRET</code></td><td role="cell"><span class="l-zh">登录令牌签名密钥；留空自动生成（重启即全员下线，固定部署务必显式设置并备份）</span><span class="l-en">signs login tokens; auto-generated when empty (a restart then signs everyone out — set it explicitly and back it up)</span></td></tr>
             <tr role="row"><td role="cell"><code>OMT_CRYPTO_SECRET</code></td><td role="cell"><span class="l-zh">存储凭据（TOTP / OAuth secret）的加密密钥；丢失即加密数据不可恢复</span><span class="l-en">encrypts stored credentials (TOTP / OAuth secrets); losing it makes that data unrecoverable</span></td></tr>
@@ -297,20 +297,20 @@ $ omtc register --code 'https://omts.example.com/&lt;reg_token&gt;'</pre>
           </tr></thead>
           <tbody role="rowgroup">
             <tr role="row"><td role="cell">443</td><td role="cell">TCP</td><td role="cell"><span class="l-zh">公网 · nginx 入口（API / ws / 静态页）</span><span class="l-en">public · nginx ingress (API / ws / static pages)</span></td></tr>
-            <tr role="row"><td role="cell">3478 <span class="l-zh">（默认，可改）</span><span class="l-en">(default, changeable)</span></td><td role="cell">UDP</td><td role="cell"><span class="l-zh">公网 · STUN 打洞应答。端口不必是 3478——地址随 P2P 授权下发，客户端零改动；选云安全组已放行的即可。主机防火墙与云安全组两层都要放</span><span class="l-en">public · the STUN responder. Need not be 3478 — the address travels with the P2P grant, clients need no change; pick one your security group already allows. Open it in BOTH the host firewall and the cloud security group</span></td></tr>
-            <tr role="row"><td role="cell">8443</td><td role="cell">TCP</td><td role="cell"><span class="l-zh">loopback · omts 监听（nginx 反代指向它）</span><span class="l-en">loopback · the omts listener (nginx proxies to it)</span></td></tr>
-            <tr role="row"><td role="cell">3306</td><td role="cell">TCP</td><td role="cell"><span class="l-zh">loopback · MySQL（多节点时只对节点网段开）</span><span class="l-en">loopback · MySQL (open to the node subnet only when multi-node)</span></td></tr>
+            <tr role="row"><td role="cell">3478 <span class="l-zh">（默认，可改）</span><span class="l-en">(default, changeable)</span></td><td role="cell">UDP</td><td role="cell"><span class="l-zh">公网 · STUN 打洞应答。端口不限于 3478，具体地址会随 P2P 授权自动下发，客户端无需修改，选云安全组已放行的 UDP 端口即可。注意主机防火墙和云安全组两层都要放行</span><span class="l-en">public · STUN responder. Need not be 3478: the address is sent with the P2P grant, so clients need no changes; pick any UDP port your security group already allows. Open it in both the host firewall and the cloud security group</span></td></tr>
+            <tr role="row"><td role="cell">8443</td><td role="cell">TCP</td><td role="cell"><span class="l-zh">本机回环（127.0.0.1）· omts 监听端口（供 nginx 反代）</span><span class="l-en">loopback · omts listener (nginx proxies to it)</span></td></tr>
+            <tr role="row"><td role="cell">3306</td><td role="cell">TCP</td><td role="cell"><span class="l-zh">本机回环（127.0.0.1）· MySQL（多节点时只对节点所在网段开放）</span><span class="l-en">loopback · MySQL (open to the node subnet only in multi-node setups)</span></td></tr>
           </tbody>
         </table>
       </div>
-      <p><span class="l-zh">P2P 直连成功时，终端流量不经过服务器（STUN 只做打洞信令）；打不通自动回退中继，中继默认开启——STUN 端口没放行不影响可用性，只是直连成功率下降。判断 UDP 端口可达要用外部视角复核：家庭宽带的 UDP 探测常把可达口误报为不通。</span><span class="l-en">When direct P2P works, terminal traffic never touches the server (STUN only aids hole punching); failed attempts fall back to the relay, which is on by default — a closed STUN port never breaks connectivity, it only lowers the direct-hit rate. Re-check UDP reachability from an external vantage point: home-broadband probes routinely mislabel open ports as blocked.</span></p>
+      <p><span class="l-zh">P2P 直连成功时，终端流量不经过服务器（STUN 只负责协助打洞）。打洞失败时会自动改走中继，且中继默认开启，所以 STUN 端口没放行不会导致连不上，只会降低直连成功率。排查 UDP 端口是否可达建议从外部网络测试，家庭宽带环境经常把本可连通的 UDP 端口误判为不通。</span><span class="l-en">When P2P succeeds, terminal traffic bypasses the server (STUN only assists hole punching). Failed attempts automatically fall back to the relay, which is enabled by default, so a closed STUN port won't break connectivity; it only reduces the direct-connection rate. Test UDP reachability from an external network, as home broadband probes often report open ports as blocked.</span></p>
     </section>
 
     <section class="doc-sec" id="ops">
       <h2><span class="l-zh">日常运维</span><span class="l-en">Operations</span></h2>
 
       <h3 id="tuning"><span class="l-zh">按场景调整的参数</span><span class="l-en">Parameters you may need to tune</span></h3>
-      <p><span class="l-zh">多数默认值即正确值；这一列出的才是部署时真正要做选择的：</span><span class="l-en">Most defaults are already right; these are the ones that actually need a decision per deployment:</span></p>
+      <p><span class="l-zh">大多数参数用默认值即可，下面列出的几项按你的部署场景决定是否调整：</span><span class="l-en">Most defaults work out of the box; these are the ones that usually need a decision per deployment:</span></p>
       <div class="doc-table-wrap">
         <table role="table" class="doc-table doc-table-compact">
           <thead role="rowgroup"><tr role="row">
@@ -319,24 +319,24 @@ $ omtc register --code 'https://omts.example.com/&lt;reg_token&gt;'</pre>
             <th role="columnheader"><span class="l-zh">何时调整</span><span class="l-en">When to change</span></th>
           </tr></thead>
           <tbody role="rowgroup">
-            <tr role="row"><td role="cell"><code>OMT_SERVER_URL</code></td><td role="cell"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span>—</td><td role="cell"><span class="l-zh">必填。对外域名（OAuth 回调校验与绝对链接都依赖它），填错 OAuth 登录会拒绝</span><span class="l-en">required. Your public origin (OAuth redirect validation and absolute URLs); a wrong value breaks OAuth sign-in</span></td></tr>
-            <tr role="row"><td role="cell">STUN UDP <span class="l-zh">端口</span><span class="l-en">port</span></td><td role="cell"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span>3478</td><td role="cell"><span class="l-zh">不必拘泥 3478：地址随 P2P 授权下发，客户端零改动——选云安全组<b>已经放行</b>的那个 UDP 口即可；不开放也不影响可用性（回退中继）</span><span class="l-en">need not be 3478: the address travels with the P2P grant, clients need no change — pick whichever UDP port your security group already allows; leaving it closed never breaks connectivity (relay fallback)</span></td></tr>
+            <tr role="row"><td role="cell"><code>OMT_SERVER_URL</code></td><td role="cell"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span>—</td><td role="cell"><span class="l-zh">必填。对外访问域名（OAuth 回调校验与绝对链接都依赖它），填错会导致 OAuth 登录被拒</span><span class="l-en">required. Your public origin (used for OAuth redirect validation and absolute URLs); a wrong value breaks OAuth sign-in</span></td></tr>
+            <tr role="row"><td role="cell">STUN UDP <span class="l-zh">端口</span><span class="l-en">port</span></td><td role="cell"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span>3478</td><td role="cell"><span class="l-zh">不必非用 3478：地址会随 P2P 授权下发，客户端不用改配置，直接选云安全组<b>已放行</b>的 UDP 端口即可；不开放也不影响连通（会自动改走中继）</span><span class="l-en">need not be 3478: the address travels with the P2P grant, so clients need no changes; pick whichever UDP port your security group already allows. Leaving it closed still works via relay fallback</span></td></tr>
             <tr role="row"><td role="cell">MySQL <code>mem_limit</code></td><td role="cell"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span>400m</td><td role="cell"><span class="l-zh">1G 以下小主机调低（如 256m）；专用数据库机可去掉限制</span><span class="l-en">lower it on hosts under 1G RAM (e.g. 256m); drop the cap on a dedicated DB box</span></td></tr>
-            <tr role="row"><td role="cell"><code>client_max_body_size</code></td><td role="cell"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span>10m</td><td role="cell"><span class="l-zh">一般不动：文件传输走 WebSocket（不受它限制），HTTP API 无超过 1 MiB 的请求体——10m 只是显式放宽 nginx 静默的 1m 默认</span><span class="l-en">leave it alone: file transfers ride the WebSocket (not gated by it) and no HTTP API exceeds a 1 MiB body — 10m merely widens nginx's silent 1m default</span></td></tr>
+            <tr role="row"><td role="cell"><code>client_max_body_size</code></td><td role="cell"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span>10m</td><td role="cell"><span class="l-zh">一般不用改：文件传输走 WebSocket（不受它限制），HTTP API 请求体都不超过 1 MiB，设为 10m 只是显式放宽 nginx 默认的 1m 上限</span><span class="l-en">leave it alone: file transfers use WebSocket (not gated by it) and no HTTP API exceeds 1 MiB; 10m simply raises nginx's default 1m cap</span></td></tr>
             <tr role="row"><td role="cell"><code>OMT_METRICS_ALLOW_CIDRS</code></td><td role="cell"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span><span class="l-zh">关</span><span class="l-en">off</span></td><td role="cell"><span class="l-zh">要接 Prometheus / 监控才开，且只放行内网或监控网段 CIDR</span><span class="l-en">enable only when you scrape metrics, and only for your internal / monitoring CIDRs</span></td></tr>
-            <tr role="row"><td role="cell"><code>OMT_INACTIVITY_*</code></td><td role="cell"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span><span class="l-zh">关</span><span class="l-en">off</span></td><td role="cell"><span class="l-zh">只对<b>公开注册</b>的实例开启（闲置账号 disable→delete 生命周期，默认 180/90 天）；私有部署保持关闭，免得低频账号被清</span><span class="l-en">enable only on <b>public-registration</b> instances (the idle-account disable→delete lifecycle, 180/90 days by default); keep it off for private deployments so rare users are never swept</span></td></tr>
-            <tr role="row"><td role="cell"><code>OMT_NODE_ID</code></td><td role="cell"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span>1</td><td role="cell"><span class="l-zh">仅双节点：两个节点必须显式设 1 / 2（书签 URL 含节点段）</span><span class="l-en">two-node only: the nodes must pin 1 / 2 explicitly (bookmarkable URLs embed the node segment)</span></td></tr>
-            <tr role="row"><td role="cell"><code>proxy_read_timeout</code>（ws）</td><td role="cell"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span>3600s</td><td role="cell"><span class="l-zh">已匹配终端长连接语义；调小会在传输中途掐断空闲会话</span><span class="l-en">matches terminal long-connect semantics; lowering it cuts idle sessions mid-transfer</span></td></tr>
+            <tr role="row"><td role="cell"><code>OMT_INACTIVITY_*</code></td><td role="cell"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span><span class="l-zh">关</span><span class="l-en">off</span></td><td role="cell"><span class="l-zh">只对<b>公开注册</b>的实例开启（闲置账号先禁用再删除，默认 180/90 天）；私有部署保持关闭，免得低频账号被清</span><span class="l-en">enable only on <b>public-registration</b> instances (idle accounts are disabled then deleted, 180/90 days by default); keep it off for private deployments so infrequent users are never swept</span></td></tr>
+            <tr role="row"><td role="cell"><code>OMT_NODE_ID</code></td><td role="cell"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span>1</td><td role="cell"><span class="l-zh">仅双节点需要调整：两个节点必须分别设为 1 和 2（用于区分节点路由）</span><span class="l-en">two-node only: pin each node explicitly to 1 or 2</span></td></tr>
+            <tr role="row"><td role="cell"><code>proxy_read_timeout</code>（ws）</td><td role="cell"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span>3600s</td><td role="cell"><span class="l-zh">适配终端长连接；调得太小会在空闲时提前断开连接</span><span class="l-en">fits long-lived terminal connections; lowering it drops idle sessions early</span></td></tr>
           </tbody>
         </table>
       </div>
 
       <h3 id="upgrades"><span class="l-zh">升级与回滚</span><span class="l-en">Upgrades and rollback</span></h3>
-      <p><span class="l-zh">下载新二进制并校验 → 旧版挪为 <code>bin/omts.v&lt;ver&gt;</code> → 新版就位 → <code>docker compose up -d --force-recreate omts</code>。数据库迁移在启动时自动执行。回滚前确认旧版兼容当前数据库结构，再换回旧二进制并重建容器。双节点逐台滚动，确认一台健康再动下一台。</span><span class="l-en">Fetch and verify the new binary → move the old one to <code>bin/omts.v&lt;ver&gt;</code> → put the new one in place → <code>docker compose up -d --force-recreate omts</code>. DB migrations run on boot. Before rolling back, check that the previous binary supports the current database schema, then restore it and recreate the container. For two nodes, roll one at a time and let it report healthy before touching the next.</span></p>
+      <p><span class="l-zh">下载新二进制并校验 → 旧版备份为 <code>bin/omts.v&lt;ver&gt;</code> → 放入新版 → 执行 <code>docker compose up -d --force-recreate omts</code>。数据库迁移会在启动时自动执行。回滚前先确认旧版兼容当前数据库结构，再换回旧二进制并重建容器。双节点部署时逐台升级，确认一台健康后再动下一台。</span><span class="l-en">Fetch and verify the new binary → back up the old one to <code>bin/omts.v&lt;ver&gt;</code> → place the new binary → run <code>docker compose up -d --force-recreate omts</code>. DB migrations run on boot. Before rolling back, confirm the previous binary supports the current schema, then restore it and recreate the container. For two nodes, roll one at a time and wait until it is healthy before touching the next.</span></p>
       <h3 id="backups"><span class="l-zh">密钥与备份</span><span class="l-en">Secrets and backups</span></h3>
-      <p><span class="l-zh"><code>OMT_JWT_SECRET</code> / <code>OMT_CRYPTO_SECRET</code> 丢失 = 所有登录态与加密存储失效——离线备份 .env 与 MySQL 数据卷。轮换 JWT 密钥会使全部客户端重新登录（服务端用户与设备数据不受影响）。</span><span class="l-en">Losing <code>OMT_JWT_SECRET</code> / <code>OMT_CRYPTO_SECRET</code> invalidates every session and all encrypted storage — back up .env and the MySQL volume offline. Rotating the JWT secret signs everyone out (server-side users and devices are unaffected).</span></p>
+      <p><span class="l-zh">如果丢失 <code>OMT_JWT_SECRET</code> 或 <code>OMT_CRYPTO_SECRET</code>，所有登录状态和已加密存储的凭据都会失效，请离线备份 <code>.env</code> 与 MySQL 数据卷。主动轮换 JWT 密钥会让所有客户端重新登录，但不会影响服务端保存的用户和设备数据。</span><span class="l-en">Losing <code>OMT_JWT_SECRET</code> or <code>OMT_CRYPTO_SECRET</code> invalidates all active sessions and encrypted credentials, so back up <code>.env</code> and the MySQL volume offline. Rotating the JWT secret signs everyone out without affecting stored users or devices.</span></p>
       <h3 id="oauth"><span class="l-zh">企业登录（OAuth）</span><span class="l-en">Enterprise sign-in (OAuth)</span></h3>
-      <p><span class="l-zh">飞书 / 钉钉 / Google / GitHub 在管理后台（admin.html → OAuth Providers）配置。关键点：除桌面客户端回调外，必须把<b>服务器自己的</b> <code>https://omts.example.com/oauth-callback/&lt;provider-id&gt;</code> 注册为回调地址——移动端系统浏览器登录走的就是它，缺了移动端就无法登录。</span><span class="l-en">feishu / dingtalk / Google / GitHub are configured in the admin console (admin.html → OAuth Providers). Key point: besides the desktop callback, you MUST also register the <b>server's own</b> <code>https://omts.example.com/oauth-callback/&lt;provider-id&gt;</code> as a redirect URI — the mobile system-browser sign-in relies on it; without it mobile sign-in cannot work.</span></p>
+      <p><span class="l-zh">飞书 / 钉钉 / Google / GitHub 登录在管理后台（<code>admin.html</code> → OAuth Providers）配置。注意：除了桌面客户端回调地址，还必须把<b>服务端自己的</b> <code>https://omts.example.com/oauth-callback/&lt;provider-id&gt;</code> 注册进应用回调列表，因为移动端通过系统浏览器登录时会用到它，漏配会导致移动端无法登录。</span><span class="l-en">Configure Feishu, DingTalk, Google, or GitHub sign-in in the admin console (<code>admin.html</code> → OAuth Providers). Note: alongside the desktop callback, you must also register the <b>server's own</b> <code>https://omts.example.com/oauth-callback/&lt;provider-id&gt;</code> redirect URI, which mobile system-browser sign-in depends on.</span></p>
 
     </section>
 
@@ -351,7 +351,7 @@ $ omtc register --code 'https://omts.example.com/&lt;reg_token&gt;'</pre>
       <img class="brand-mark" src="../logo-mark.png" alt="" aria-hidden="true">
       <div>
         <div class="foot-name">oh-my-term</div>
-        <div class="foot-tag"><span class="l-zh">为 Vibe Coding 而生的终端管理器</span><span class="l-en">The terminal built for Vibe Coding</span></div>
+        <div class="foot-tag"><span class="l-zh">为 Vibe Coding 而生的终端管理器</span><span class="l-en">The terminal manager built for Vibe Coding</span></div>
       </div>
     </div>
     <div class="foot-links">

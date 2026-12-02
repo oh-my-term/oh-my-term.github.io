@@ -98,7 +98,7 @@
     <section class="doc-sec" aria-labelledby="admin-users">
       <h2 id="admin-users"><span class="l-zh">用户管理</span><span class="l-en">User management</span></h2>
     <ul>
-      <li><span class="l-zh"><b>基本操作</b>：列表、创建（用户名 3–32 字符、密码 ≥8、可选角色）、禁用 / 启用、改角色、重置密码（指定或随机 16 位临时密码）、关闭某用户的 TOTP。禁用 / 改角色 / 重置密码都会踢掉该用户的浏览器连接并作废旧 JWT。没有「删除用户」接口——用户可自助删除账号。</span><span class="l-en"><b>Basics</b>: list, create (username 3–32 chars, password ≥8, optional role), disable/enable, change role, reset password (chosen or a random 16-char temp), disable a user's TOTP. Disable / role change / password reset also kick the user's browser sockets and invalidate old JWTs. There is no admin-side user deletion — users can delete their own accounts.</span></li>
+      <li><span class="l-zh"><b>基本操作</b>：列表、创建（用户名 3–32 字符、密码 ≥8、可选角色）、禁用 / 启用、改角色、重置密码（指定或随机 16 位临时密码）、关闭某用户的 TOTP。禁用、改角色或重置密码都会断开该用户的客户端连接并使旧 JWT 失效。后台不提供「删除用户」接口，由用户自行注销账号。</span><span class="l-en"><b>Basics</b>: list, create (username 3–32 chars, password ≥8, optional role), disable/enable, change role, reset password (chosen or random 16-char temp), disable a user's TOTP. Disable, role change, and password reset disconnect the user's clients and invalidate old JWTs. Admin-side deletion is intentionally omitted; users can delete their own accounts.</span></li>
       <li><span class="l-zh"><b>每用户配置</b>：文件传输限速（全局 / 不限 / 自定义 bps / 拒绝）、P2P 中继回退开关、不活跃清理豁免（admin 角色天然豁免）。</span><span class="l-en"><b>Per-user settings</b>: file-transfer rate limit (global / unlimited / custom bps / deny), P2P relay-fallback switch, inactivity-sweep exemption (admins are exempt by role).</span></li>
     </ul>
     </section>
@@ -117,10 +117,10 @@
     <section class="doc-sec" aria-labelledby="admin-settings">
       <h2 id="admin-settings"><span class="l-zh">系统设置</span><span class="l-en">System settings</span></h2>
     <ul>
-      <li><span class="l-zh"><b>开放注册</b>：<code>open_registration</code> 开关——关闭后停止自助注册。现有账号仍可登录，第三方登录自动建号由提供方配置控制。</span><span class="l-en"><b>Open registration</b>: the <code>open_registration</code> switch — Disabling it stops self-service registration. Existing users can still sign in, and OAuth auto-creation follows the provider settings.</span></li>
-      <li><span class="l-zh"><b>镜像源</b>：<code>oauth_allowed_origins</code>（CSV）。保存需一次性解锁仪式，服务端会逐个探测镜像的 <code>/api/v1/version</code> 存活后才接受。</span><span class="l-en"><b>Mirror origins</b>: <code>oauth_allowed_origins</code> (CSV). Saving requires a one-time unlock ceremony, and the server probes each mirror's <code>/api/v1/version</code> for liveness before accepting.</span></li>
-      <li><span class="l-zh"><b>P2P 数据面</b>：<code>p2p_relay_enabled</code> 中继回退总开关（P2P Data Plane 标签）；<code>file_transfer_relay_bps</code> 全局文件传输限速默认（0 = 不限）。</span><span class="l-en"><b>P2P data plane</b>: the <code>p2p_relay_enabled</code> master switch for relay fallback (P2P Data Plane tab); <code>file_transfer_relay_bps</code> as the global file-transfer default (0 = unlimited).</span></li>
-      <li><span class="l-zh"><b>命令行白名单</b>：<code>omts config set</code> 还可改 <code>feishu_webhook_url</code>（SSRF 校验）、<code>feishu_app_id</code>、<code>oauth_redirect_url</code>。</span><span class="l-en"><b>CLI allowlist</b>: <code>omts config set</code> additionally covers <code>feishu_webhook_url</code> (SSRF-checked), <code>feishu_app_id</code>, and <code>oauth_redirect_url</code>.</span></li>
+      <li><span class="l-zh"><b>开放注册</b>：<code>open_registration</code> 开关。关闭后停止自助注册，现有账号仍可登录，第三方登录是否自动建号由对应提供方配置决定。</span><span class="l-en"><b>Open registration</b>: the <code>open_registration</code> switch. Disabling it stops self-service sign-ups; existing users can still sign in, and OAuth auto-creation follows each provider's settings.</span></li>
+      <li><span class="l-zh"><b>镜像源</b>：<code>oauth_allowed_origins</code>（逗号分隔）。保存前需先完成一次性解锁确认，服务端会逐个探测各镜像的 <code>/api/v1/version</code>，确认可用后才保存。</span><span class="l-en"><b>Mirror origins</b>: <code>oauth_allowed_origins</code> (CSV). Saving requires a one-time unlock confirmation, and the server probes each mirror's <code>/api/v1/version</code> for liveness before accepting.</span></li>
+      <li><span class="l-zh"><b>P2P 数据面</b>：<code>p2p_relay_enabled</code> 控制中继回退总开关（位于 P2P Data Plane 标签）；<code>file_transfer_relay_bps</code> 设置全局文件传输限速默认值（0 表示不限）。</span><span class="l-en"><b>P2P data plane</b>: <code>p2p_relay_enabled</code> is the master switch for relay fallback (P2P Data Plane tab); <code>file_transfer_relay_bps</code> sets the global default file-transfer rate limit (0 = unlimited).</span></li>
+      <li><span class="l-zh"><b>命令行白名单</b>：<code>omts config set</code> 还可修改 <code>feishu_webhook_url</code>（带 SSRF 校验）、<code>feishu_app_id</code> 和 <code>oauth_redirect_url</code>。</span><span class="l-en"><b>CLI allowlist</b>: <code>omts config set</code> also updates <code>feishu_webhook_url</code> (with SSRF checks), <code>feishu_app_id</code>, and <code>oauth_redirect_url</code>.</span></li>
     </ul>
     </section>
 
@@ -135,8 +135,8 @@
     <section class="doc-sec" aria-labelledby="admin-nodes">
       <h2 id="admin-nodes"><span class="l-zh">集群与节点</span><span class="l-en">Cluster &amp; nodes</span></h2>
     <ul>
-      <li><span class="l-zh"><b>节点列表</b>：<code>GET /api/v1/admin/nodes</code>——node_id、主机名、监听地址、状态、boot epoch、版本、心跳年龄、存活判定（TTL）。</span><span class="l-en"><b>Node list</b>: <code>GET /api/v1/admin/nodes</code> — node_id, hostname, listen addr, state, boot epoch, version, heartbeat age, TTL-based aliveness.</span></li>
-      <li><span class="l-zh"><b>排空与迁移</b>：<code>POST /api/v1/admin/nodes/self/drain</code> 排空本节点（滚动升级用）；<code>POST /api/v1/admin/devices/{id}/migrate</code> 两阶段把设备迁到目标节点。</span><span class="l-en"><b>Drain &amp; migrate</b>: <code>POST /api/v1/admin/nodes/self/drain</code> drains this node (for rolling upgrades); <code>POST /api/v1/admin/devices/{id}/migrate</code> moves a device to a target node in two phases.</span></li>
+      <li><span class="l-zh"><b>节点列表</b>：<code>GET /api/v1/admin/nodes</code> 返回各节点的 node_id、主机名、监听地址、状态、启动纪元（boot epoch）、版本、最近心跳时间及存活状态（基于 TTL）。</span><span class="l-en"><b>Node list</b>: <code>GET /api/v1/admin/nodes</code> returns each node's node_id, hostname, listen address, state, boot epoch, version, last heartbeat age, and TTL-based aliveness.</span></li>
+      <li><span class="l-zh"><b>排空与迁移</b>：<code>POST /api/v1/admin/nodes/self/drain</code> 排空本节点（滚动升级时用）；<code>POST /api/v1/admin/devices/{id}/migrate</code> 将设备平滑迁移到目标节点。</span><span class="l-en"><b>Drain &amp; migrate</b>: <code>POST /api/v1/admin/nodes/self/drain</code> drains this node (for rolling upgrades); <code>POST /api/v1/admin/devices/{id}/migrate</code> migrates a device to a target node in two phases.</span></li>
       <li><span class="l-zh">多节点部署的拓扑和配置差异见<a href="omts.html#topology">服务端 · 形态选择</a>。</span><span class="l-en">For the multi-node topology and configuration differences, see <a href="omts.html#topology">Server · Topology</a>.</span></li>
     </ul>
     </section>
@@ -144,9 +144,9 @@
     <section class="doc-sec" aria-labelledby="admin-diag">
       <h2 id="admin-diag"><span class="l-zh">诊断</span><span class="l-en">Diagnostics</span></h2>
     <ul>
-      <li><span class="l-zh"><code>GET /api/v1/diagnostics</code>（admin）：版本三元组、uptime、全设备 / 全会话（集群视图）、内存日志环形缓冲。</span><span class="l-en"><code>GET /api/v1/diagnostics</code> (admin): version triple, uptime, all devices / sessions (cluster view), and the in-memory log ring buffer.</span></li>
-      <li><span class="l-zh"><code>/healthz</code> 公开零依赖存活探针；<code>/metrics</code> 按 CIDR 白名单放行；<code>/api/v1/version</code> 公开。</span><span class="l-en"><code>/healthz</code> is a public dependency-free liveness probe; <code>/metrics</code> follows the CIDR allowlist; <code>/api/v1/version</code> is public.</span></li>
-      <li><span class="l-zh"><b>设备处置分工</b>：浏览器信任的 trusted devices 由用户自助管理（<code>/settings/trusted-devices</code>：列表 / 改名 / 吊销）；管理员可经 API 吊销 / 恢复 / 删除<b>任意</b>用户的 omtc 设备。</span><span class="l-en"><b>Device split</b>: trusted <em>browsers</em> are user-managed (<code>/settings/trusted-devices</code>: list / rename / revoke); administrators can revoke / resume / delete <em>any</em> user's omtc devices via API.</span></li>
+      <li><span class="l-zh"><code>GET /api/v1/diagnostics</code>（仅管理员）：返回各组件版本、运行时长、集群内全部设备与会话视图，以及内存中的近期日志。</span><span class="l-en"><code>GET /api/v1/diagnostics</code> (admin only): returns component versions, uptime, cluster-wide device and session views, and recent in-memory logs.</span></li>
+      <li><span class="l-zh"><code>/healthz</code> 是公开的轻量存活检查接口；<code>/metrics</code> 按 CIDR 白名单放行；<code>/api/v1/version</code> 公开访问。</span><span class="l-en"><code>/healthz</code> is a public dependency-free liveness check; <code>/metrics</code> follows the CIDR allowlist; <code>/api/v1/version</code> is public.</span></li>
+      <li><span class="l-zh"><b>设备管理分工</b>：已信任的客户端登录记录（Trusted Devices）由用户自己在设置里管理（<code>/settings/trusted-devices</code>：查看、改名或吊销）；管理员可通过 API 吊销、恢复或删除<b>任意</b>用户的 omtc 设备。</span><span class="l-en"><b>Device split</b>: trusted <em>client</em> sign-ins are managed by each user (<code>/settings/trusted-devices</code>: list, rename, or revoke); administrators can revoke, resume, or delete <em>any</em> user's omtc devices via API.</span></li>
     </ul>
     </section>
 
@@ -161,7 +161,7 @@
       <img class="brand-mark" src="../logo-mark.png" alt="" aria-hidden="true">
       <div>
         <div class="foot-name">oh-my-term</div>
-        <div class="foot-tag"><span class="l-zh">为 Vibe Coding 而生的终端管理器</span><span class="l-en">The terminal built for Vibe Coding</span></div>
+        <div class="foot-tag"><span class="l-zh">为 Vibe Coding 而生的终端管理器</span><span class="l-en">The terminal manager built for Vibe Coding</span></div>
       </div>
     </div>
     <div class="foot-links">
