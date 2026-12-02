@@ -2,12 +2,12 @@
   'use strict';
 
   const palette = {
-    dark: { background: '#161410', foreground: '#ece2c9', cursor: '#78dda1', cursorAccent: '#161410',
-      selectionBackground: '#364431', black: '#a4987f', red: '#fc8792', green: '#79dda1',
-      yellow: '#f4ba62', cyan: '#83c8db', brightBlack: '#baa98b' },
-    light: { background: '#f4efe1', foreground: '#30291c', cursor: '#167447', cursorAccent: '#f4efe1',
-      selectionBackground: '#ccdfca', black: '#5d523c', red: '#a42938', green: '#166848',
-      yellow: '#8b540c', cyan: '#185e71', brightBlack: '#6a5c43' }
+    dark: { background: '#0c0e14', foreground: '#e0e6ef', cursor: '#64e6a2', cursorAccent: '#0c0e14',
+      selectionBackground: '#24354c', black: '#64748b', red: '#ff7283', green: '#64e6a2',
+      yellow: '#ffb454', cyan: '#78b8ff', brightBlack: '#8794a6' },
+    light: { background: '#f3f5f4', foreground: '#202e27', cursor: '#167447', cursorAccent: '#f3f5f4',
+      selectionBackground: '#cde5d6', black: '#52665a', red: '#b4233c', green: '#167447',
+      yellow: '#9a5a00', cyan: '#2168a5', brightBlack: '#5e7167' }
   };
 
   const ansi = (code, text) => '\x1b[' + code + 'm' + text + '\x1b[0m';
@@ -27,9 +27,11 @@
     'test api::stops_after_limit ... ' + ok('ok'),
     ok('test result: ok. 24 passed; 0 failed')];
   const initial = {
-    agent: ['$ codex', '╭─ ' + ansi(1, 'Codex') + ' ──────────────────────╮',
-      '│ ' + dim('directory: ~/workspace/api') + ' │', '╰──────────────────────────────╯',
-      '› Review the retry logic', ok('•') + ' Added timeout tests', warn('◐ Reviewing the diff…')],
+    agent: ['$ codex', '', info('Codex') + dim(' · ~/workspace/api'), '',
+      ansi(1, '› Review the request retry logic'), '',
+      ok('•') + ' Read src/client.rs',
+      ok('•') + ' Added timeout tests',
+      warn('◐ Reviewing the diff…')],
     tests: ['$ cargo test', '', ...testResults, ''],
     logs: ['$ tail -f app.log', '', ...timeline, '']
   };

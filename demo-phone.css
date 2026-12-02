@@ -1,40 +1,41 @@
-/* Product demo layout and the colors used by the embedded keyboard. */
+/* Product demo layout and the colors used by the embedded keyboard.
+   Palette matches the real omta client (web/src/styles.css). */
 :root {
   color-scheme: dark;
-  --demo-bg: #161410;
-  --demo-chrome: #1d1a15;
-  --demo-panel: #1b1812;
-  --demo-control: #292419;
-  --demo-border: #4c4332;
-  --demo-border-strong: #736447;
-  --demo-text: #ece2c9;
-  --demo-muted: #b9aa8b;
-  --demo-green: #79dda1;
-  --demo-green-soft: #25392b;
-  --demo-blue: #83c8db;
-  --demo-warm: #f4ba62;
-  --demo-error: #fc8792;
-  --demo-notch: #080807;
+  --demo-bg: #0c0e14;
+  --demo-chrome: #131720;
+  --demo-panel: #131720;
+  --demo-control: #1a202b;
+  --demo-border: #2b3442;
+  --demo-border-strong: #44536a;
+  --demo-text: #e0e6ef;
+  --demo-muted: #98a5b7;
+  --demo-green: #64e6a2;
+  --demo-green-soft: #163b2b;
+  --demo-blue: #78b8ff;
+  --demo-warm: #ffb454;
+  --demo-error: #ff7283;
+  --demo-notch: #050609;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace;
   --font-sans: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --demo-bg: #f4efe1;
-  --demo-chrome: #fbf8ed;
-  --demo-panel: #f7f2e5;
-  --demo-control: #eee6d2;
-  --demo-border: #d6cdb7;
-  --demo-border-strong: #a99c80;
-  --demo-text: #30291c;
-  --demo-muted: #6a5c43;
-  --demo-green: #166848;
-  --demo-green-soft: #e0eddd;
-  --demo-blue: #185e71;
-  --demo-warm: #8b540c;
-  --demo-error: #a42938;
-  --demo-notch: #29261f;
+  --demo-bg: #f3f5f4;
+  --demo-chrome: #ffffff;
+  --demo-panel: #edf2ef;
+  --demo-control: #edf2ef;
+  --demo-border: #ccd8d0;
+  --demo-border-strong: #93a49a;
+  --demo-text: #202e27;
+  --demo-muted: #52665a;
+  --demo-green: #167447;
+  --demo-green-soft: #e2f3e9;
+  --demo-blue: #2168a5;
+  --demo-warm: #9a5a00;
+  --demo-error: #b4233c;
+  --demo-notch: #1f2b25;
 }
 
 * { box-sizing: border-box; }
@@ -134,9 +135,22 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   font: 11px/1.3 var(--font-sans);
 }
 .demo-brand-icon { color: var(--demo-muted); }
-.demo-view-title { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.demo-view-title { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .demo-view-title strong, .demo-view-target { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .demo-view-title strong { font-size: 12px; }
+.demo-rename-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--demo-muted);
+}
+.demo-rename-btn:hover { color: var(--demo-green); border-color: var(--demo-border); background: var(--demo-control); }
+.demo-rename-btn .demo-icon { width: 12px; height: 12px; }
 .demo-normal-name { color: var(--demo-green); }
 .demo-view-target { color: var(--demo-green); }
 .demo-view-target::before { content: '·'; margin-inline-end: 5px; color: var(--demo-muted); }
@@ -200,8 +214,11 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   font-size: 11px;
   line-height: 1.3;
 }
-.demo-session { width: 100%; padding: 3px 6px; border-inline-start: 2px solid transparent; border-radius: 5px; }
+.demo-session { width: 100%; padding: 4px 6px; border-inline-start: 2px solid transparent; border-radius: 5px; }
 .demo-session::before { content: ''; width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--demo-green); }
+.demo-session[data-activity="working"]::before { background: var(--demo-warm); box-shadow: 0 0 0 2px color-mix(in srgb, var(--demo-warm) 25%, transparent); }
+.demo-session-badge { font: 600 9px var(--font-mono); color: var(--demo-green); }
+.demo-session-badge.is-work { color: var(--demo-warm); }
 .demo-session[aria-pressed="true"], .demo-session:hover { background: var(--demo-green-soft); }
 .demo-session[aria-pressed="true"] { border-inline-start-color: var(--demo-green); }
 .demo-session small, .demo-pane-heading small { color: var(--demo-muted); white-space: nowrap; font: 9px var(--font-mono); }
@@ -265,7 +282,18 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   background: transparent;
   font: 10px var(--font-mono);
 }
-.demo-pane-actions button:hover, .demo-pane-actions button[aria-expanded="true"] { background: var(--demo-green-soft); color: var(--demo-green); }
+.demo-pane-actions button:hover, .demo-pane-actions button[aria-expanded="true"], .demo-pane-actions button[aria-pressed="true"] { background: var(--demo-green-soft); color: var(--demo-green); }
+.demo-pane[data-frozen="true"] .demo-pane-actions button[data-demo-freeze] { background: color-mix(in srgb, var(--demo-warm) 18%, transparent); color: var(--demo-warm); }
+.demo-frozen-tag {
+  display: none;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--demo-warm) 16%, transparent);
+  color: var(--demo-warm);
+  font: 600 8.5px/1.2 var(--font-mono);
+  letter-spacing: .04em;
+}
+.demo-pane[data-frozen="true"] .demo-frozen-tag { display: inline-block; }
 .demo-font-size { border: 1px solid var(--demo-border); border-radius: 4px; background: var(--demo-control); }
 .demo-font-size output { padding: 0 2px; color: var(--demo-muted); font: 9px var(--font-mono); }
 
@@ -303,7 +331,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 :root[data-device="desktop"][data-view="normal"] .demo-session-toggle,
 :root[data-device="mobile"] :is(.demo-brand-icon, .demo-font-size),
 :root[data-view="split"] :is(.demo-normal-name, .demo-normal-tag, #demoFilesToggle),
-:root[data-view="normal"] :is(.demo-split-name, .demo-grid-controls, #demoMinimized, #demoBroadcast, .demo-pane-header),
+:root[data-view="normal"] :is(.demo-split-name, .demo-rename-btn, .demo-grid-controls, #demoMinimized, #demoBroadcast, .demo-pane-header),
 :root[data-keyboard-hidden="true"] #softKeyboard { display: none !important; }
 :root[data-device="desktop"][data-view="normal"] .demo-viewport { padding: 7px; }
 :root[data-device="mobile"] .demo-toolbar { min-height: 34px; gap: 5px; }

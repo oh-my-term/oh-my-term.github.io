@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="assets/kb.css?v=23c9cff9af">
 <link rel="stylesheet" href="assets/xterm/xterm.css?v=ba8e698566">
-<link rel="stylesheet" href="demo-phone.css?v=ff334920f0">
+<link rel="stylesheet" href="demo-phone.css?v=dbc3f21e2f">
 <script>
 /* Storage shim BEFORE any component script: the demo keyboard must not read or
    write the product's real keys (terminal_kb_*, terminal_snippets), and a
@@ -54,6 +54,8 @@
   <symbol id="icon-split" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.3"/><path d="M8 3v10m0-5h6"/></symbol>
   <symbol id="icon-sessions" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.3"/><path d="M6 3v10m2.5-7h3m-3 3h3"/></symbol>
   <symbol id="icon-files" viewBox="0 0 16 16"><path d="M2 4.5a1 1 0 0 1 1-1h3l1.5 1.5H13a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="icon-freeze" viewBox="0 0 16 16"><rect x="4" y="3" width="2.8" height="10" rx=".6"/><rect x="9.2" y="3" width="2.8" height="10" rx=".6"/></symbol>
+  <symbol id="icon-edit" viewBox="0 0 16 16"><path d="M11.2 2.8a1.4 1.4 0 0 1 2 2L6 12l-2.8.8.8-2.8z"/></symbol>
   <symbol id="icon-keyboard" viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9" rx="1.3"/><path d="M4.5 6.5h.1m2.2 0h.1m2.2 0h.1m2.2 0h.1m-6 3h5"/></symbol>
   <symbol id="icon-broadcast" viewBox="0 0 16 16"><path d="M8 10v3m-2 0h4M5.5 9a3.7 3.7 0 0 1 0-4m5 0a3.7 3.7 0 0 1 0 4M3.5 11a6 6 0 0 1 0-8m9 0a6 6 0 0 1 0 8"/><circle cx="8" cy="7" r="1"/></symbol>
   <symbol id="icon-minimize" viewBox="0 0 16 16"><path d="M4 11h8"/></symbol>
@@ -74,7 +76,8 @@
     </button>
     <div class="demo-view-title">
       <strong class="demo-normal-name">Oh My Term</strong>
-      <strong class="demo-split-name"><span class="l-zh">发布工作区</span><span class="l-en">Release workspace</span></strong>
+      <strong class="demo-split-name" id="demoSplitTitle"><span class="l-zh">发布工作区</span><span class="l-en">Release workspace</span></strong>
+      <button id="demoRenameSplit" type="button" class="demo-rename-btn" title="Rename workspace"><svg class="demo-icon" aria-hidden="true"><use href="#icon-edit"/></svg><span class="demo-visually-hidden"><span class="l-zh">重命名布局</span><span class="l-en">Rename layout</span></span></button>
       <span class="demo-view-target" id="demoTarget"></span>
     </div>
     <div class="demo-toolbar-actions">
@@ -126,9 +129,10 @@
   <template id="demoPaneTemplate">
     <section class="demo-pane">
       <header class="demo-pane-header">
-        <button type="button" class="demo-pane-heading"><span></span><small></small></button>
+        <button type="button" class="demo-pane-heading"><span></span><small></small><em class="demo-frozen-tag">FROZEN</em></button>
         <div class="demo-pane-actions">
           <button type="button" data-demo-files aria-expanded="false" aria-controls="demoFiles"><svg class="demo-icon" aria-hidden="true"><use href="#icon-files"/></svg><span class="demo-visually-hidden"><span class="l-zh">文件</span><span class="l-en">Files</span></span></button>
+          <button type="button" data-demo-freeze aria-pressed="false"><svg class="demo-icon" aria-hidden="true"><use href="#icon-freeze"/></svg><span class="demo-visually-hidden"><span class="l-zh">暂停输出</span><span class="l-en">Freeze output</span></span></button>
           <div class="demo-font-size">
             <button type="button" data-demo-font="-1"><span aria-hidden="true">−</span><span class="demo-visually-hidden"><span class="l-zh">缩小字号</span><span class="l-en">Decrease font size</span></span></button>
             <output>12px</output>
@@ -419,8 +423,8 @@
 <script src="assets/kb.js?v=50bd91bad4"></script>
 <script src="assets/xterm/xterm.js?v=5697350a5a"></script>
 <script src="assets/xterm/addon-fit.js?v=4df3789fa7"></script>
-<script src="demo-terminal.js?v=f5657576db"></script>
-<script src="demo-workspace.js?v=fe324618b5"></script>
+<script src="demo-terminal.js?v=bd5b830990"></script>
+<script src="demo-workspace.js?v=12812d9b87"></script>
 <script src="demo-phone.js?v=ec5989360b"></script>
 </body>
 </html>

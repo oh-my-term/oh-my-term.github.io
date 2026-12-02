@@ -113,4 +113,71 @@
       }
     });
   }
+
+  /* ---------- copy buttons for terminal blocks, code blocks & server addr ---------- */
+  function createCopyBtn(getText, extraClass) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-btn' + (extraClass ? ' ' + extraClass : '');
+    btn.innerHTML = '<span class="l-zh">复制</span><span class="l-en">Copy</span>';
+    var timer = null;
+    btn.addEventListener('click', function () {
+      var text = getText().trim();
+      if (!text) return;
+      var done = function () {
+        btn.classList.add('copied');
+        btn.innerHTML = '<span class="l-zh">已复制 ✓</span><span class="l-en">Copied ✓</span>';
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.innerHTML = '<span class="l-zh">复制</span><span class="l-en">Copy</span>';
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    });
+    return btn;
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function visibleText(el) {
+    var clone = el.cloneNode(true);
+    var hide = document.documentElement.classList.contains('lang-zh') ? '.l-en' : '.l-zh';
+    Array.prototype.forEach.call(clone.querySelectorAll(hide), function (n) { n.remove(); });
+    return clone.textContent || '';
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.dep-term'), function (box) {
+    var bar = box.querySelector('.dep-term-bar');
+    var pre = box.querySelector('pre');
+    if (bar && pre) bar.appendChild(createCopyBtn(function () { return visibleText(pre); }));
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('pre.doc-pre'), function (pre) {
+    var wrap = document.createElement('div');
+    wrap.className = 'doc-pre-wrap';
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+    wrap.appendChild(createCopyBtn(function () { return visibleText(pre); }));
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('code.gs-addr'), function (code) {
+    if (code.parentNode) {
+      code.parentNode.appendChild(createCopyBtn(function () { return code.textContent || ''; }, 'gs-addr-copy'));
+    }
+  });
 })();

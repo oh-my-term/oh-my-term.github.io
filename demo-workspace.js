@@ -43,9 +43,9 @@
       this.label = $('demoTarget');
       this.active = 'agent';
       this.visible = [];
-      this.addSession('agent', ['智能体', 'Agent'], 'dev');
-      this.addSession('tests', ['测试', 'Tests'], 'build');
-      this.addSession('logs', ['日志', 'Logs'], 'dev');
+      this.addSession('agent', ['智能体', 'Agent'], 'dev', { activity: 'working' });
+      this.addSession('tests', ['测试', 'Tests'], 'build', { activity: 'done' });
+      this.addSession('logs', ['日志', 'Logs'], 'dev', { activity: 'idle' });
       this.bind();
       this.resizeObserver = new ResizeObserver(() => {
         this.updateDividers();
@@ -91,6 +91,15 @@
         this.select(id);
         this.showFiles(open);
       });
+      const freezeBtn = pane.querySelector('[data-demo-freeze]');
+      if (freezeBtn) {
+        freezeBtn.addEventListener('click', () => {
+          session.frozen = !session.frozen;
+          pane.dataset.frozen = String(session.frozen);
+          freezeBtn.setAttribute('aria-pressed', String(session.frozen));
+          this.toast(session.frozen ? tr('已暂停该窗格输出，方便回看', 'Output frozen for scrolling') : tr('已恢复实时输出', 'Live output resumed'));
+        });
+      }
       pane.querySelectorAll('[data-demo-font]').forEach(control => control.addEventListener('click', () => {
         session.font = Math.min(19, Math.max(9, session.font + Number(control.dataset.demoFont)));
         pane.querySelector('output').textContent = session.font + 'px';
@@ -471,7 +480,10 @@
         lastGroup = session.group;
         const row = button(this.name(session), 'demo-session', () => this.select(session.id));
         row.dataset.session = session.id;
+        if (session.activity) row.dataset.activity = session.activity;
         row.setAttribute('aria-pressed', String(session.id === this.active));
+        if (session.activity === 'done') row.append(make('span', 'demo-session-badge', '✓'));
+        else if (session.activity === 'working') row.append(make('span', 'demo-session-badge is-work', '●'));
         row.append(make('small', '', this.device(session.deviceId).name));
         elements.push(row);
       }
@@ -597,6 +609,26 @@
         this.closePopovers();
         this.sidebarOpen(this.sidebar.hidden);
       });
+      const renameBtn = $('demoRenameSplit');
+      if (renameBtn) {
+        const names = [
+          ['发布工作区', 'Release workspace'],
+          ['联调与测试', 'Debug & test'],
+          ['上线值守', 'Deploy watch']
+        ];
+        let nameIdx = 0;
+        renameBtn.addEventListener('click', () => {
+          nameIdx = (nameIdx + 1) % names.length;
+          const title = $('demoSplitTitle');
+          if (title) {
+            const zh = title.querySelector('.l-zh');
+            const en = title.querySelector('.l-en');
+            if (zh) zh.textContent = names[nameIdx][0];
+            if (en) en.textContent = names[nameIdx][1];
+          }
+          this.toast(tr('已切换布局名称：' + names[nameIdx][0], 'Renamed layout: ' + names[nameIdx][1]));
+        });
+      }
       listen('demoSessionSearch', 'input', () => this.renderSessions());
       listen('demoDeviceSearch', 'input', () => this.renderDevices());
       listen('demoNewDeviceSearch', 'input', () => this.renderDeviceChoices());

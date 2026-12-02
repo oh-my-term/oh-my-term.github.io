@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=f446fd593c">
+<link rel="stylesheet" href="styles.css?v=76256bca95">
 <script>
 (function () {
   var t = null;
@@ -99,7 +99,10 @@
         <a class="btn btn-primary" href="getting-started.html?platform=desktop#download"><span class="l-zh">免费下载桌面版</span><span class="l-en">Free desktop download</span></a>
         <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.ohmyterm.mobile">Google Play</a>
         <a class="btn btn-ghost" href="https://apps.apple.com/app/oh-my-term/id6812598428" aria-describedby="ios-store-region">App Store</a>
-        <a class="btn btn-ghost" href="#split-view"><span class="l-zh">了解分屏</span><span class="l-en">See Split View</span></a>
+      </div>
+      <div class="hero-sub-links reveal d3">
+        <a class="detail-link" href="#split-view"><span class="l-zh">查看分屏特性 ↓</span><span class="l-en">See Split View ↓</span></a>
+        <a class="detail-link" href="getting-started.html"><span class="l-zh">三步快速上手 →</span><span class="l-en">3-step quick start →</span></a>
       </div>
       <p class="hero-note reveal d4" id="ios-store-region">
         <span class="l-zh">iOS 版已上架，请用非中国大陆区 Apple 账户搜索或下载。</span>
@@ -117,7 +120,7 @@
           <button type="button" data-demo-view="normal" aria-pressed="false"><span class="l-zh">普通视图</span><span class="l-en">Normal View</span></button>
         </div>
       </div>
-      <iframe class="terminal-demo-frame phone-frame" src="demo-phone.html?device=desktop&amp;view=split&amp;v=1f12c954e9" title="Interactive oh-my-term terminal demo" width="656" height="398"></iframe>
+      <iframe class="terminal-demo-frame phone-frame" src="demo-phone.html?device=desktop&amp;view=split&amp;v=e8f24377c7" title="Interactive oh-my-term terminal demo" width="656" height="398"></iframe>
       <figcaption><span class="l-zh">示例会话 · 可切换窗格、试输入</span><span class="l-en">Sample sessions · Switch panes and try typing</span></figcaption>
     </figure>
   </div>
@@ -259,15 +262,21 @@
 
     <div class="sec-grid">
       <article class="scard reveal">
-        <h3><span class="l-zh">中继读不到内容</span><span class="l-en">The relay reads no content</span></h3>
+        <div class="scard-head"><span class="snum">01</span>
+          <h3><span class="l-zh">中继读不到内容</span><span class="l-en">The relay reads no content</span></h3>
+        </div>
         <p><span class="l-zh">终端内容和传输的文件全程采用 AES-256-GCM 端到端加密。中继服务器只管转发密文，读不到明文。</span><span class="l-en">Terminal data and file transfers are end-to-end encrypted with AES-256-GCM. The relay only forwards ciphertext it cannot read.</span></p>
       </article>
       <article class="scard reveal d1">
-        <h3><span class="l-zh">Ed25519 身份 + 首次核验</span><span class="l-en">Ed25519 identity + first-connect check</span></h3>
+        <div class="scard-head"><span class="snum">02</span>
+          <h3><span class="l-zh">Ed25519 身份 + 首次核验</span><span class="l-en">Ed25519 identity + first-connect check</span></h3>
+        </div>
         <p><span class="l-zh">身份密钥在目标机器本地生成。首次连接时核对 16 位设备指纹（Bootstrap Commit，类似 SSH 首次连新主机），此后自动双向验证，拦截冒充设备。</span><span class="l-en">Identity keys are generated locally on the target machine. On first connect, verify its 16-character fingerprint (Bootstrap Commit, much like SSH); after that, both sides authenticate automatically and reject impostors.</span></p>
       </article>
       <article class="scard reveal d2">
-        <h3><span class="l-zh">签名验证更新</span><span class="l-en">Signed updates</span></h3>
+        <div class="scard-head"><span class="snum">03</span>
+          <h3><span class="l-zh">签名验证更新</span><span class="l-en">Signed updates</span></h3>
+        </div>
         <p><span class="l-zh">每个发布版本都附带 Ed25519 签名。自动更新前，程序会用内置的发布公钥核对签名和文件哈希，通过后才替换；所有安装包也在 GitHub 公开，附带 SHA-256 校验和。</span><span class="l-en">Every release carries an Ed25519 signature. Before self-updating, the agent verifies the signature against its pinned release key and checks the file hash. All binaries also ship publicly on GitHub with SHA-256 checksums.</span></p>
       </article>
     </div>
@@ -363,7 +372,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=152469be4a"></script>
-<script src="home-demo.js?v=b133504e38"></script>
+<script src="app.js?v=246de7f1b4"></script>
+<script src="home-demo.js?v=cb37c3707f"></script>
 </body>
 </html>

@@ -32,14 +32,8 @@
     sync();
   }
 
-  controls.addEventListener('pointerover', event => {
-    if (event.pointerType === 'mouse') select(event.target.closest('button'));
-  });
-  controls.addEventListener('pointerup', event => {
-    if (event.pointerType === 'touch' || event.pointerType === 'pen') select(event.target.closest('button'));
-  });
   controls.addEventListener('click', event => {
-    if (event.detail === 0) select(event.target.closest('button'));
+    select(event.target.closest('button'));
   });
   frame.addEventListener('load', sync);
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme', 'lang'] });
