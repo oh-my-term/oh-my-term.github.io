@@ -58,6 +58,7 @@
       document.title = (next === 'zh'
         ? root.getAttribute('data-title-zh')
         : root.getAttribute('data-title-en')) || document.title;
+      document.dispatchEvent(new Event('omt-language-change'));
       var frame = document.querySelector('.phone-frame');
       if (frame && frame.contentWindow && frame.contentWindow.__setLang) {
         try { frame.contentWindow.__setLang(next); } catch (e) {}

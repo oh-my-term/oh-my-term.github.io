@@ -37,7 +37,11 @@
     const attempt = current = { source, lang, fallback };
     if (previous) {
       clearTimeout(previous.timer);
-      previous.player?.destroy();
+      try {
+        previous.player?.destroy();
+      } catch {
+        // A third-party player may already have detached its iframe.
+      }
     }
     buttons.forEach((button) => {
       button.setAttribute('aria-pressed', button.dataset.promoSource === source);
@@ -57,7 +61,7 @@
     Object.entries(params).forEach(([key, val]) => embedUrl.searchParams.set(key, val));
 
     const iframe = document.createElement('iframe');
-    iframe.title = lang === 'zh' ? 'Oh My Term 产品演示' : 'Oh My Term product demo';
+    iframe.title = lang === 'zh' ? 'Oh My Term 产品演示（中文配音）' : 'Oh My Term product demo (English audio)';
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     iframe.allow = 'encrypted-media; picture-in-picture';
     iframe.allowFullscreen = true;
@@ -98,9 +102,9 @@
     button.addEventListener('click', () => start(button.dataset.promoSource));
   });
 
-  new MutationObserver(() => {
+  document.addEventListener('omt-language-change', () => {
     if (current) show(current.source, current.fallback);
-  }).observe(root, { attributeFilter: ['lang'] });
+  });
 
   if ('IntersectionObserver' in window) {
     observer = new IntersectionObserver((entries) => {

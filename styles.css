@@ -317,6 +317,7 @@ a.nav-cta, .nav-links .nav-start {
 .promo-video-sources button[aria-pressed="true"] { color: var(--txt); background: var(--bg3); }
 .promo-video-sources button[aria-pressed="true"] { border-color: var(--amber); }
 .promo-video-sources button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.promo-video-locale { color: var(--dim); font-size: 12px; }
 .promo-video-links .detail-link { margin: 0; font-size: 12px; }
 .promo-video-status { color: var(--dim); padding: 0 14px 10px; font-size: 12px; }
 
