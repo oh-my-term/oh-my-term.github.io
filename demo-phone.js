@@ -235,7 +235,10 @@
       ready: true,
       kb: window.__omtKb || null,
       sent: sent,
-      screen: function (id) { return workspace.sessions.get(id).screen; },
+      screen: function (id) {
+        var s = workspace.sessions.get(id) || workspace.activeSession;
+        return s ? s.screen : null;
+      },
       lang: function () { return lang; }
     };
   }

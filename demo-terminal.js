@@ -15,6 +15,11 @@
   const info = text => ansi(36, text);
   const dim = text => ansi(90, text);
   const warn = text => ansi(33, text);
+  const bold = text => ansi(1, text);
+  const coral = text => '\x1b[38;2;215;119;87m' + text + '\x1b[0m';
+  const gblue = text => '\x1b[38;2;66;133;244;1m' + text + '\x1b[0m';
+  const orangeBar = '\x1b[38;2;242;146;46m┃\x1b[0m';
+  const rule = cols => dim('─'.repeat(Math.max(12, Math.min(cols - 1, 64))));
   const path = '~/workspace/api';
   const timeline = [
     '11:42:01  ' + ok('INFO') + '  API ready',
@@ -26,19 +31,57 @@
     'test api::retries_on_timeout ... ' + ok('ok'),
     'test api::stops_after_limit ... ' + ok('ok'),
     ok('test result: ok. 24 passed; 0 failed')];
+
+  const agyLogo = [
+    '    \x1b[38;2;219;177;49m▄\x1b[38;2;242;146;46;48;2;246;145;46m▀\x1b[38;2;240;114;54;48;2;243;115;55m▀\x1b[38;2;240;88;59;49m▄\x1b[0m',
+    '   \x1b[38;2;158;195;69;48;2;134;198;78m▀\x1b[38;2;181;180;62;48;2;117;180;94m▀\x1b[38;2;226;153;61;48;2;204;149;77m▀\x1b[38;2;246;122;52;48;2;239;121;71m▀\x1b[38;2;248;106;53;48;2;225;102;82m▀\x1b[38;2;239;84;66;48;2;225;79;89m▀\x1b[0m',
+    '  \x1b[38;2;124;194;81;48;2;128;198;84m▀\x1b[38;2;113;194;92;48;2;84;184;129m▀\x1b[38;2;92;169;143;48;2;64;151;222m▀\x1b[38;2;92;145;179;49m▀\x1b[38;2;131;115;176m▀\x1b[38;2;116;111;195;48;2;74;126;228m▀\x1b[38;2;153;93;168;48;2;112;110;206m▀\x1b[38;2;156;91;151;48;2;143;100;180m▀\x1b[0m',
+    ' \x1b[38;2;109;198;148m▄\x1b[38;2;97;195;125;48;2;98;186;213m▀\x1b[38;2;67;174;171;48;2;71;168;220m▀\x1b[0m    \x1b[38;2;74;128;234;48;2;61;137;251m▀\x1b[38;2;108;115;216;48;2;74;129;240m▀\x1b[38;2;101;121;225;49m▄\x1b[0m',
+    '\x1b[38;2;103;185;244m▄\x1b[38;2;107;199;163;48;2;100;182;246m▀\x1b[38;2;100;182;246;49m▀\x1b[0m      \x1b[38;2;56;134;251m▀\x1b[38;2;72;129;244;48;2;56;131;249m▀\x1b[38;2;61;133;252;49m▄\x1b[0m'
+  ];
+
   const initial = {
-    agent: ['$ codex', '', info('Codex') + dim(' · ~/workspace/api'), '',
-      ansi(1, '› Review the request retry logic'), '',
-      ok('•') + ' Read src/client.rs',
-      ok('•') + ' Added timeout tests',
-      warn('◐ Reviewing the diff…')],
-    tests: ['$ cargo test', '', ...testResults, ''],
-    logs: ['$ tail -f app.log', '', ...timeline, '']
+    claude: cols => [
+      '\x1b[38;2;215;119;87m ▐\x1b[48;2;0;0;0m▛\x1b[49m███\x1b[48;2;0;0;0m▛\x1b[49m█\x1b[0m  ' + bold('Claude Code') + ' ' + dim('v2.1'),
+      '\x1b[38;2;215;119;87m▝▜██████▀\x1b[0m  ' + dim('Opus 4.6 · high effort'),
+      '\x1b[38;2;215;119;87m ▝▝   ▝▝\x1b[0m   ' + dim('~/workspace/api'),
+      '',
+      info('⏺') + ' Edit' + dim('(src/auth.rs) ') + ok('+18') + ' ' + ansi(31, '-6'),
+      coral('✻ Pondering…') + dim(' (esc to interrupt)'),
+      rule(cols)
+    ],
+    codex: cols => [
+      info('>_') + ' ' + bold('OpenAI Codex') + ' ' + dim('(v0.170)'),
+      '   ' + dim('~/workspace/api'),
+      '',
+      dim('•') + ' Edited ' + bold('tests/retry.rs'),
+      ok('✓') + ' ' + dim('cargo test:') + ' ' + ok('24 passed; 0 failed'),
+      dim('/review · /model · /status'),
+      rule(cols)
+    ],
+    antigravity: cols => [
+      agyLogo[0] + '      ' + gblue('Antigravity CLI') + ' ' + dim('1.5'),
+      agyLogo[1] + '     ' + dim('dev@example.com'),
+      agyLogo[2] + '    ' + dim('Gemini 4 Neon (High)'),
+      agyLogo[3] + '   ' + dim('~/workspace/api'),
+      agyLogo[4],
+      '',
+      orangeBar + ' ' + bold('Migrate relay & verify failover'),
+      orangeBar + ' ' + ok('✓') + ' Inspect relay reconnect path',
+      orangeBar + ' ' + ok('✓') + ' Patch graceful drain timeout',
+      orangeBar + ' ' + warn('●') + ' Run cross-node failover tests',
+      '',
+      info('⏺') + ' Edit' + dim('(src/relay/drain.rs) ') + ok('+24') + ' ' + ansi(31, '-9'),
+      info('⏺') + ' Run' + dim('(cargo test --test failover)'),
+      dim('  ⎿ ') + ok('14 passed · 0 failed') + dim(' (1.8s)'),
+      '',
+      rule(cols)
+    ]
   };
   const compact = {
-    agent: ['$ codex', '› Review the retry logic', ok('•') + ' Added timeout tests', warn('◐ Reviewing the diff…')],
-    tests: ['$ cargo test', 'running 24 tests', ok('✓ 24 passed; 0 failed')],
-    logs: ['$ tail -f app.log', info('11:42:03') + '  GET /health 200', info('11:42:06') + '  Retry succeeded']
+    claude: () => [coral('▐▛██▛█') + ' ' + bold('Claude Code') + ' ' + coral('✻ Pondering…')],
+    codex: () => [info('>_') + ' ' + bold('OpenAI Codex') + ' ' + ok('✓ 24 passed')],
+    antigravity: () => [gblue('▲ Antigravity CLI') + ' ' + ok('✓ 14 passed') + ' ' + warn('● verifying…')]
   };
   const commands = {
     'cargo test': () => testResults,
@@ -56,9 +99,12 @@
 
   class DemoTerminal {
     constructor(session, viewport, onInput) {
-      this.directory = clean(session.directory || (session.id === 'logs' ? path + '/logs' : path));
+      this.directory = clean(session.directory || path);
       this.id = session.id;
-      this.prompt = session.id === 'agent' ? '› ' : '$ ';
+      this.prompt = session.id === 'claude' ? '❯ ' : (session.id === 'codex' ? '› ' : (session.id === 'antigravity' ? '> ' : '$ '));
+      this.promptStyled = session.id === 'claude' ? bold('❯ ')
+        : (session.id === 'codex' ? bold('› ')
+        : (session.id === 'antigravity' ? gblue('> ') : ok('$ ')));
       this.draft = [];
       this.cursor = 0;
       this.history = [];
@@ -75,7 +121,7 @@
       this.terminal.loadAddon(this.fitAddon);
       this.terminal.open(viewport);
       this.terminal.onData(onInput);
-      const started = initial[session.id] || [dim(this.directory), '$ ' + clean([session.launch, session.args].filter(Boolean).join(' ')), ''];
+      const started = initial[session.id] || (() => [dim(this.directory), '$ ' + clean([session.launch, session.args].filter(Boolean).join(' ')), '']);
       this.ready = false;
       const resize = new ResizeObserver(() => this.resize());
       resize.observe(viewport);
@@ -87,9 +133,17 @@
       if (!this.viewport.clientWidth || !this.viewport.clientHeight) return;
       const oldCols = this.terminal.cols;
       this.fitAddon.fit();
+      const useCompact = this.terminal.rows <= 5 && !!compact[this.id];
       if (!this.ready) {
         this.ready = true;
-        const lines = this.terminal.rows <= 6 ? compact[this.id] || this.started : this.started;
+        this.isCompact = useCompact;
+        const lines = useCompact ? compact[this.id](this.terminal.cols) : this.started(this.terminal.cols);
+        this.terminal.writeln(lines.join('\r\n'));
+        this.redraw();
+      } else if (this.isCompact !== useCompact && !this.history.length && !this.draft.length) {
+        this.isCompact = useCompact;
+        this.terminal.write('\x1b[2J\x1b[H');
+        const lines = useCompact ? compact[this.id](this.terminal.cols) : this.started(this.terminal.cols);
         this.terminal.writeln(lines.join('\r\n'));
         this.redraw();
       } else if (oldCols !== this.terminal.cols) {
@@ -121,12 +175,12 @@
       }
       const before = this.draft.slice(start, this.cursor).join('');
       const after = this.draft.slice(this.cursor, end).join('');
-      this.terminal.write('\r\x1b[2K' + ok(this.prompt) + before + '\x1b7' + after + '\x1b8');
+      this.terminal.write('\r\x1b[2K' + this.promptStyled + before + '\x1b7' + after + '\x1b8');
     }
 
     finish(text, output) {
       if (!this.ready) return;
-      this.terminal.write('\r\x1b[2K' + ok(this.prompt) + text + '\r\n');
+      this.terminal.write('\r\x1b[2K' + this.promptStyled + text + '\r\n');
       if (output.length) this.terminal.writeln(output.join('\r\n'));
       this.draft = [];
       this.cursor = 0;
@@ -170,7 +224,7 @@
       if (!this.ready) {
         // A minimized or detached screen can receive text before its first fit.
         this.ready = true;
-        this.terminal.writeln(this.started.join('\r\n'));
+        this.terminal.writeln(this.started(this.terminal.cols).join('\r\n'));
       }
       const chars = Array.from(clean(text.replace(/\r\n|[\r\n]/g, ' ↵ '))).slice(0, 2000 - this.draft.length);
       this.draft.splice(this.cursor, 0, ...chars);

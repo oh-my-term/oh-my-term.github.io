@@ -390,7 +390,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 }
 .demo-divider { position: absolute; z-index: 1; touch-action: none; outline: none; }
 .demo-divider[data-axis="column"] { inset: 4px auto 4px var(--seam); width: 10px; translate: -50% 0; cursor: col-resize; }
-.demo-divider[data-axis="row"] { inset: var(--seam) 4px auto 4px; height: 10px; translate: 0 -50%; cursor: row-resize; }
+.demo-divider[data-axis="row"] { inset: var(--seam) var(--seam-end, 4px) auto var(--seam-start, 4px); height: 10px; translate: 0 -50%; cursor: row-resize; }
 .demo-divider::before { content: ''; position: absolute; border-radius: 2px; background: transparent; }
 .demo-divider[data-axis="column"]::before { inset: 0 calc(50% - 1px); }
 .demo-divider[data-axis="row"]::before { inset: calc(50% - 1px) 0; }

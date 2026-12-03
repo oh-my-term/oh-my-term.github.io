@@ -5,7 +5,19 @@
   const root = document.documentElement;
   const tr = (zh, en) => root.lang === 'zh' ? zh : en;
   const cell = (col, row) => col + ',' + row;
-  const place = (col, row) => (row + 1) + ' / ' + (col + 1);
+  const place = ({ col, row, colSpan = 1, rowSpan = 1 }) =>
+    (row + 1) + ' / ' + (col + 1) + ' / span ' + rowSpan + ' / span ' + colSpan;
+  const occupiedCells = slots => {
+    const used = new Set();
+    for (const slot of slots.values()) {
+      const cs = slot.colSpan || 1;
+      const rs = slot.rowSpan || 1;
+      for (let dc = 0; dc < cs; dc++) {
+        for (let dr = 0; dr < rs; dr++) used.add(cell(slot.col + dc, slot.row + dr));
+      }
+    }
+    return used;
+  };
   const make = (tag, className, text) => {
     const element = document.createElement(tag);
     element.className = className;
@@ -19,11 +31,17 @@
     return result;
   };
 
-  function layout(cols, rows) {
+  function layout(cols, rows, spanRight) {
     const slots = new Map();
-    ['agent', 'tests', 'logs'].forEach((id, index) => slots.set(id, {
-      col: Math.floor(index / rows), row: index % rows
-    }));
+    if (spanRight && cols >= 2 && rows >= 2) {
+      slots.set('claude', { col: 0, row: 0, colSpan: 1, rowSpan: 1 });
+      slots.set('codex', { col: 0, row: 1, colSpan: 1, rowSpan: 1 });
+      slots.set('antigravity', { col: 1, row: 0, colSpan: 1, rowSpan: 2 });
+    } else {
+      ['claude', 'codex', 'antigravity'].forEach((id, index) => slots.set(id, {
+        col: Math.floor(index / rows), row: index % rows, colSpan: 1, rowSpan: 1
+      }));
+    }
     return { cols, rows, slots, columns: Array(cols).fill(1), heights: Array(rows).fill(1), minimized: new Map(), expanded: null };
   }
 
@@ -35,17 +53,17 @@
       this.devices = [
         { id: 'dev', name: 'dev-box', os: 'Linux', version: 'omtc · x86_64' },
         { id: 'build', name: 'build-box', os: 'Linux', version: 'omtc · arm64' },
-        { id: 'laptop', name: 'work-laptop', os: 'macOS', version: 'omtc · arm64' }
+        { id: 'laptop', name: 'mac-pro', os: 'macOS', version: 'omtc · arm64' }
       ];
-      this.layouts = { desktop: layout(2, 2), mobile: layout(1, 4) };
+      this.layouts = { desktop: layout(2, 2, true), mobile: layout(1, 4, false) };
       this.layouts.mobile.heights[3] = 0.56;
       this.nextSession = 1;
       this.label = $('demoTarget');
-      this.active = 'agent';
+      this.active = 'claude';
       this.visible = [];
-      this.addSession('agent', ['智能体', 'Agent'], 'dev', { activity: 'working' });
-      this.addSession('tests', ['测试', 'Tests'], 'build', { activity: 'done' });
-      this.addSession('logs', ['日志', 'Logs'], 'dev', { activity: 'idle' });
+      this.addSession('claude', ['Claude Code', 'Claude Code'], 'dev', { activity: 'working' });
+      this.addSession('codex', ['Codex', 'Codex'], 'build', { activity: 'done' });
+      this.addSession('antigravity', ['Antigravity', 'Antigravity'], 'laptop', { activity: 'working' });
       this.bind();
       this.resizeObserver = new ResizeObserver(() => {
         this.updateDividers();
@@ -194,7 +212,7 @@
       this.grid.style.gridTemplateRows = this.split && !state.expanded ? state.heights.map(value => 'minmax(0,' + value + 'fr)').join(' ') : '';
       for (const session of this.sessions.values()) {
         const position = state.slots.get(session.id);
-        session.pane.style.gridArea = this.split && !state.expanded && position ? place(position.col, position.row) : '1 / 1';
+        session.pane.style.gridArea = this.split && !state.expanded && position ? place(position) : '1 / 1';
         session.pane.querySelector('.demo-pane-heading > span').textContent = this.name(session);
         const expand = session.pane.querySelector('[data-pane-action="expand"]');
         const expanded = this.split && state.expanded === session.id;
@@ -217,14 +235,14 @@
 
     populateGrid() {
       const state = this.layout;
-      const occupied = new Set([...state.slots.values()].map(({ col, row }) => cell(col, row)));
+      const occupied = occupiedCells(state.slots);
       const elements = document.createDocumentFragment();
       for (let row = 0; row < state.rows; row++) {
         for (let col = 0; col < state.cols; col++) {
           if (occupied.has(cell(col, row))) continue;
           const empty = button(tr('+ 添加会话', '+ Add session'), 'demo-grid-aux demo-empty-cell', () => this.openPicker({ col, row }));
           empty.dataset.cell = cell(col, row);
-          empty.style.gridArea = place(col, row);
+          empty.style.gridArea = place({ col, row });
           elements.append(empty);
         }
       }
@@ -271,15 +289,45 @@
     }
 
     updateDividers() {
+      const state = this.layout;
       const seams = { column: [], row: [] };
+      const colTracks = this.trackLength('column');
+      const gap = parseFloat(getComputedStyle(this.grid).gap) || 0;
+      const pad = parseFloat(getComputedStyle(this.grid).paddingTop) || 0;
       for (const axis of ['column', 'row']) {
-        const tracks = this.trackLength(axis);
-        const gap = parseFloat(getComputedStyle(this.grid).gap) || 0;
-        let offset = parseFloat(getComputedStyle(this.grid).paddingTop) + gap / 2;
+        const tracks = axis === 'column' ? colTracks : this.trackLength('row');
+        let offset = pad + gap / 2;
         for (const divider of this.grid.querySelectorAll('[data-axis="' + axis + '"]')) {
-          offset += tracks[Number(divider.dataset.index)] || 0;
+          const idx = Number(divider.dataset.index);
+          offset += tracks[idx] || 0;
           divider.style.setProperty('--seam', offset + 'px');
           seams[axis].push(offset);
+          if (axis === 'row' && colTracks.length > 1) {
+            // Trim horizontal divider so it doesn't cross over a row-spanning pane.
+            const spannedCols = new Set();
+            for (const slot of state.slots.values()) {
+              const rs = slot.rowSpan || 1;
+              const cs = slot.colSpan || 1;
+              if (slot.row <= idx && slot.row + rs - 1 > idx) {
+                for (let c = slot.col; c < slot.col + cs; c++) spannedCols.add(c);
+              }
+            }
+            let firstFree = 0;
+            while (firstFree < colTracks.length && spannedCols.has(firstFree)) firstFree++;
+            let lastFree = colTracks.length - 1;
+            while (lastFree >= 0 && spannedCols.has(lastFree)) lastFree--;
+            if (firstFree > lastFree) {
+              divider.hidden = true;
+            } else {
+              divider.hidden = false;
+              let startPx = pad;
+              for (let c = 0; c < firstFree; c++) startPx += colTracks[c] + gap;
+              let endPx = pad;
+              for (let c = colTracks.length - 1; c > lastFree; c--) endPx += colTracks[c] + gap;
+              divider.style.setProperty('--seam-start', startPx + 'px');
+              divider.style.setProperty('--seam-end', endPx + 'px');
+            }
+          }
           offset += gap;
         }
       }
@@ -370,7 +418,7 @@
         state.slots.clear();
         ordered.forEach(([id, address], index) => {
           if (index >= cols * rows) state.minimized.set(id, address);
-          else state.slots.set(id, { col: Math.floor(index / rows), row: index % rows });
+          else state.slots.set(id, { col: Math.floor(index / rows), row: index % rows, colSpan: 1, rowSpan: 1 });
         });
       }
       state.cols = cols;
@@ -383,10 +431,25 @@
 
     freeCell(preferred) {
       const { slots, cols, rows } = this.layout;
-      const occupied = new Set([...slots.values()].map(({ col, row }) => cell(col, row)));
-      if (preferred && preferred.col < cols && preferred.row < rows && !occupied.has(cell(preferred.col, preferred.row))) return preferred;
+      const occupied = occupiedCells(slots);
+      if (preferred) {
+        const cs = preferred.colSpan || 1;
+        const rs = preferred.rowSpan || 1;
+        if (preferred.col + cs <= cols && preferred.row + rs <= rows) {
+          let fits = true;
+          for (let dc = 0; dc < cs; dc++) {
+            for (let dr = 0; dr < rs; dr++) {
+              if (occupied.has(cell(preferred.col + dc, preferred.row + dr))) fits = false;
+            }
+          }
+          if (fits) return { col: preferred.col, row: preferred.row, colSpan: cs, rowSpan: rs };
+        }
+        if (preferred.col < cols && preferred.row < rows && !occupied.has(cell(preferred.col, preferred.row))) {
+          return { col: preferred.col, row: preferred.row, colSpan: 1, rowSpan: 1 };
+        }
+      }
       for (let col = 0; col < cols; col++) {
-        for (let row = 0; row < rows; row++) if (!occupied.has(cell(col, row))) return { col, row };
+        for (let row = 0; row < rows; row++) if (!occupied.has(cell(col, row))) return { col, row, colSpan: 1, rowSpan: 1 };
       }
       return null;
     }
@@ -464,8 +527,12 @@
         session.pane.querySelector('[data-demo-files]').setAttribute('aria-expanded', String(open && session.id === this.active));
       }
       if (!open || !this.activeSession) return;
-      const items = this.active === 'logs' ? ['app.log', 'access.log', 'errors.log'] : ['src/client.rs', 'tests/retry.rs', 'Cargo.toml'];
-      if (this.active === 'tests') items.push('target/test-report.txt');
+      const itemsBySession = {
+        claude: ['src/auth/session.rs', 'src/auth/middleware.rs', 'Cargo.toml'],
+        codex: ['tests/retry.rs', 'src/client.rs', 'target/test-report.txt'],
+        antigravity: ['src/relay/drain.rs', 'tests/failover.rs', 'deploy/compose.yml']
+      };
+      const items = itemsBySession[this.active] || ['src/client.rs', 'tests/retry.rs', 'Cargo.toml'];
       $('demoFilePath').textContent = this.activeSession.screen.directory;
       $('demoFileList').replaceChildren(...items.map(item => make('li', '', item)));
     }
