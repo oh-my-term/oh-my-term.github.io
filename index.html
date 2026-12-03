@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=76256bca95">
+<link rel="stylesheet" href="styles.css?v=e4896509aa">
 <script>
 (function () {
   var t = null;
@@ -101,6 +101,7 @@
         <a class="btn btn-ghost" href="https://apps.apple.com/app/oh-my-term/id6812598428" aria-describedby="ios-store-region">App Store</a>
       </div>
       <div class="hero-sub-links reveal d3">
+        <a class="detail-link" href="#product-video"><span class="l-zh">观看产品演示 ↓</span><span class="l-en">Watch the demo ↓</span></a>
         <a class="detail-link" href="#split-view"><span class="l-zh">查看分屏特性 ↓</span><span class="l-en">See Split View ↓</span></a>
         <a class="detail-link" href="getting-started.html"><span class="l-zh">三步快速上手 →</span><span class="l-en">3-step quick start →</span></a>
       </div>
@@ -123,6 +124,43 @@
       <iframe class="terminal-demo-frame phone-frame" src="demo-phone.html?device=desktop&amp;view=split&amp;v=0d1214496c" title="Interactive oh-my-term terminal demo" width="656" height="398"></iframe>
       <figcaption><span class="l-zh">示例会话 · 可切换窗格、试输入</span><span class="l-en">Sample sessions · Switch panes and try typing</span></figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="promo-video" id="product-video" aria-labelledby="product-video-title">
+  <div class="wrap promo-video-inner">
+    <div class="promo-video-copy">
+      <h2 class="sec-title" id="product-video-title">
+        <span class="l-zh">看看 Oh My Term 怎么用</span>
+        <span class="l-en">See Oh My Term in action</span>
+      </h2>
+      <p>
+        <span class="l-zh">在自己的机器上启动 Codex 或 Claude Code，桌面分屏看进度，出门用手机接回同一个会话。</span>
+        <span class="l-en">Run Codex or Claude Code on your own machines, follow progress in Split View, and pick up the same session on your phone.</span>
+      </p>
+    </div>
+    <div class="promo-video-card">
+      <div class="promo-video-stage" hidden>
+        <p class="promo-video-loading"><span class="l-zh">正在连接播放器…</span><span class="l-en">Connecting to the player…</span></p>
+        <div class="promo-video-frame"></div>
+      </div>
+      <div class="promo-video-controls">
+        <div class="promo-video-sources" role="group" hidden>
+          <button type="button" data-promo-source="youtube" aria-pressed="false">YouTube</button>
+          <button type="button" data-promo-source="bilibili" aria-pressed="false"><span class="l-zh">哔哩哔哩</span><span class="l-en">Bilibili</span></button>
+        </div>
+        <div class="promo-video-links">
+          <a class="detail-link l-zh" lang="zh" data-promo-video="youtube" href="https://youtu.be/Dau27SOGmJ4" target="_blank" rel="noopener">在 YouTube 观看 ↗</a>
+          <a class="detail-link l-zh" lang="zh" data-promo-video="bilibili" href="https://www.bilibili.com/video/BV1RBkkzvECS/" target="_blank" rel="noopener">在哔哩哔哩观看 ↗</a>
+          <a class="detail-link l-en" lang="en" data-promo-video="youtube" href="https://youtu.be/GQWc2ZMOT-k" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+          <a class="detail-link l-en" lang="en" data-promo-video="bilibili" href="https://www.bilibili.com/video/BV1vBkkzvEFB/" target="_blank" rel="noopener">Watch on Bilibili ↗</a>
+        </div>
+      </div>
+      <p class="promo-video-status" role="status" hidden>
+        <span class="l-zh">YouTube 未能加载，已切换到哔哩哔哩。</span>
+        <span class="l-en">YouTube couldn’t load. Switched to Bilibili.</span>
+      </p>
+    </div>
   </div>
 </section>
 
@@ -374,5 +412,6 @@
 
 <script src="app.js?v=246de7f1b4"></script>
 <script src="home-demo.js?v=cb37c3707f"></script>
+<script src="home-video.js?v=3bea217ac1"></script>
 </body>
 </html>
