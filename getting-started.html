@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#08090d">
 <link rel="icon" type="image/svg+xml" href="favicon.ico">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=76256bca95">
+<link rel="stylesheet" href="styles.css?v=f75c2dc3d3">
 <script>
 (function () {
   var t = null;
@@ -82,8 +82,8 @@
       <span class="l-en">Three steps to your own AI terminal</span>
     </h1>
     <p class="sec-sub reveal d2">
-      <span class="l-zh">先选好 omts 服务端（自建或免费试用），再装客户端，最后把目标机器接进来。</span>
-      <span class="l-en">Choose a self-hosted omts server or the free public instance, install the client, then add a machine.</span>
+      <span class="l-zh">优先建议自建 omts 服务端（也可以先用官方试用地址体验），再装客户端，最后把目标机器接进来。</span>
+      <span class="l-en">We recommend a self-hosted omts server (or try the official trial servers first), then install the client and add a machine.</span>
     </p>
   </div>
 </section>
@@ -91,20 +91,23 @@
 <!-- ============================== STEP 1: SERVER ============================== -->
 <section class="gs-sec" id="server">
   <div class="wrap">
-    <h2 class="gs-step reveal"><span class="gs-num">1</span><span class="l-zh">服务端：自建，或先用免费版</span><span class="l-en">Server: self-host, or start free</span></h2>
+    <h2 class="gs-step reveal"><span class="gs-num">1</span><span class="l-zh">服务端：优先自建，或先试用体验</span><span class="l-en">Server: self-host (recommended), or try first</span></h2>
 
     <div class="gs-grid">
-      <article class="gs-card reveal">
-        <div class="gs-card-head"><span class="gs-badge"><span class="l-zh">免费 · 仅 P2P 直连</span><span class="l-en">Free · P2P only</span></span></div>
-        <h3><span class="l-zh">官方免费 omts</span><span class="l-en">Official free omts</span></h3>
-        <p><span class="l-zh">免部署直接试用（实例在美国）。只负责协助客户端与目标机器建立 P2P 直连，不提供中继转发；如果两边网络无法直连，就无法改走中继。客户端登录页的 Server 栏填：</span><span class="l-en">Zero setup, hosted in the US. Helps your client and target machines connect peer to peer (P2P) only, with no relay forwarding; if a direct connection cannot be established, it cannot fall back to a relay. Enter this as the Server in the client:</span></p>
-        <div class="gs-card-foot"><code class="gs-addr">https://public-us.ohmyterm.com</code></div>
-      </article>
-      <article class="gs-card gs-rec reveal d1">
+      <article class="gs-card gs-rec reveal">
         <div class="gs-card-head"><span class="gs-badge gs-badge-amber"><span class="l-zh">推荐</span><span class="l-en">Recommended</span></span></div>
         <h3><span class="l-zh">自建 omts（推荐）</span><span class="l-en">Self-host omts (recommended)</span></h3>
         <p><span class="l-zh">自己掌控服务端和数据，可以按需开启加密中继（直连不通也能连）、配置飞书/钉钉/GitHub 等第三方登录，或部署多节点高可用。</span><span class="l-en">Keep full control of your server and data. Enable encrypted relay for restricted networks, set up third-party sign-in, or deploy multiple nodes for high availability.</span></p>
-        <div class="gs-card-foot"><a class="gs-dl" href="docs/omts.html"><span class="l-zh">完整部署文档 →</span><span class="l-en">Full deploy guide →</span></a></div>
+        <div class="gs-card-foot"><a class="gs-dl" href="docs/omts.html#deploy"><span class="l-zh">完整部署文档 →</span><span class="l-en">Full deploy guide →</span></a></div>
+      </article>
+      <article class="gs-card reveal d1">
+        <div class="gs-card-head"><span class="gs-badge"><span class="l-zh">试用 · 未开启 relay</span><span class="l-en">Trial · Relay disabled</span></span></div>
+        <h3><span class="l-zh">官方试用 omts</span><span class="l-en">Official trial omts</span></h3>
+        <p><span class="l-zh">免部署快速试用。试用地址<strong>未开启 relay</strong>，只提供 P2P 打洞辅助；如果客户端与目标设备间无法完成 P2P 打洞，可能无法正常体验。不活跃账号会定期清理，长期或生产使用请自建服务端。客户端登录页的 Server 栏可填：</span><span class="l-en">Zero-setup trial instances. Trial servers have <strong>relay disabled</strong> and only assist P2P hole-punching — if your client and device cannot establish a direct P2P path, connection may fail. Inactive accounts are periodically cleaned up; self-host for long-term or production use. Enter one of these in the Server field:</span></p>
+        <div class="gs-card-foot gs-addr-list">
+          <div class="gs-addr-item"><span class="gs-addr-region"><span class="l-zh">中国大陆</span><span class="l-en">Mainland China</span></span><code class="gs-addr">https://public.ohmyterm.cn</code></div>
+          <div class="gs-addr-item"><span class="gs-addr-region"><span class="l-zh">美国</span><span class="l-en">US</span></span><code class="gs-addr">https://public-us.ohmyterm.com</code></div>
+        </div>
       </article>
     </div>
 
