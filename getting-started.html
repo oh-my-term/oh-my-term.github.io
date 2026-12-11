@@ -55,7 +55,7 @@
       <a href="index.html#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
       <a href="docs.html"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
       <a href="index.html#deploy"><span class="l-zh">部署</span><span class="l-en">Deploy</span></a>
-      <a href="pricing.html"><span class="l-zh">价格</span><span class="l-en">Pricing</span></a>
+      <a href="pricing.html"><span class="l-zh">开源免费</span><span class="l-en">Free &amp; OSS</span></a>
       <a href="#download"><span class="l-zh">下载</span><span class="l-en">Download</span></a>
     </nav>
     <div class="nav-actions">
@@ -82,8 +82,8 @@
       <span class="l-en">Three steps to your own AI terminal</span>
     </h1>
     <p class="sec-sub reveal d2">
-      <span class="l-zh">优先建议自建 omts 服务端（也可以先用官方试用地址体验），再装客户端，最后把目标机器接进来。</span>
-      <span class="l-en">We recommend a self-hosted omts server (or try the official trial servers first), then install the client and add a machine.</span>
+      <span class="l-zh">开箱即用直连与官方 <code>txt://stun.ohmyterm.com</code> 打洞节点（也可自建支持转发的 omts/DERP），安装免费客户端，再把目标机器接进来。</span>
+      <span class="l-en">Start right away with Direct mode and the default <code>txt://stun.ohmyterm.com</code> punch-only DERP nodes (or self-host omts/DERP for relay), install the free client, and add your machines.</span>
     </p>
   </div>
 </section>
@@ -91,22 +91,22 @@
 <!-- ============================== STEP 1: SERVER ============================== -->
 <section class="gs-sec" id="server">
   <div class="wrap">
-    <h2 class="gs-step reveal"><span class="gs-num">1</span><span class="l-zh">服务端：优先自建，或先试用体验</span><span class="l-en">Server: self-host (recommended), or try first</span></h2>
+    <h2 class="gs-step reveal"><span class="gs-num">1</span><span class="l-zh">连接方式：官方纯打洞节点，或自建 omts / DERP</span><span class="l-en">Connectivity: official punch-only DERP, or self-host omts/DERP</span></h2>
 
     <div class="gs-grid">
       <article class="gs-card gs-rec reveal">
-        <div class="gs-card-head"><span class="gs-badge gs-badge-amber"><span class="l-zh">推荐</span><span class="l-en">Recommended</span></span></div>
-        <h3><span class="l-zh">自建 omts（推荐）</span><span class="l-en">Self-host omts (recommended)</span></h3>
-        <p><span class="l-zh">自己掌控服务端和数据，可以按需开启加密中继（直连不通也能连）、配置飞书/钉钉/GitHub 等第三方登录，或部署多节点高可用。</span><span class="l-en">Keep full control of your server and data. Enable encrypted relay for restricted networks, set up third-party sign-in, or deploy multiple nodes for high availability.</span></p>
+        <div class="gs-card-head"><span class="gs-badge gs-badge-amber"><span class="l-zh">推荐 · 支持中继转发</span><span class="l-en">Recommended · With relay</span></span></div>
+        <h3><span class="l-zh">自建 omts / DERP 节点（推荐）</span><span class="l-en">Self-host omts / DERP (recommended)</span></h3>
+        <p><span class="l-zh">自己掌控打洞与加密转发，在严苛 NAT / 公司网络下也能稳定直达；可仅用无状态的 <code>omts --derp-only</code> 部署纯 DERP/STUN 转发节点。<strong>安全建议：不要把带登录界面的完整 omts 直接暴露在公网</strong>，建议仅放内网或 VPN 后使用，公网仅暴露 DERP/STUN。</span><span class="l-en">Own your signaling and encrypted relay even behind strict NAT. Deploy a stateless <code>omts --derp-only</code> node with zero DB/login surface, or full omts inside a private network/VPN. <strong>Security note: avoid exposing login-enabled omts on the public internet.</strong></span></p>
         <div class="gs-card-foot"><a class="gs-dl" href="docs/omts.html#deploy"><span class="l-zh">完整部署文档 →</span><span class="l-en">Full deploy guide →</span></a></div>
       </article>
       <article class="gs-card reveal d1">
-        <div class="gs-card-head"><span class="gs-badge"><span class="l-zh">试用 · 未开启 relay</span><span class="l-en">Trial · Relay disabled</span></span></div>
-        <h3><span class="l-zh">官方试用 omts</span><span class="l-en">Official trial omts</span></h3>
-        <p><span class="l-zh">免部署快速试用。试用地址<strong>未开启 relay</strong>，只提供 P2P 打洞辅助；如果客户端与目标设备间无法完成 P2P 打洞，可能无法正常体验。不活跃账号会定期清理，长期或生产使用请自建服务端。客户端登录页的 Server 栏可填：</span><span class="l-en">Zero-setup trial instances. Trial servers have <strong>relay disabled</strong> and only assist P2P hole-punching — if your client and device cannot establish a direct P2P path, connection may fail. Inactive accounts are periodically cleaned up; self-host for long-term or production use. Enter one of these in the Server field:</span></p>
+        <div class="gs-card-head"><span class="gs-badge"><span class="l-zh">默认 · 纯打洞（不转发）</span><span class="l-en">Default · Punch-only (no relay)</span></span></div>
+        <h3><span class="l-zh">官方纯打洞 DERP 节点</span><span class="l-en">Official punch-only DERP nodes</span></h3>
+        <p><span class="l-zh">omtc 与客户端已默认填入 <code>txt://stun.ohmyterm.com</code>，自动解析多节点互备，<strong>无需账号注册与登录</strong>。官方节点以 <code>--derp-only --derp-no-relay</code> 运行，<strong>仅支持 P2P 打洞组网，不支持流量转发</strong>；建议自建支持转发的节点，并把官方节点作为备份：</span><span class="l-en">Pre-filled as <code>txt://stun.ohmyterm.com</code> in omtc and clients for multi-node redundancy with <strong>zero accounts or login</strong>. Official nodes run in <code>--derp-only --derp-no-relay</code> mode — <strong>P2P hole-punching only, no traffic relay</strong>. Self-host a relay node and keep official nodes as backup:</span></p>
         <div class="gs-card-foot gs-addr-list">
-          <div class="gs-addr-item"><span class="gs-addr-region"><span class="l-zh">中国大陆</span><span class="l-en">Mainland China</span></span><code class="gs-addr">https://public.ohmyterm.cn</code></div>
-          <div class="gs-addr-item"><span class="gs-addr-region"><span class="l-zh">美国</span><span class="l-en">US</span></span><code class="gs-addr">https://public-us.ohmyterm.com</code></div>
+          <div class="gs-addr-item"><span class="gs-addr-region"><span class="l-zh">DNS 自动发现</span><span class="l-en">DNS TXT discovery</span></span><code class="gs-addr">txt://stun.ohmyterm.com</code></div>
+          <div class="gs-addr-item"><span class="gs-addr-region"><span class="l-zh">中国大陆 / 美国互备</span><span class="l-en">CN / US nodes</span></span><code class="gs-addr">https://public.ohmyterm.cn, https://public-us.ohmyterm.com</code></div>
         </div>
       </article>
     </div>
@@ -196,24 +196,24 @@ https://ohmyterm.com/docs/omts.html#deploy
       <div class="dl-pane" data-pane="android" role="tabpanel" hidden>
         <div class="dl-desc">
           <h3>Google Play</h3>
-          <p><span class="l-zh">免费下载使用，免费版可同时连接一个终端会话。通过应用内按年订阅或一次性买断 Pro，可解除并发限制。</span><span class="l-en">Free to download and use, with one active terminal session at a time. Subscribe to Pro annually or buy it once in the app to remove the limit.</span></p>
+          <p><span class="l-zh">100% 开源免费，全功能无限制（无限并发会话、分屏、ACP Agent 会话、离线拼音软键盘）。</span><span class="l-en">100% open-source and free with all features unlocked (unlimited sessions, Split View, ACP Agent sessions, offline Pinyin keyboard).</span></p>
         </div>
         <div class="dl-actions">
           <a class="gs-dl-btn" href="https://play.google.com/store/apps/details?id=com.ohmyterm.mobile"><span class="l-zh">在 Google Play 下载</span><span class="l-en">Get it on Google Play</span></a>
-          <a class="gs-dl" href="pricing.html#google-play"><span class="l-zh">查看方案 →</span><span class="l-en">See plans →</span></a>
+          <a class="gs-dl" href="pricing.html#google-play"><span class="l-zh">开源说明 →</span><span class="l-en">Open-source info →</span></a>
         </div>
       </div>
       <div class="dl-pane" data-pane="ios" role="tabpanel" hidden>
         <div class="dl-desc">
           <h3>App Store</h3>
           <p>
-            <span class="l-zh">适用于 iOS 和 iPadOS 15 及以上。中国大陆区 App Store 搜索不到，请用非中国大陆区 Apple 账户搜索「Oh My Term」或直接打开下载链接。</span>
-            <span class="l-en">For iPhone and iPad running iOS or iPadOS 15 and later. Search for Oh My Term or open the download link with an Apple Account in a supported App Store region outside mainland China.</span>
+            <span class="l-zh">100% 开源免费，全功能无限制。适用于 iOS 和 iPadOS 15 及以上，请用非中国大陆区 Apple 账户搜索「Oh My Term」或直接打开下载链接。</span>
+            <span class="l-en">100% open-source and free with all features unlocked. For iPhone and iPad running iOS or iPadOS 15+, using an Apple Account in a supported region outside mainland China.</span>
           </p>
         </div>
         <div class="dl-actions">
           <a class="gs-dl-btn" href="https://apps.apple.com/app/oh-my-term/id6812598428"><span class="l-zh">在 App Store 下载</span><span class="l-en">Download on the App Store</span></a>
-          <a class="gs-dl" href="pricing.html#app-store"><span class="l-zh">查看方案 →</span><span class="l-en">See plans →</span></a>
+          <a class="gs-dl" href="pricing.html#app-store"><span class="l-zh">开源说明 →</span><span class="l-en">Open-source info →</span></a>
         </div>
       </div>
     </div>
@@ -244,7 +244,7 @@ $ cat ~/.omt/bootstrap-commit
 <span class="t-amber">a3f9 27c1 88b4 0e6d</span>   <span class="t-faint"># 16-character device fingerprint</span>
 <span class="t-green">✓ registered — omtc is up and will start on boot</span></pre>
     </div>
-    <p class="gs-note reveal"><span class="l-zh">首次连接弹出的信任确认框有三个选项：填入指纹（推荐）、跳过验证（客户端会直接信任第一次收到的公钥，存在中间人风险）、拒绝（默认安全选项）。如果你没动过这台机器，指纹却对不上，请点拒绝并排查原因。</span><span class="l-en">The first-connect trust dialog gives three choices: enter the fingerprint (recommended), skip verification (the client trusts the first key it receives, carrying MITM risk), or reject (safe default). If you have not changed the machine and the fingerprint does not match, reject and investigate.</span></p>
+    <p class="gs-note reveal"><span class="l-zh">首次连接弹出的信任确认框提供两个确认方式：填入指纹（推荐）或跳过验证（直接信任首次收到的公钥，存在中间人风险）；也可点击底部「拒绝」按钮取消连接并切换其他会话。如果你没动过这台机器，指纹却对不上，请点拒绝并排查原因。</span><span class="l-en">The first-connect trust dialog offers two confirmation options: enter the fingerprint (recommended) or skip verification (trusts the first received key, carrying MITM risk), plus a bottom Reject button to cancel and switch sessions. If the fingerprint changes unexpectedly, reject and investigate.</span></p>
   </div>
 </section>
 

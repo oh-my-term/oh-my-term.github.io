@@ -101,9 +101,14 @@
           </tr></thead>
           <tbody role="rowgroup">
             <tr role="row">
-              <td role="cell"><span class="l-zh">单机 · 仅 API</span><span class="l-en">Single · API-only</span></td>
-              <td role="cell"><span class="l-zh">客户端升级走官方渠道，服务器只做信号 / 会话 / 中继</span><span class="l-en">Clients upgrade from the official channel; the server does signaling / sessions / relay</span></td>
-              <td role="cell"><span class="l-zh">1×omts + 专用 MySQL + nginx（API 反代，<code>/</code> 指向官网）</span><span class="l-en">1×omts + a dedicated MySQL + nginx (API proxy, <code>/</code> → the marketing site)</span></td>
+              <td role="cell"><span class="l-zh">公网纯 DERP / 打洞节点（推荐公网形态）</span><span class="l-en">Public DERP-only / punch node (recommended for public hosts)</span></td>
+              <td role="cell"><span class="l-zh">仅提供 Tailscale/DERP + STUN（可加 <code>--derp-no-relay</code> 限制为纯打洞），无数据库、无登录界面暴露面</span><span class="l-en">Tailscale/DERP + STUN only (add <code>--derp-no-relay</code> for punch-only); zero DB, zero login surface</span></td>
+              <td role="cell"><span class="l-zh">单二进制 <code>omts --derp-only [--derp-no-relay] --derp-policy public|token --stun-listen 0.0.0.0:3478</code> + nginx HTTPS 反代</span><span class="l-en">Single binary <code>omts --derp-only [--derp-no-relay] --derp-policy public|token --stun-listen 0.0.0.0:3478</code> behind nginx TLS</span></td>
+            </tr>
+            <tr role="row">
+              <td role="cell"><span class="l-zh">单机 · 仅 API（建议仅放内网 / VPN）</span><span class="l-en">Single · API-only (prefer private network / VPN)</span></td>
+              <td role="cell"><span class="l-zh">需要账号体系、设备发现与加密中继；不建议把带登录入口的 omts 直接暴露在公网</span><span class="l-en">Account sync, device discovery, and encrypted relay; avoid exposing login-enabled omts directly to the public internet</span></td>
+              <td role="cell"><span class="l-zh">1×omts + 专用 MySQL + nginx</span><span class="l-en">1×omts + dedicated MySQL + nginx</span></td>
             </tr>
             <tr role="row">
               <td role="cell"><span class="l-zh">单机 · 完整</span><span class="l-en">Single · full</span></td>

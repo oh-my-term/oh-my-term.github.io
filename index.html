@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>oh-my-term — 为 Vibe Coding 而生的终端管理器</title>
-<meta name="description" content="把命令行智能体跑在自己的机器上，关掉客户端或手机电脑断网也不影响任务运行，换台设备随时接手。支持分屏并排查看智能体、测试和日志，桌面版免费下载。">
-<meta property="og:title" content="oh-my-term — The terminal manager built for Vibe Coding">
-<meta property="og:description" content="Run CLI agents on your own machines. Tasks keep running even if you close the client or lose network on your phone or laptop. Follow agents, tests, and logs in Split View.">
+<meta name="description" content="完全开源免费的终端与 Agent 会话管理器（Apache-2.0）。支持普通终端与 ACP Agent 结构化交互，内置 Tailscale/DERP P2P 打洞，全平台无收费限制。">
+<meta property="og:title" content="oh-my-term — The open-source terminal & Agent manager built for Vibe Coding">
+<meta property="og:description" content="100% open-source and free across Desktop, iOS, and Android. Run terminal and ACP Agent sessions on your own machines with E2E encryption and Tailscale/DERP P2P.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ohmyterm.com/">
 <link rel="canonical" href="https://ohmyterm.com/">
@@ -63,7 +63,7 @@
       <a href="#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
       <a href="docs.html"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
       <a href="#deploy"><span class="l-zh">部署</span><span class="l-en">Deploy</span></a>
-      <a href="pricing.html"><span class="l-zh">价格</span><span class="l-en">Pricing</span></a>
+      <a href="pricing.html"><span class="l-zh">开源免费</span><span class="l-en">Free &amp; OSS</span></a>
       <a href="getting-started.html#download"><span class="l-zh">下载</span><span class="l-en">Download</span></a>
     </nav>
     <div class="nav-actions">
@@ -92,8 +92,8 @@
         <span class="l-en">The terminal manager built for <em>Vibe&nbsp;Coding</em></span>
       </h1>
       <p class="hero-sub reveal d2">
-        <span class="l-zh">把 Codex、Claude Code、Antigravity、Pi 等命令行智能体跑在自己的机器上。就算关掉客户端，或者手机、电脑断了网，目标机器上的任务依然照常运行；换一台设备打开，也能接着看原来的会话。</span>
-        <span class="l-en">Run CLI agents (Codex, Claude Code, Antigravity, Pi, and more) on your own machines. Closing the client or losing network on your phone or laptop won't stop tasks running on the host. Open another device and pick up the same session.</span>
+        <span class="l-zh">完全开源免费（Apache-2.0），桌面与移动端全功能无限制。把 Claude Code、Codex、Antigravity、Pi 等智能体跑在自己的机器上——既能开传统终端，也能用原生 ACP 对话界面交互；关掉客户端或断网都不影响任务，随时跨设备无缝接续。</span>
+        <span class="l-en">100% open-source (Apache-2.0) and free across desktop and mobile with no limits. Run Claude Code, Codex, Antigravity, Pi, and more on your own machines — in classic terminals or native structured ACP Agent sessions. Tasks keep running offline and resume seamlessly on any device.</span>
       </p>
       <div class="hero-cta reveal d3">
         <a class="btn btn-primary" href="getting-started.html?platform=desktop#download"><span class="l-zh">免费下载桌面版</span><span class="l-en">Free desktop download</span></a>
@@ -202,28 +202,28 @@
     </h2>
     <div class="bento">
       <article class="cell reveal">
-        <h3><span class="l-zh">离开客户端，任务照跑</span><span class="l-en">Tasks keep running when you leave</span></h3>
-        <p><span class="l-zh">终端会话实际跑在你自己的机器上。关掉客户端，或者手机、电脑临时断网，都不会打断目标机器上的任务；重新连上时，画面和最近输出会自动恢复。</span><span class="l-en">Sessions run on your own machines. Closing the client or losing network on your phone or laptop never interrupts tasks on the host. Reconnect anytime to restore the screen and recent output.</span></p>
+        <h3><span class="l-zh">原生 ACP Agent 会话</span><span class="l-en">Native ACP Agent sessions</span></h3>
+        <p><span class="l-zh">除了传统终端，还支持基于 ACP 协议直连 Claude Code、Codex、Antigravity、Pi：工具链自动折叠、交互式多步提问向导、运行时切换权限/YOLO 模式，不活跃自动回收进程、打开随时按 session ID 接续。</span><span class="l-en">Alongside classic terminals, run Claude Code, Codex, Antigravity, and Pi natively over ACP: collapsible tool chains, interactive question wizards, live permission/YOLO mode switching, idle process hibernation, and instant resume by session ID.</span></p>
       </article>
       <article class="cell reveal d1">
         <h3><span class="l-zh">直接处理远端文件</span><span class="l-en">Work with remote files</span></h3>
-        <p><span class="l-zh">在会话里直接打开文件面板，浏览、预览、编辑或上传下载，不用另开 scp。终端输出里的文件路径也可以一键定位到文件面板。</span><span class="l-en">Open Files right from a session to browse, preview, edit, upload, or download without opening scp. Recognized paths in terminal output jump straight to Files.</span></p>
+        <p><span class="l-zh">在会话里直接打开文件面板，浏览、预览、编辑或上传下载，不用另开 scp。终端与 Agent 输出里的文件路径和行号也能一键定位到文件面板。</span><span class="l-en">Open Files right from a session to browse, preview, edit, upload, or download without opening scp. Recognized paths and line numbers in terminal or Agent output jump straight to Files.</span></p>
       </article>
       <article class="cell reveal d2">
         <h3><span class="l-zh">设备之间直传</span><span class="l-en">Send files and text between devices</span></h3>
-        <p><span class="l-zh">在「直传」面板里，把文字和文件直接发给同一账号下可连通的另一台设备，传输内容全程端到端加密。</span><span class="l-en">Use Peers to send end-to-end encrypted text and files directly to another reachable device on the same account.</span></p>
+        <p><span class="l-zh">在「直传」面板里，把文字和文件直接发给可连通的另一台设备，传输内容全程端到端加密。</span><span class="l-en">Use Peers to send end-to-end encrypted text and files directly to another reachable device.</span></p>
       </article>
       <article class="cell reveal">
-        <h3><span class="l-zh">在侧栏查看任务状态</span><span class="l-en">See task status in the sidebar</span></h3>
-        <p><span class="l-zh">按项目给会话分组，侧栏直接标出哪些任务还在运行、哪些已经跑完等你查看，换台设备打开也能看到同步后的状态。</span><span class="l-en">Group sessions by project and see in the sidebar which tasks are still running or finished and waiting for review. Status stays synced across your devices.</span></p>
+        <h3><span class="l-zh">离开客户端，任务照跑</span><span class="l-en">Tasks keep running when you leave</span></h3>
+        <p><span class="l-zh">终端与 Agent 会话跑在你自己的机器上，状态与历史保存在设备侧。关掉客户端或断网不打断任务，换台设备打开自动同步进度与待查看标记。</span><span class="l-en">Sessions run on your own machines with state stored locally on the device. Closing the client or losing network never interrupts tasks; status and unread markers sync across devices.</span></p>
       </article>
       <article class="cell reveal d1">
-        <h3><span class="l-zh">用 SSH 添加机器</span><span class="l-en">Add a machine over SSH</span></h3>
-        <p><span class="l-zh">只要目标机器开着 SSH，在桌面客户端里就能直接装好并注册设备端（omtc）；也可以复制安装命令，自己贴到目标机器上执行。</span><span class="l-en">If you have SSH access, install and register the device agent (omtc) right from the desktop client. You can also copy the install command and run it on the target machine.</span></p>
+        <h3><span class="l-zh">一键安装与多源并发升级</span><span class="l-en">One-step install &amp; multi-mirror updates</span></h3>
+        <p><span class="l-zh">支持在桌面端通过 SSH 自动安装 omtc，或复制直连安装命令（可选自定义 omts/DERP 地址）。<code>omtc upgrade</code> 自动并发竞速 GitHub、Gitee 与 gh-proxy 镜像，验签后无缝升级。</span><span class="l-en">Install omtc over SSH or copy a direct install command (with optional custom omts/DERP). <code>omtc upgrade</code> races GitHub, Gitee, and gh-proxy mirrors concurrently and applies signature-verified updates.</span></p>
       </article>
       <article class="cell reveal d2">
-        <h3><span class="l-zh">直连与加密中继</span><span class="l-en">Direct connections and encrypted relay</span></h3>
-        <p><span class="l-zh">网络条件允许时优先走 P2P 直连，延迟更低；直连不通时，只要服务端开了中继，就会自动改走加密中继转发。</span><span class="l-en">Connect peer to peer (P2P) for lower latency when the network allows. When a direct path fails, a server with relay enabled automatically forwards the encrypted traffic.</span></p>
+        <h3><span class="l-zh">Tailscale / DERP P2P 打洞与自建中继</span><span class="l-en">Tailscale/DERP P2P &amp; self-hosted relay</span></h3>
+        <p><span class="l-zh">默认内置 <code>txt://stun.ohmyterm.com</code> 官方纯打洞节点，免账号也能跨 NAT 端到端直连；需要流量转发时，可自建支持转发的 omts / DERP 节点，官方节点自动作为备份。</span><span class="l-en">Defaults to <code>txt://stun.ohmyterm.com</code> (official punch-only DERP nodes) for zero-account P2P across NAT. Self-host an omts/DERP node whenever you need encrypted traffic relay, with official nodes as backup.</span></p>
       </article>
     </div>
   </div>
@@ -242,7 +242,7 @@
         <span class="l-zh">手机和平板也支持分屏，方便在几组任务间来回看。终端软键盘集成了 Ctrl、Esc、方向键、常用片段和剪贴板历史，也支持离线全拼和双拼。</span>
         <span class="l-en">Switch between sets of tasks in Split View on phones and tablets, too. The terminal keyboard puts Ctrl, Esc, arrows, snippets, and clipboard history within reach, and supports offline Pinyin and Shuangpin.</span>
       </p>
-      <a class="detail-link" href="pricing.html"><span class="l-zh">查看移动版价格与下载 →</span><span class="l-en">Mobile pricing and downloads →</span></a>
+      <a class="detail-link" href="getting-started.html#download"><span class="l-zh">全平台免费下载 →</span><span class="l-en">Free downloads for all platforms →</span></a>
     </div>
     <a class="btn btn-ghost reveal d1" href="#terminal-demo" data-demo-preset="mobile"><span class="l-zh">试用移动端演示 ↑</span><span class="l-en">Try the mobile demo ↑</span></a>
   </div>
@@ -334,21 +334,21 @@
     <div class="dep-grid">
       <article class="dcard reveal">
         <div class="dcard-head"><span class="dnum">01</span>
-          <h3><span class="l-zh">单机上线</span><span class="l-en">Single node</span></h3>
+          <h3><span class="l-zh">零部署直连 + 纯打洞 DERP</span><span class="l-en">Zero-server Direct + Punch-only DERP</span></h3>
         </div>
-        <p><span class="l-zh">用 Docker Compose 启动 omts 和 MySQL，由 nginx 提供公网入口。omts 默认只监听本机（127.0.0.1），容器以非 root 用户运行并移除多余权限。</span><span class="l-en">Run omts and MySQL with Docker Compose behind nginx as the public entry point. omts listens on 127.0.0.1 only, and containers run as non-root with capabilities dropped.</span></p>
+        <p><span class="l-zh">不需要搭建任何账号服务器。omtc 与客户端默认使用 <code>txt://stun.ohmyterm.com</code> 官方纯打洞节点完成 P2P 组网（不提供流量转发）；如需自定义转发，也可单二进制启动 <code>omts --derp-only</code>，无数据库、无登录暴露面。</span><span class="l-en">No account server required. omtc and clients default to <code>txt://stun.ohmyterm.com</code> (official punch-only DERP, no traffic relay). Need encrypted relay? Run a stateless <code>omts --derp-only</code> binary with zero DB or login surface.</span></p>
       </article>
       <article class="dcard reveal d1">
         <div class="dcard-head"><span class="dnum">02</span>
-          <h3><span class="l-zh">集群滚动升级</span><span class="l-en">Cluster, rolling updates</span></h3>
+          <h3><span class="l-zh">内网自建完整 omts（推荐收口暴露面）</span><span class="l-en">Private self-hosted omts (minimal exposure)</span></h3>
         </div>
-        <p><span class="l-zh">多个 omts 节点共享同一个 MySQL。滚动升级时，任务继续在目标机器上运行，客户端会自动重连；会话与设备状态保存在数据库中。</span><span class="l-en">Multiple omts nodes share one MySQL database. During rolling upgrades, tasks keep running on the target machines and clients reconnect automatically. Session and device state stay in the database.</span></p>
+        <p><span class="l-zh">需要多账号管理、设备发现或加密中继时，用 Docker Compose 启动 omts 与 MySQL。<strong>不建议把带登录入口的 omts 直接暴露在公网</strong>，推荐仅在私有网络 / VPN 内使用，公网仅暴露纯 DERP/STUN 节点。</span><span class="l-en">Run full omts + MySQL via Docker Compose when you want account sync or relay. <strong>Avoid exposing login-enabled omts directly on the public internet</strong> — keep login on a private network/VPN and expose only DERP/STUN publicly.</span></p>
       </article>
       <article class="dcard reveal d2">
         <div class="dcard-head"><span class="dnum">03</span>
-          <h3><span class="l-zh">机器一行接入</span><span class="l-en">Add a machine in one step</span></h3>
+          <h3><span class="l-zh">机器一行接入与自动升级</span><span class="l-en">One-step machine setup &amp; auto-upgrade</span></h3>
         </div>
-        <p><span class="l-zh">用桌面客户端通过 SSH 自动安装 omtc，或把向导生成的命令贴到目标机器上执行。omtc 支持验签后的自动升级。</span><span class="l-en">Install omtc over SSH from the desktop client, or run the command generated by the wizard on the target machine. omtc supports signature-verified self-updates.</span></p>
+        <p><span class="l-zh">用桌面客户端通过 SSH 自动安装 omtc，或把向导生成的直连命令贴到目标机器上执行（可指定自定义 omts/DERP）。<code>omtc upgrade</code> 并发竞速多镜像源，验签后自动平滑升级。</span><span class="l-en">Install omtc over SSH from the desktop client or paste the direct install command (with optional custom omts/DERP). <code>omtc upgrade</code> races multiple mirrors and applies signature-verified updates.</span></p>
       </article>
     </div>
     <figure class="arch-fig reveal d1">
@@ -398,7 +398,7 @@
       </div>
     </div>
     <nav class="foot-links">
-      <a href="pricing.html"><span class="l-zh">价格</span><span class="l-en">Pricing</span></a>
+      <a href="pricing.html"><span class="l-zh">开源免费</span><span class="l-en">Free &amp; OSS</span></a>
       <a href="https://github.com/oh-my-term" target="_blank" rel="noopener">GitHub</a>
       <a href="getting-started.html#download"><span class="l-zh">下载</span><span class="l-en">Download</span></a>
       <a href="docs.html"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
