@@ -180,7 +180,7 @@
     <div class="gs-grid">
       <article class="gs-card">
         <h3><span class="l-zh">未安装 omtc</span><span class="l-en">Not installed yet</span></h3>
-        <p><span class="l-zh">选择「未安装 omtc」和目标机器的系统。复制向导生成的命令，先看清内容，再在目标机器上用准备运行终端的账号执行。命令会安装 omtc 并授权本应用的公钥。</span><span class="l-en">Choose <strong>Not installed yet</strong> and the target’s operating system. Review the generated command, then run it on the target as the user who will own the sessions. It installs omtc and authorizes this app’s public key.</span></p>
+        <p><span class="l-zh">选择「未安装 omtc」和目标机器的系统。复制向导生成的命令，先看清内容，再在目标机器上用准备运行终端的账号执行。脚本会把应用公钥写入 <code>~/.ssh/authorized_keys</code>，也可能授予 SSH 登录权限。请按安装结束时的提示启动 omtc，保持终端运行。</span><span class="l-en">Choose <strong>Not installed yet</strong> and the target’s operating system. Review the generated command, then run it on the target as the user who will own the sessions. The installer adds the app’s public key to <code>~/.ssh/authorized_keys</code>, which may also grant SSH access. Follow the final prompt to start omtc and keep that terminal open.</span></p>
       </article>
       <article class="gs-card">
         <h3><span class="l-zh">已安装 omtc</span><span class="l-en">omtc already installed</span></h3>
@@ -191,7 +191,7 @@
       <div class="dep-term-bar"><span class="l-zh">在目标机器上执行</span><span class="l-en">Run on the target machine</span></div>
       <pre><code>omtc tofu</code></pre>
     </div>
-    <p class="gs-copy"><span class="l-zh">回到「已安装 omtc」，粘贴命令输出，点「识别填入」。有多个地址时，选客户端能访问的那个，再点「添加直连设备」。</span><span class="l-en">Return to <strong>omtc already installed</strong>, paste the output and choose <strong>Parse</strong>. If several addresses appear, choose one the app can reach, then select <strong>Add direct device</strong>.</span></p>
+    <p class="gs-copy"><span class="l-zh">在目标机器另开终端执行上面的命令。回到「已安装 omtc」，粘贴命令输出，点「识别填入」。有多个地址时，选客户端能访问的那个，再点「添加直连设备」。</span><span class="l-en">Run the command above in a second terminal on the target. Return to <strong>omtc already installed</strong>, paste the output and choose <strong>Parse</strong>. If several addresses appear, choose one the app can reach, then select <strong>Add direct device</strong>.</span></p>
   </div>
 </section>
 
