@@ -88,9 +88,10 @@
     try {
       const response = await fetch(mirrors[id].api, { signal: controller.signal });
       if (!response.ok) throw new Error(response.status);
-      const { tag_name: tag, assets } = await response.json();
-      if (!/^v\d+(?:\.\d+)+(?:-[\w.-]+)?$/.test(tag) || !Array.isArray(assets)) throw new Error('Invalid release');
-      const names = new Set(assets.map(asset => asset.name));
+      const { tag_name: tag, assets, attach_files } = await response.json();
+      const filesInRelease = attach_files?.length ? attach_files : assets;
+      if (!/^v\d+(?:\.\d+)+(?:-[\w.-]+)?$/.test(tag) || !Array.isArray(filesInRelease)) throw new Error('Invalid release');
+      const names = new Set(filesInRelease.map(asset => asset.name));
       const files = {};
       for (const [key, extension] of Object.entries(extensions)) {
         const name = `omtn-desktop-${key}-${tag}${extension}`;
