@@ -126,12 +126,19 @@
   nav.appendChild(root);
 
   var active = null;
+  var scheduled = false;
   function highlightSection() {
+    scheduled = false;
     var current = null;
-    for (var i = 0; i < sections.length; i++) {
-      if (sections[i].target.getBoundingClientRect().top > 120) break;
-      current = sections[i].link;
+    var limit = narrow.matches ? 145 : 120;
+    var low = 0;
+    var high = sections.length;
+    while (low < high) {
+      var middle = Math.floor((low + high) / 2);
+      if (sections[middle].target.getBoundingClientRect().top <= limit) low = middle + 1;
+      else high = middle;
     }
+    if (low) current = sections[low - 1].link;
     if (sections.length && window.scrollY > 0 &&
         window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
       current = sections[sections.length - 1].link;
@@ -142,14 +149,27 @@
     active = current;
   }
 
-  window.addEventListener('scroll', highlightSection, { passive: true });
-  window.addEventListener('pageshow', highlightSection);
+  function scheduleHighlight() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(highlightSection);
+  }
   var narrow = window.matchMedia('(max-width: 860px)');
+  window.addEventListener('scroll', scheduleHighlight, { passive: true });
+  window.addEventListener('resize', scheduleHighlight);
+  window.addEventListener('pageshow', scheduleHighlight);
+  document.addEventListener('omt-language-change', scheduleHighlight);
   side.open = !narrow.matches;
   if (narrow.addEventListener) {
     narrow.addEventListener('change', function () { side.open = !narrow.matches; });
   }
   side.hidden = false;
+  side.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && narrow.matches && side.open) {
+      side.open = false;
+      side.querySelector('summary').focus({ preventScroll: true });
+    }
+  });
   nav.addEventListener('click', function (event) {
     if (narrow.matches && event.target.closest('a[href^="#"]')) side.open = false;
   });

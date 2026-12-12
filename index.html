@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh" class="lang-zh" data-title-zh="oh-my-term — 为 Vibe Coding 而生的终端管理器" data-title-en="oh-my-term — The terminal manager built for Vibe Coding">
+<html lang="zh" class="lang-zh" data-title-zh="oh-my-term — 在电脑和手机上接入远程终端" data-title-en="oh-my-term — Remote terminals on desktop and mobile">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>oh-my-term — 为 Vibe Coding 而生的终端管理器</title>
-<meta name="description" content="完全开源免费的终端与 Agent 会话管理器（Apache-2.0）。支持普通终端与 ACP Agent 结构化交互，内置 Tailscale/DERP P2P 打洞，全平台无收费限制。">
-<meta property="og:title" content="oh-my-term — The open-source terminal & Agent manager built for Vibe Coding">
-<meta property="og:description" content="100% open-source and free across Desktop, iOS, and Android. Run terminal and ACP Agent sessions on your own machines with E2E encryption and Tailscale/DERP P2P.">
+<title>oh-my-term — 在电脑和手机上接入远程终端</title>
+<meta name="description" content="在自己的机器上运行终端、Codex 和 Claude Code。用手机或电脑接回同一个会话，查看日志、处理文件、回复智能体。">
+<meta property="og:title" content="oh-my-term — Remote terminals on desktop and mobile">
+<meta property="og:description" content="Run a shell or coding agent on your machine. Reconnect from a phone or laptop to check output, edit files and answer prompts.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ohmyterm.com/">
 <link rel="canonical" href="https://ohmyterm.com/">
@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=1b0c0d737f">
+<link rel="stylesheet" href="styles.css?v=2b9006c387">
 <script>
 (function () {
   var t = null;
@@ -63,7 +63,7 @@
       <a href="#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
       <a href="docs.html"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
       <a href="#deploy"><span class="l-zh">部署</span><span class="l-en">Deploy</span></a>
-      <a href="pricing.html"><span class="l-zh">开源免费</span><span class="l-en">Free &amp; OSS</span></a>
+      <a href="pricing.html"><span class="l-zh">开源与费用</span><span class="l-en">License &amp; costs</span></a>
       <a href="getting-started.html#download"><span class="l-zh">下载</span><span class="l-en">Download</span></a>
     </nav>
     <div class="nav-actions">
@@ -88,26 +88,26 @@
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <h1 class="reveal d1" id="hero-title">
-        <span class="l-zh">为 <em>Vibe Coding</em> 而生的终端管理器</span>
-        <span class="l-en">The terminal manager built for <em>Vibe&nbsp;Coding</em></span>
+        <span class="l-zh">在手机上接着用<br><em>电脑里的终端</em></span>
+        <span class="l-en">Your terminal,<br><em>on your phone</em></span>
       </h1>
       <p class="hero-sub reveal d2">
-        <span class="l-zh">完全开源免费（Apache-2.0），桌面与移动端全功能无限制。把 Claude Code、Codex、Antigravity、Pi 等智能体跑在自己的机器上——既能开传统终端，也能用原生 ACP 对话界面交互；关掉客户端或断网都不影响任务，随时跨设备无缝接续。</span>
-        <span class="l-en">100% open-source (Apache-2.0) and free across desktop and mobile with no limits. Run Claude Code, Codex, Antigravity, Pi, and more on your own machines — in classic terminals or native structured ACP Agent sessions. Tasks keep running offline and resume seamlessly on any device.</span>
+        <span class="l-zh">在自己的机器上运行命令、Codex 或 Claude Code。关闭客户端后，任务会继续在远端运行。换到手机，也能打开同一个会话。</span>
+        <span class="l-en">Run commands, Codex or Claude Code on your own machine. Close the app and your tasks keep running there. Reopen the same session from a phone or laptop.</span>
       </p>
       <div class="hero-cta reveal d3">
-        <a class="btn btn-primary" href="getting-started.html?platform=desktop#download"><span class="l-zh">免费下载桌面版</span><span class="l-en">Free desktop download</span></a>
+        <a class="btn btn-primary" href="getting-started.html"><span class="l-zh">连接第一台设备</span><span class="l-en">Connect a device</span></a>
         <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.ohmyterm.mobile">Google Play</a>
-        <a class="btn btn-ghost" href="https://apps.apple.com/app/oh-my-term/id6812598428" aria-describedby="ios-store-region">App Store</a>
+        <a class="btn btn-ghost" href="https://apps.apple.com/app/oh-my-term/id6812598428">App Store</a>
       </div>
       <div class="hero-sub-links reveal d3">
-        <a class="detail-link" href="#product-video"><span class="l-zh">观看产品演示 ↓</span><span class="l-en">Watch the demo ↓</span></a>
-        <a class="detail-link" href="#split-view"><span class="l-zh">查看分屏特性 ↓</span><span class="l-en">See Split View ↓</span></a>
-        <a class="detail-link" href="getting-started.html"><span class="l-zh">三步快速上手 →</span><span class="l-en">3-step quick start →</span></a>
+        <a class="detail-link" href="#product-video"><span class="l-zh">看演示 ↓</span><span class="l-en">Watch the demo ↓</span></a>
+        <a class="detail-link" href="docs/omtn.html#omtn-split"><span class="l-zh">分屏指南 →</span><span class="l-en">Split View guide →</span></a>
+        <a class="detail-link" href="getting-started.html?platform=desktop#download"><span class="l-zh">下载桌面版 →</span><span class="l-en">Desktop download →</span></a>
       </div>
-      <p class="hero-note reveal d4" id="ios-store-region">
-        <span class="l-zh">iOS 版已上架，请用非中国大陆区 Apple 账户搜索或下载。</span>
-        <span class="l-en">iOS is now available. Use an Apple Account in a supported App Store region outside mainland China.</span>
+      <p class="hero-note reveal d4">
+        <span class="l-zh">开源免费 · 支持 Windows、macOS、Linux、Android 和 iOS</span>
+        <span class="l-en">Free and open source · Windows, macOS, Linux, Android and iOS</span>
       </p>
     </div>
     <figure class="terminal-demo reveal d2" id="terminal-demo" data-device="desktop">
@@ -131,12 +131,12 @@
   <div class="wrap promo-video-inner">
     <div class="promo-video-copy">
       <h2 class="sec-title" id="product-video-title">
-        <span class="l-zh">看看 Oh My Term 怎么用</span>
-        <span class="l-en">See Oh My Term in action</span>
+        <span class="l-zh">从电脑切到手机</span>
+        <span class="l-en">From desktop to phone</span>
       </h2>
       <p>
-        <span class="l-zh">在自己的机器上启动 Codex 或 Claude Code，桌面分屏看进度，出门用手机接回同一个会话。</span>
-        <span class="l-en">Run Codex or Claude Code on your own machines, follow progress in Split View, and pick up the same session on your phone.</span>
+        <span class="l-zh">视频里演示了如何在桌面分屏查看任务，再用手机接回同一个会话。</span>
+        <span class="l-en">Watch a desktop session in Split View, then see how to pick it up on a phone.</span>
       </p>
     </div>
     <div class="promo-video-card">
@@ -169,25 +169,25 @@
 <section class="split-details" id="split-view" aria-labelledby="split-title">
   <div class="wrap">
     <h2 class="sec-title reveal" id="split-title">
-      <span class="l-zh">分屏，把并行任务放到一屏</span>
-      <span class="l-en">Split View for parallel work</span>
+      <span class="l-zh">把终端并排放</span>
+      <span class="l-en">See terminals side by side</span>
     </h2>
     <p class="split-intro reveal d1">
-      <span class="l-zh">并排看智能体、测试和日志，<span class="split-intro-phrase">少来回切窗口。</span></span>
-      <span class="l-en">See agents, tests, and logs side by side with less window switching.</span>
+      <span class="l-zh">左边写代码，右边看测试结果，另开一格跟踪日志。</span>
+      <span class="l-en">Write code in one pane, watch tests in another and keep a log in view.</span>
     </p>
     <div class="split-grid">
       <article class="split-detail reveal">
         <h3><span class="l-zh">按任务排窗格</span><span class="l-en">Arrange panes around the work</span></h3>
-        <p><span class="l-zh">把不同机器上的会话放进同一张网格，拖动窗格就能换位置或调大小。宽屏下可以临时放大某一格，看完再恢复原布局。</span><span class="l-en">Put sessions from different machines in one grid, then drag panes to move or resize them. On a wide screen, expand a pane for a closer look, then return to your layout.</span></p>
+        <p><span class="l-zh">把不同机器上的会话拖到同一个分屏里。拖动边缘调整大小，需要时可以放大一个窗格。</span><span class="l-en">Combine sessions from different machines. Drag the edges to resize panes, or zoom in on just one.</span></p>
       </article>
       <article class="split-detail reveal d1">
         <h3><span class="l-zh">同一条指令，发给多个会话</span><span class="l-en">Send one instruction to several sessions</span></h3>
-        <p><span class="l-zh">勾选要接收的会话，一次发出同一段指令。各自的输出留在各自的窗格里，方便并排对比和跟进。</span><span class="l-en">Choose the recipients and send the same prompt in one go. Each session keeps its output in its own pane so you can compare and follow progress side by side.</span></p>
+        <p><span class="l-zh">选中要操作的会话，发送一次命令。每个窗格单独显示结果，方便比较。</span><span class="l-en">Select the sessions you want, then send one command. Compare each machine’s output in its own pane.</span></p>
       </article>
       <article class="split-detail reveal d2">
         <h3><span class="l-zh">给布局起名，下次接着用</span><span class="l-en">Name a layout and reopen it later</span></h3>
-        <p><span class="l-zh">把常用的会话组合存成命名分屏，下次直接打开。每个窗格还能单独调字号、暂停滚动输出或打开文件面板。</span><span class="l-en">Save familiar sets of sessions as named Split Views to reopen anytime. Adjust the font, pause output, or open Files separately for each pane.</span></p>
+        <p><span class="l-zh">给常用的分屏布局起个名字，下次可以直接打开。</span><span class="l-en">Save a layout by name and reopen it the next time you need those sessions.</span></p>
       </article>
     </div>
     <a class="detail-link" href="docs/omtn.html#omtn-split"><span class="l-zh">分屏使用指南 →</span><span class="l-en">Split View guide →</span></a>
@@ -197,33 +197,33 @@
 <section class="features" aria-labelledby="features-title">
   <div class="wrap">
     <h2 class="sec-title reveal" id="features-title">
-      <span class="l-zh">从接入机器到跟进任务</span>
-      <span class="l-en">From adding a machine to checking on a run</span>
+      <span class="l-zh">在远程终端里做什么</span>
+      <span class="l-en">Work on a remote machine</span>
     </h2>
     <div class="bento">
       <article class="cell reveal">
-        <h3><span class="l-zh">原生 ACP Agent 会话</span><span class="l-en">Native ACP Agent sessions</span></h3>
-        <p><span class="l-zh">除了传统终端，还支持基于 ACP 协议直连 Claude Code、Codex、Antigravity、Pi：工具链自动折叠、交互式多步提问向导、运行时切换权限/YOLO 模式，不活跃自动回收进程、打开随时按 session ID 接续。</span><span class="l-en">Alongside classic terminals, run Claude Code, Codex, Antigravity, and Pi natively over ACP: collapsible tool chains, interactive question wizards, live permission/YOLO mode switching, idle process hibernation, and instant resume by session ID.</span></p>
+        <h3><span class="l-zh">回复编程助手</span><span class="l-en">Reply to a coding agent</span></h3>
+        <p><span class="l-zh">终端里可以运行熟悉的命令行工具。支持 ACP 协议的助手还可以用对话视图，方便查看工具调用、回答问题和确认权限。</span><span class="l-en">Use your usual command-line tools in a terminal. For an agent that supports the Agent Client Protocol (ACP), switch to a conversation view to inspect tool calls, answer questions and review permission requests.</span></p>
       </article>
       <article class="cell reveal d1">
-        <h3><span class="l-zh">直接处理远端文件</span><span class="l-en">Work with remote files</span></h3>
-        <p><span class="l-zh">在会话里直接打开文件面板，浏览、预览、编辑或上传下载，不用另开 scp。终端与 Agent 输出里的文件路径和行号也能一键定位到文件面板。</span><span class="l-en">Open Files right from a session to browse, preview, edit, upload, or download without opening scp. Recognized paths and line numbers in terminal or Agent output jump straight to Files.</span></p>
+        <h3><span class="l-zh">打开远端文件</span><span class="l-en">Open remote files</span></h3>
+        <p><span class="l-zh">从终端或助手输出里的路径跳到文件，预览、编辑或下载。也可以把本机文件上传到远端。</span><span class="l-en">Follow a path in terminal or agent output to preview, edit or download the file. You can also upload local files.</span></p>
       </article>
       <article class="cell reveal d2">
-        <h3><span class="l-zh">设备之间直传</span><span class="l-en">Send files and text between devices</span></h3>
-        <p><span class="l-zh">在「直传」面板里，把文字和文件直接发给可连通的另一台设备，传输内容全程端到端加密。</span><span class="l-en">Use Peers to send end-to-end encrypted text and files directly to another reachable device.</span></p>
+        <h3><span class="l-zh">在设备间传文件</span><span class="l-en">Transfer between devices</span></h3>
+        <p><span class="l-zh">在「直传」面板中选择能连接的设备，发送文字或文件。传输内容由两端加密和解密。</span><span class="l-en">Choose a reachable device in the transfer panel to send text or files with end-to-end encryption.</span></p>
       </article>
       <article class="cell reveal">
-        <h3><span class="l-zh">离开客户端，任务照跑</span><span class="l-en">Tasks keep running when you leave</span></h3>
-        <p><span class="l-zh">终端与 Agent 会话跑在你自己的机器上，状态与历史保存在设备侧。关掉客户端或断网不打断任务，换台设备打开自动同步进度与待查看标记。</span><span class="l-en">Sessions run on your own machines with state stored locally on the device. Closing the client or losing network never interrupts tasks; status and unread markers sync across devices.</span></p>
+        <h3><span class="l-zh">断线后接回会话</span><span class="l-en">Reconnect after a drop</span></h3>
+        <p><span class="l-zh">客户端断网时，终端进程仍在目标机器上运行。网络恢复后，从列表重新打开原会话。</span><span class="l-en">The terminal process runs on the target machine while your client is offline. When your connection returns, reopen the session from the list.</span></p>
       </article>
       <article class="cell reveal d1">
-        <h3><span class="l-zh">一键安装与多源并发升级</span><span class="l-en">One-step install &amp; multi-mirror updates</span></h3>
-        <p><span class="l-zh">支持在桌面端通过 SSH 自动安装 omtc，或复制直连安装命令（可选自定义 omts/DERP 地址）。<code>omtc upgrade</code> 自动并发竞速 GitHub、Gitee 与 gh-proxy 镜像，验签后无缝升级。</span><span class="l-en">Install omtc over SSH or copy a direct install command (with optional custom omts/DERP). <code>omtc upgrade</code> races GitHub, Gitee, and gh-proxy mirrors concurrently and applies signature-verified updates.</span></p>
+        <h3><span class="l-zh">添加自己的机器</span><span class="l-en">Add your machines</span></h3>
+        <p><span class="l-zh">复制向导生成的命令，在目标机器安装设备端程序 <code>omtc</code>。桌面端也可以通过 SSH 安装。</span><span class="l-en">Run the command from the setup wizard on the target machine to install <code>omtc</code>. Desktop apps also support installation over SSH.</span></p>
       </article>
       <article class="cell reveal d2">
-        <h3><span class="l-zh">Tailscale / DERP P2P 打洞与自建中继</span><span class="l-en">Tailscale/DERP P2P &amp; self-hosted relay</span></h3>
-        <p><span class="l-zh">默认内置 <code>txt://stun.ohmyterm.com</code> 官方纯打洞节点，免账号也能跨 NAT 端到端直连；需要流量转发时，可自建支持转发的 omts / DERP 节点，官方节点自动作为备份。</span><span class="l-en">Defaults to <code>txt://stun.ohmyterm.com</code> (official punch-only DERP nodes) for zero-account P2P across NAT. Self-host an omts/DERP node whenever you need encrypted traffic relay, with official nodes as backup.</span></p>
+        <h3><span class="l-zh">选择连接方式</span><span class="l-en">Choose a connection</span></h3>
+        <p><span class="l-zh">同一网络内可以直连，无需账号。跨网络时，可以使用 VPN 或自建中继。</span><span class="l-en">Connect directly on the same network without an account. Across networks, you can use a VPN or host a relay.</span></p>
       </article>
     </div>
   </div>
@@ -235,12 +235,12 @@
   <div class="wrap mobile-inner">
     <div class="mobile-copy reveal">
       <h2 class="sec-title" id="mobile-title">
-        <span class="l-zh">离开电脑，接着看同一个会话</span>
-        <span class="l-en">Pick up the same session away from your desk</span>
+        <span class="l-zh">手机上也能用快捷键</span>
+        <span class="l-en">Terminal keys on a touchscreen</span>
       </h2>
       <p class="sec-sub">
-        <span class="l-zh">手机和平板也支持分屏，方便在几组任务间来回看。终端软键盘集成了 Ctrl、Esc、方向键、常用片段和剪贴板历史，也支持离线全拼和双拼。</span>
-        <span class="l-en">Switch between sets of tasks in Split View on phones and tablets, too. The terminal keyboard puts Ctrl, Esc, arrows, snippets, and clipboard history within reach, and supports offline Pinyin and Shuangpin.</span>
+        <span class="l-zh">软键盘有 Ctrl、Esc 和方向键，还能调出常用片段和剪贴板历史。输入中文时可以使用离线全拼或双拼。</span>
+        <span class="l-en">Use Ctrl, Esc and the arrow keys, insert snippets or recall clipboard entries. The keyboard also supports offline Pinyin and Shuangpin input.</span>
       </p>
       <a class="detail-link" href="getting-started.html#download"><span class="l-zh">全平台免费下载 →</span><span class="l-en">Free downloads for all platforms →</span></a>
     </div>
@@ -252,11 +252,11 @@
   <div class="wrap">
     <p class="sec-eyebrow reveal">// <span class="l-zh">架构</span><span class="l-en">architecture</span></p>
     <h2 class="sec-title reveal d1">
-      <span class="l-zh">会话是怎么流动的</span><span class="l-en">How a session flows</span>
+      <span class="l-zh">命令在哪里运行？</span><span class="l-en">Where do commands run?</span>
     </h2>
     <p class="sec-sub reveal d2">
-      <span class="l-zh">客户端（omtn）直接连向跑在目标机器上的设备端（omtc）。网络允许时两端直连；连不通时，由开启中继的服务端（omts）转发加密数据。</span>
-      <span class="l-en">The client (omtn) connects to the device agent (omtc) running on your machine. They connect directly when the network allows, or route encrypted traffic through the server (omts) when relay is enabled.</span>
+      <span class="l-zh">你在手机或电脑上的客户端输入命令，目标机器上的 omtc 负责运行会话。两端可以直连，也可以通过配置好的中继传输加密数据。</span>
+      <span class="l-en">Type on your phone or laptop. The omtc agent on the target machine runs the session. The two ends can connect directly or exchange encrypted data through a configured relay.</span>
     </p>
     <figure class="arch-fig reveal">
       <iframe class="arch-live" src="architecture/overview.html?theme=dark&embed=1" title="oh-my-term architecture diagram" loading="lazy" width="1280" height="800"></iframe>
@@ -273,23 +273,13 @@
   <div class="wrap">
     <p class="sec-eyebrow reveal">// <span class="l-zh">安全</span><span class="l-en">security</span></p>
     <h2 class="sec-title reveal d1">
-      <span class="l-zh">不信任链路上的任何一环</span>
-      <span class="l-en">Trust nothing in between</span>
+      <span class="l-zh">核对设备身份，保护会话内容</span>
+      <span class="l-en">Verify devices and protect session data</span>
     </h2>
     <p class="sec-sub reveal d2">
-      <span class="l-zh">终端输入、输出和文件内容在两端加解密。通过服务端中继时，服务端只转发加密后的数据。</span>
-      <span class="l-en">Terminal input, output, and file contents are encrypted and decrypted at the endpoints. When a connection uses relay, the server forwards the encrypted data.</span>
+      <span class="l-zh">首次连接时核对目标机器的指纹。连接建立后，终端输入、输出和文件内容都在两端加解密。</span>
+      <span class="l-en">Check the target’s fingerprint on the first connection. Both ends encrypt and decrypt terminal input, output and file contents.</span>
     </p>
-
-    <div class="chain reveal d2" aria-hidden="true">
-      <div class="ch-node"><span class="ch-k">Ed25519</span><span class="ch-v l-zh">机器密钥本地生成</span><span class="ch-v l-en">keys born on device</span></div>
-      <div class="ch-link"><span class="ch-lab">16-hex commit</span></div>
-      <div class="ch-node"><span class="ch-k">TOFU</span><span class="ch-v l-zh">首次连接核对指纹</span><span class="ch-v l-en">verified on first connect</span></div>
-      <div class="ch-link"><span class="ch-lab">AES-256-GCM</span></div>
-      <div class="ch-node"><span class="ch-k">E2E</span><span class="ch-v l-zh">中继只转发密文</span><span class="ch-v l-en">relay sees ciphertext</span></div>
-      <div class="ch-link"><span class="ch-lab">signed metainfo</span></div>
-      <div class="ch-node"><span class="ch-k">UPDATE</span><span class="ch-v l-zh">验签通过才更新</span><span class="ch-v l-en">verify, then update</span></div>
-    </div>
 
     <figure class="arch-fig reveal d1">
       <iframe class="arch-live" src="architecture/trust.html?theme=dark&embed=1" title="oh-my-term trust chain diagram" loading="lazy" width="1280" height="800"></iframe>
@@ -302,21 +292,21 @@
     <div class="sec-grid">
       <article class="scard reveal">
         <div class="scard-head"><span class="snum">01</span>
-          <h3><span class="l-zh">中继读不到内容</span><span class="l-en">The relay reads no content</span></h3>
+          <h3><span class="l-zh">中继只转发密文</span><span class="l-en">Encrypted relay traffic</span></h3>
         </div>
-        <p><span class="l-zh">终端内容和传输的文件全程采用 AES-256-GCM 端到端加密。中继服务器只管转发密文，读不到明文。</span><span class="l-en">Terminal data and file transfers are end-to-end encrypted with AES-256-GCM. The relay only forwards ciphertext it cannot read.</span></p>
+        <p><span class="l-zh">使用中继时，终端数据和文件内容仍由客户端和目标机器端到端加密。</span><span class="l-en">When you use a relay, terminal data and file contents stay encrypted between the app and the target machine.</span></p>
       </article>
       <article class="scard reveal d1">
         <div class="scard-head"><span class="snum">02</span>
-          <h3><span class="l-zh">Ed25519 身份 + 首次核验</span><span class="l-en">Ed25519 identity + first-connect check</span></h3>
+          <h3><span class="l-zh">首次连接核对指纹</span><span class="l-en">First connection</span></h3>
         </div>
-        <p><span class="l-zh">身份密钥在目标机器本地生成。首次连接时核对 16 位设备指纹（Bootstrap Commit，类似 SSH 首次连新主机），此后自动双向验证，拦截冒充设备。</span><span class="l-en">Identity keys are generated locally on the target machine. On first connect, verify its 16-character fingerprint (Bootstrap Commit, much like SSH); after that, both sides authenticate automatically and reject impostors.</span></p>
+        <p><span class="l-zh">在目标机器运行 <code>omtc tofu</code>，核对客户端提示的设备指纹。如果不一致，请拒绝连接并检查原因。</span><span class="l-en">Run <code>omtc tofu</code> on the target and check the fingerprint shown by the app. If it differs, reject the connection and investigate.</span></p>
       </article>
       <article class="scard reveal d2">
         <div class="scard-head"><span class="snum">03</span>
-          <h3><span class="l-zh">签名验证更新</span><span class="l-en">Signed updates</span></h3>
+          <h3><span class="l-zh">校验更新文件</span><span class="l-en">Verified updates</span></h3>
         </div>
-        <p><span class="l-zh">每个发布版本都附带 Ed25519 签名。自动更新前，程序会用内置的发布公钥核对签名和文件哈希，通过后才替换；所有安装包也在 GitHub 公开，附带 SHA-256 校验和。</span><span class="l-en">Every release carries an Ed25519 signature. Before self-updating, the agent verifies the signature against its pinned release key and checks the file hash. All binaries also ship publicly on GitHub with SHA-256 checksums.</span></p>
+        <p><span class="l-zh">设备端自动更新前，会校验发布签名和文件哈希。手动下载时也可以对照发布页提供的校验和。</span><span class="l-en">Before an update, omtc verifies the release signature and file hash. For manual downloads, compare the checksum with the release page.</span></p>
       </article>
     </div>
   </div>
@@ -327,28 +317,28 @@
   <div class="wrap">
     <p class="sec-eyebrow reveal">// <span class="l-zh">部署</span><span class="l-en">deploy</span></p>
     <h2 class="sec-title reveal d1">
-      <span class="l-zh">自己的服务器，自己的数据</span>
-      <span class="l-en">Your server, your data</span>
+      <span class="l-zh">哪种连接适合你？</span>
+      <span class="l-en">Which connection fits your setup?</span>
     </h2>
 
     <div class="dep-grid">
       <article class="dcard reveal">
         <div class="dcard-head"><span class="dnum">01</span>
-          <h3><span class="l-zh">零部署直连 + 纯打洞 DERP</span><span class="l-en">Zero-server Direct + Punch-only DERP</span></h3>
+          <h3><span class="l-zh">同一网络，直接连接</span><span class="l-en">Same network</span></h3>
         </div>
-        <p><span class="l-zh">不需要搭建任何账号服务器。omtc 与客户端默认使用 <code>txt://stun.ohmyterm.com</code> 官方纯打洞节点完成 P2P 组网（不提供流量转发）；如需自定义转发，也可单二进制启动 <code>omts --derp-only</code>，无数据库、无登录暴露面。</span><span class="l-en">No account server required. omtc and clients default to <code>txt://stun.ohmyterm.com</code> (official punch-only DERP, no traffic relay). Need encrypted relay? Run a stateless <code>omts --derp-only</code> binary with zero DB or login surface.</span></p>
+        <p><span class="l-zh">手机和目标机器能通过局域网或 VPN 互相访问时，选择「直连」即可，无需部署账号服务。<a href="getting-started.html#pair">添加设备 →</a></span><span class="l-en">If your devices can reach each other over a local network or VPN, use Direct connection without an account server. <a href="getting-started.html#pair">Add a device →</a></span></p>
       </article>
       <article class="dcard reveal d1">
         <div class="dcard-head"><span class="dnum">02</span>
-          <h3><span class="l-zh">内网自建完整 omts（推荐收口暴露面）</span><span class="l-en">Private self-hosted omts (minimal exposure)</span></h3>
+          <h3><span class="l-zh">跨网络，按需加中继</span><span class="l-en">Different networks</span></h3>
         </div>
-        <p><span class="l-zh">需要多账号管理、设备发现或加密中继时，用 Docker Compose 启动 omts 与 MySQL。<strong>不建议把带登录入口的 omts 直接暴露在公网</strong>，推荐仅在私有网络 / VPN 内使用，公网仅暴露纯 DERP/STUN 节点。</span><span class="l-en">Run full omts + MySQL via Docker Compose when you want account sync or relay. <strong>Avoid exposing login-enabled omts directly on the public internet</strong> — keep login on a private network/VPN and expose only DERP/STUN publicly.</span></p>
+        <p><span class="l-zh">默认节点协助建立直连，不转发终端流量。网络限制导致直连失败时，可以自建 DERP 中继。<a href="docs/omts.html#relay">了解中继 →</a></span><span class="l-en">The default nodes help establish a direct path. They do not relay session traffic. If a network blocks direct connections, you can <a href="docs/omts.html#relay">host a DERP relay →</a></span></p>
       </article>
       <article class="dcard reveal d2">
         <div class="dcard-head"><span class="dnum">03</span>
-          <h3><span class="l-zh">机器一行接入与自动升级</span><span class="l-en">One-step machine setup &amp; auto-upgrade</span></h3>
+          <h3><span class="l-zh">用账号管理设备</span><span class="l-en">Account-based access</span></h3>
         </div>
-        <p><span class="l-zh">用桌面客户端通过 SSH 自动安装 omtc，或把向导生成的直连命令贴到目标机器上执行（可指定自定义 omts/DERP）。<code>omtc upgrade</code> 并发竞速多镜像源，验签后自动平滑升级。</span><span class="l-en">Install omtc over SSH from the desktop client or paste the direct install command (with optional custom omts/DERP). <code>omtc upgrade</code> races multiple mirrors and applies signature-verified updates.</span></p>
+        <p><span class="l-zh">需要用账号管理多台设备时，在内网或 VPN 后部署 omts 和 MySQL。<a href="docs/omts.html#deploy">部署指南 →</a></span><span class="l-en">To manage devices through accounts, host omts and MySQL on a private network or behind a VPN. <a href="docs/omts.html#deploy">Deployment guide →</a></span></p>
       </article>
     </div>
     <figure class="arch-fig reveal d1">
@@ -365,17 +355,17 @@
 <section class="cta">
   <div class="wrap">
     <h2 class="reveal">
-      <span class="l-zh">把正在跑的任务排到一屏。</span>
-      <span class="l-en">Put your running tasks on one screen.</span>
+      <span class="l-zh">打开第一个远程终端</span>
+      <span class="l-en">Open your first remote terminal</span>
     </h2>
     <p class="reveal d1">
-      <span class="l-zh">下载免费的桌面版，连接你的第一台机器。</span>
-      <span class="l-en">Get the free desktop app and connect your first machine.</span>
+      <span class="l-zh">从同一个局域网里的两台设备开始。</span>
+      <span class="l-en">Start with two devices on the same local network.</span>
     </p>
     <div class="hero-cta reveal d2">
-      <a class="btn btn-primary" href="getting-started.html?platform=desktop#download">
+      <a class="btn btn-primary" href="getting-started.html">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3v10.6l3.8-3.8 1.4 1.4-6.2 6.2-6.2-6.2 1.4-1.4 3.8 3.8V3h2ZM5 19h14v2H5v-2Z"/></svg>
-        <span class="l-zh">下载</span><span class="l-en">Download</span>
+        <span class="l-zh">开始使用</span><span class="l-en">Get started</span>
       </a>
       <a class="btn btn-ghost" href="https://github.com/oh-my-term" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -394,11 +384,11 @@
       <img class="brand-mark" src="logo-mark.png" alt="" aria-hidden="true">
       <div>
         <div class="foot-name">oh-my-term</div>
-        <div class="foot-tag"><span class="l-zh">为 Vibe Coding 而生的终端管理器</span><span class="l-en">The terminal manager built for Vibe Coding</span></div>
+        <div class="foot-tag"><span class="l-zh">电脑和手机上的远程终端</span><span class="l-en">Remote terminals on desktop and mobile</span></div>
       </div>
     </div>
     <nav class="foot-links">
-      <a href="pricing.html"><span class="l-zh">开源免费</span><span class="l-en">Free &amp; OSS</span></a>
+      <a href="pricing.html"><span class="l-zh">开源与费用</span><span class="l-en">License &amp; costs</span></a>
       <a href="https://github.com/oh-my-term" target="_blank" rel="noopener">GitHub</a>
       <a href="getting-started.html#download"><span class="l-zh">下载</span><span class="l-en">Download</span></a>
       <a href="docs.html"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
@@ -411,7 +401,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=8c16522061"></script>
+<script src="app.js?v=41a2f132f0"></script>
 <script src="home-demo.js?v=cb37c3707f"></script>
 <script src="home-video.js?v=4beba589f3"></script>
 </body>

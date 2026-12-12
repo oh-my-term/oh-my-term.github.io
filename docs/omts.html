@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>oh-my-term — 服务端 omts · self-host</title>
-<meta name="description" content="自托管 omts 服务端：自建 omts 服务端的安装步骤、nginx 配置、网络要求和日常运维。">
+<meta name="description" content="自建独立 DERP 中继或账号服务。比较部署方式，配置 MySQL 和 nginx，检查登录与设备连接。">
 <link rel="canonical" href="https://ohmyterm.com/docs/omts.html">
 <meta property="og:title" content="oh-my-term — omts server">
 <meta property="og:description" content="Deploy the omts server: topology, docker compose, verified binaries, nginx, first boot, operations.">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#08090d">
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../styles.css?v=76256bca95">
+<link rel="stylesheet" href="../styles.css?v=2b9006c387">
 <script>
 (function () {
   var t = null;
@@ -55,7 +55,7 @@
       <a href="../index.html#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
       <a href="../docs.html"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
       <a href="../index.html#deploy"><span class="l-zh">部署</span><span class="l-en">Deploy</span></a>
-      <a href="../pricing.html"><span class="l-zh">价格</span><span class="l-en">Pricing</span></a>
+      <a href="../pricing.html"><span class="l-zh">开源与费用</span><span class="l-en">License &amp; costs</span></a>
       <a href="../getting-started.html#download"><span class="l-zh">下载</span><span class="l-en">Download</span></a>
     </nav>
     <div class="nav-actions">
@@ -78,20 +78,31 @@
     <div class="wrap">
       <a class="doc-back" href="../docs.html"><span class="l-zh">← 文档首页</span><span class="l-en">← Documentation</span></a>
       <h1 class="sec-title"><span class="l-zh">自建服务端 omts</span><span class="l-en">Self-host omts</span></h1>
-      <p class="sec-sub"><span class="l-zh">按步骤部署 omts 和 MySQL，配置 nginx 入口，检查登录和设备连接。已有实例可以直接查阅启动参数与运维说明。</span><span class="l-en">Deploy omts and MySQL, configure nginx, then verify sign-in and device connections. For an existing installation, jump to the startup reference or operations.</span></p>
+      <p class="sec-sub"><span class="l-zh">同一网络里的设备可以<a href="../getting-started.html#pair">直接连接</a>。只需要转发流量时，使用独立中继。团队需要登录、设备注册和管理时，再部署完整服务。</span><span class="l-en">Devices on the same network can <a href="../getting-started.html#pair">connect directly</a>. Use a standalone relay for forwarding alone, or deploy the full service for team sign-in, device registration and administration.</span></p>
     </div>
   </header>
 
   <div class="wrap docs-layout">
     <details class="doc-side" id="docSide" open hidden>
       <summary><span class="l-zh">目录</span><span class="l-en">Contents</span></summary>
-      <nav class="doc-nav" id="docNav" aria-label="Documentation"></nav>
+      <nav class="doc-nav" id="docNav" aria-label="Documentation" data-aria-zh="文档目录" data-aria-en="Documentation"></nav>
     </details>
 
     <article class="doc-article">
 
+    <section class="doc-sec" id="relay">
+      <h2><span class="l-zh">只需要中继时</span><span class="l-en">Standalone relay</span></h2>
+      <p><span class="l-zh">官方 <code>txt://stun.ohmyterm.com</code> 节点只协助两端建立直连。如果网络限制导致直连失败，需要另行提供转发流量的节点。</span><span class="l-en">The default <code>txt://stun.ohmyterm.com</code> nodes assist with direct connections only. If your networks block that path, supply a relay that forwards traffic.</span></p>
+      <ol>
+        <li><span class="l-zh">用 <code>omts --derp-only</code> 运行独立节点。它不需要 MySQL，也没有登录和管理页面。使用 <code>--derp-no-relay</code> 会禁用持续转发。</span><span class="l-en">Run <code>omts --derp-only</code> for a standalone node without MySQL, sign-in or admin pages. The <code>--derp-no-relay</code> flag disables ongoing traffic forwarding.</span></li>
+        <li><span class="l-zh">先配置访问限制。独立模式未配置令牌时默认允许公开访问。可通过网络访问规则限制来源，或使用 <code>--derp-policy token</code> 并通过环境变量 <code>OMT_DERP_TOKEN</code> 提供共享令牌。</span><span class="l-en">Set access controls before making the node reachable. Standalone mode defaults to public access without a token. Restrict the allowed networks or use <code>--derp-policy token</code> with a shared token supplied through <code>OMT_DERP_TOKEN</code>.</span></li>
+        <li><span class="l-zh">为节点配置 HTTPS，确认代理能转发 <code>/derp</code> 的连接升级。需要协助打洞时，配置 <code>--stun-listen</code> 和 <code>--stun-public-addr</code>，检查对应 UDP 端口是否可达。</span><span class="l-en">Configure HTTPS and allow connection upgrades on <code>/derp</code> at the reverse proxy. For STUN, set <code>--stun-listen</code> and <code>--stun-public-addr</code>, then check that the advertised UDP port is reachable.</span></li>
+      </ol>
+      <p><span class="l-zh">已初始化的独立设备可以使用 <code>omtc mode tailscale --derp https://relay.example.com</code>，将示例地址换成自己的节点。如需保留 IP 直连，加 <code>--direct</code>。切换模式前先确认设备没有使用需要保留的账号注册。</span><span class="l-en">On an initialized standalone device, use <code>omtc mode tailscale --derp https://relay.example.com</code> with your relay URL. Add <code>--direct</code> to keep direct IP access. Before switching, check whether the device has an account registration you need to retain.</span></p>
+      <p><span class="l-zh">运行 <code>omtc tofu</code>，把输出粘贴到客户端的「添加设备」向导。确认两端使用同一组节点后，新建会话验证连接。</span><span class="l-en">Run <code>omtc tofu</code> and paste the output into <strong>Add a device</strong>. Check that both ends use the same nodes, then open a session to verify the connection.</span></p>
+    </section>
     <section class="doc-sec" id="topology">
-      <h2><span class="l-zh">形态选择</span><span class="l-en">Topology</span></h2>
+      <h2><span class="l-zh">部署方式对照</span><span class="l-en">Deployment options</span></h2>
       <div class="doc-table-wrap">
         <table role="table" class="doc-table">
           <thead role="rowgroup"><tr role="row">
@@ -123,11 +134,11 @@
           </tbody>
         </table>
       </div>
-      <p><span class="l-zh">下文以最常见的「单机 · 仅 API」为主线，完整形态与双节点的差异在对应步骤里单独说明。</span><span class="l-en">This guide walks through the common single-node API-only setup, calling out differences for the full and two-node setups inline.</span></p>
+      <p><span class="l-zh">下面以单机 API 服务为例。建议把登录和管理入口放在内网、VPN 或受控网关后。</span><span class="l-en">The walkthrough uses a single API server. Keep sign-in and administration on a private network, behind a VPN or behind an access gateway.</span></p>
     </section>
 
     <section class="doc-sec" id="deploy">
-      <h2><span class="l-zh">部署</span><span class="l-en">Deploy</span></h2>
+      <h2><span class="l-zh">部署账号服务</span><span class="l-en">Deploy the account service</span></h2>
 
       <h3 id="d-host"><span class="l-zh">2.1 主机准备</span><span class="l-en">2.1 Host preparation</span></h3>
       <p><span class="l-zh">准备一台能运行 Docker 的 Linux 主机和一个指向它的域名，由 nginx（或你的 CDN / 负载均衡）处理 HTTPS。先建好目录并设好属主：</span><span class="l-en">Start with a Linux host that runs Docker and a domain pointed to it, with TLS handled by nginx (or your CDN/LB). Create the directories and set ownership:</span></p>
@@ -139,7 +150,7 @@ sudo install -d -o 999 -g 999 mysql-data         <span class="l-zh"># MySQL 容�
         <span class="l-zh">如果 <code>data/</code> 不可写，omts 会直接退出并反复重启（初始密码必须落盘才能启动）；MySQL 目录属主不对同样起不来。容器启动后立刻退出，先查这两处目录权限。</span>
         <span class="l-en">if omts cannot write to <code>data/</code> it exits and restarts (the bootstrap password must be written to disk); MySQL fails the same way if ownership is wrong. Check these two directories first if a container exits right away.</span>
       </div>
-      <p><span class="l-zh">端口规划：omts 默认只监听本机 <code>127.0.0.1:8443</code>（端口被占可改，并同步修改 nginx）；MySQL 同样只绑本机；公网只暴露 nginx 的 443。完整端口表见<a href="#network">网络与 P2P</a>。</span><span class="l-en">Ports: omts listens on <code>127.0.0.1:8443</code> by default (change it if in use and update nginx); MySQL also binds loopback only; only nginx port 443 is exposed publicly. See <a href="#network">Network &amp; P2P</a> for the full list.</span></p>
+      <p><span class="l-zh">omts 默认监听 <code>127.0.0.1:8443</code>。MySQL 也只监听本机。客户端通过 nginx 的 HTTPS 端口 <code>443</code> 连接，请限制允许访问的网络。其他端口见<a href="#network">网络与 P2P</a>。</span><span class="l-en">omts listens on <code>127.0.0.1:8443</code> by default. MySQL also uses loopback. Restrict access to the nginx HTTPS port <code>443</code> to trusted networks. For other ports see <a href="#network">Network and P2P</a>.</span></p>
 
       <h3 id="d-mysql"><span class="l-zh">2.2 MySQL</span><span class="l-en">2.2 MySQL</span></h3>
       <p><span class="l-zh">用单独的 Compose 项目运行 MySQL，这样以后重启 omts 不会影响数据库：</span><span class="l-en">Run MySQL in its own Compose project so restarting omts never touches the database:</span></p>
@@ -248,7 +259,7 @@ curl -fsS https://omts.example.com/api/v1/version</pre>
 
     <section class="doc-sec" id="devices">
       <h2><span class="l-zh">接入设备</span><span class="l-en">Onboard devices</span></h2>
-      <p><span class="l-zh">日常路径是在客户端里点「添加机器」，它会生成带一次性令牌的安装命令；这一节是同一协议的 API 视角，供自动化脚本用。令牌是<b>两段式</b>：</span><span class="l-en">The daily path is the client's "Add a machine" button, which generates an install command with a one-time token; this section is the same protocol from the API side, for automation. The token exchange is <b>two-step</b>:</span></p>
+      <p><span class="l-zh">登录客户端，点「添加设备」并选择目标账号。把生成的命令复制到目标机器上运行。以下是需要自行集成注册流程时使用的 API 步骤。</span><span class="l-en">Sign in to the app, choose <strong>Add a device</strong> and select the account. Run the generated command on the target. The API sequence below is for custom registration workflows.</span></p>
       <pre class="doc-pre" tabindex="0"><span class="l-zh"># 1）用账号令牌签发 setup token</span><span class="l-en"># 1) mint a setup token with the account JWT</span>
 $ curl -s -X POST https://omts.example.com/api/v1/devices/setup-token \
     -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{}'
@@ -345,7 +356,7 @@ $ omtc register --code 'https://omts.example.com/&lt;reg_token&gt;'</pre>
 
     </section>
 
-      <nav class="doc-pager" id="docPager" aria-label="Adjacent chapters" hidden></nav>
+      <nav class="doc-pager" id="docPager" aria-label="Adjacent chapters" data-aria-zh="相邻章节" data-aria-en="Adjacent chapters" hidden></nav>
     </article>
   </div>
 </main>
@@ -356,7 +367,7 @@ $ omtc register --code 'https://omts.example.com/&lt;reg_token&gt;'</pre>
       <img class="brand-mark" src="../logo-mark.png" alt="" aria-hidden="true">
       <div>
         <div class="foot-name">oh-my-term</div>
-        <div class="foot-tag"><span class="l-zh">为 Vibe Coding 而生的终端管理器</span><span class="l-en">The terminal manager built for Vibe Coding</span></div>
+        <div class="foot-tag"><span class="l-zh">电脑和手机上的远程终端</span><span class="l-en">Remote terminals on desktop and mobile</span></div>
       </div>
     </div>
     <div class="foot-links">
@@ -369,7 +380,7 @@ $ omtc register --code 'https://omts.example.com/&lt;reg_token&gt;'</pre>
   </div>
 </footer>
 
-<script src="../app.js?v=246de7f1b4"></script>
-<script src="docs-nav.js?v=479fdddcf5"></script>
+<script src="../app.js?v=41a2f132f0"></script>
+<script src="docs-nav.js?v=2cc7a84a47"></script>
 </body>
 </html>

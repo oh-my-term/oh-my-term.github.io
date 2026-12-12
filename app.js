@@ -1,7 +1,3 @@
-/* oh-my-term landing — page-level interactions
-   nav state, scroll reveal, language and theme toggles.
-   The phone demo (real Soft Keyboard v3) lives in demo-phone.js and runs
-   inside the demo-phone.html iframe. */
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
@@ -40,6 +36,9 @@
 
   function updateControlLabels(lang) {
     var zh = lang === 'zh';
+    document.querySelectorAll('[data-aria-zh]').forEach(function (el) {
+      el.setAttribute('aria-label', zh ? el.dataset.ariaZh : el.dataset.ariaEn);
+    });
     if (langToggle) langToggle.setAttribute('aria-label', zh ? '切换到英文' : 'Switch to Chinese');
     if (themeToggle) themeToggle.setAttribute('aria-label', zh ? '切换深色或浅色主题' : 'Toggle light or dark theme');
     if (burger) burger.setAttribute('aria-label', zh ? '菜单' : 'Menu');
@@ -88,71 +87,83 @@
      theme the head script already applied */
   applyThemeSideEffects(document.documentElement.getAttribute('data-theme') || 'dark');
 
-  /* ---------- mobile nav burger ---------- */
-  var navLinks = document.querySelector('.nav-links');
+  const navLinks = document.querySelector('.nav-links');
   if (burger && navLinks) {
-    burger.addEventListener('click', function () {
-      var open = navLinks.classList.toggle('open');
-      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navLinks.id = 'site-navigation';
+    burger.setAttribute('aria-controls', navLinks.id);
+
+    function setOpen(open) {
+      navLinks.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+    }
+
+    burger.addEventListener('click', () => {
+      const opening = !navLinks.classList.contains('open');
+      setOpen(opening);
+      if (opening) navLinks.querySelector('a').focus({ preventScroll: true });
     });
-    navLinks.addEventListener('click', function (ev) {
-      if (ev.target.closest('a')) {
-        navLinks.classList.remove('open');
-        burger.setAttribute('aria-expanded', 'false');
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.nav') || event.target.closest('.nav-links a')) setOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+        setOpen(false);
+        burger.focus();
       }
     });
-    document.addEventListener('click', function (ev) {
-      if (navLinks.classList.contains('open') && !ev.target.closest('.nav')) {
-        navLinks.classList.remove('open');
-        burger.setAttribute('aria-expanded', 'false');
-      }
+    nav.addEventListener('focusout', event => {
+      if (event.relatedTarget && !nav.contains(event.relatedTarget)) setOpen(false);
     });
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 960) {
-        navLinks.classList.remove('open');
-        burger.setAttribute('aria-expanded', 'false');
-      }
-    });
+    const compact = matchMedia('(max-width: 1000px)');
+    compact.addEventListener?.('change', () => setOpen(false));
   }
 
-  /* ---------- copy buttons for terminal blocks, code blocks & server addr ---------- */
-  function createCopyBtn(getText, extraClass) {
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'copy-btn' + (extraClass ? ' ' + extraClass : '');
-    btn.innerHTML = '<span class="l-zh">复制</span><span class="l-en">Copy</span>';
-    var timer = null;
-    btn.addEventListener('click', function () {
-      var text = getText().trim();
+  async function copy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const previous = document.activeElement;
+      const input = document.createElement('textarea');
+      input.value = text;
+      input.readOnly = true;
+      input.style.cssText = 'position:fixed;opacity:0;inset:0';
+      document.body.append(input);
+      try {
+        input.select();
+        return document.execCommand('copy');
+      } catch {
+        return false;
+      } finally {
+        input.remove();
+        previous?.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function createCopyBtn(pre) {
+    const button = document.createElement('button');
+    const initial = '<span class="l-zh">复制</span><span class="l-en">Copy</span>';
+    button.type = 'button';
+    button.className = 'copy-btn';
+    button.setAttribute('aria-live', 'polite');
+    button.innerHTML = initial;
+    let timer;
+    button.addEventListener('click', async () => {
+      const text = visibleText(pre).trim();
       if (!text) return;
-      var done = function () {
-        btn.classList.add('copied');
-        btn.innerHTML = '<span class="l-zh">已复制 ✓</span><span class="l-en">Copied ✓</span>';
-        clearTimeout(timer);
-        timer = setTimeout(function () {
-          btn.classList.remove('copied');
-          btn.innerHTML = '<span class="l-zh">复制</span><span class="l-en">Copy</span>';
-        }, 1800);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
-      } else {
-        fallbackCopy(text);
-        done();
-      }
+      const copied = await copy(text);
+      button.classList.toggle('copied', copied);
+      button.innerHTML = copied
+        ? '<span class="l-zh">已复制 ✓</span><span class="l-en">Copied ✓</span>'
+        : '<span class="l-zh">请手动复制</span><span class="l-en">Copy manually</span>';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        button.classList.remove('copied');
+        button.innerHTML = initial;
+      }, 2400);
     });
-    return btn;
-  }
-
-  function fallbackCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); } catch (e) {}
-    document.body.removeChild(ta);
+    return button;
   }
 
   function visibleText(el) {
@@ -165,7 +176,7 @@
   Array.prototype.forEach.call(document.querySelectorAll('.dep-term'), function (box) {
     var bar = box.querySelector('.dep-term-bar');
     var pre = box.querySelector('pre');
-    if (bar && pre) bar.appendChild(createCopyBtn(function () { return visibleText(pre); }));
+    if (bar && pre) bar.appendChild(createCopyBtn(pre));
   });
 
   Array.prototype.forEach.call(document.querySelectorAll('pre.doc-pre'), function (pre) {
@@ -173,12 +184,6 @@
     wrap.className = 'doc-pre-wrap';
     pre.parentNode.insertBefore(wrap, pre);
     wrap.appendChild(pre);
-    wrap.appendChild(createCopyBtn(function () { return visibleText(pre); }));
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll('code.gs-addr'), function (code) {
-    if (code.parentNode) {
-      code.parentNode.appendChild(createCopyBtn(function () { return code.textContent || ''; }, 'gs-addr-copy'));
-    }
+    wrap.appendChild(createCopyBtn(pre));
   });
 })();

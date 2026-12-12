@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>oh-my-term — 文档 · 设备端 omtc</title>
-<meta name="description" content="omtc 设备端参考：安装注册、全部命令（start/takeover/upgrade/attach…）、~/.omt/client.conf 配置键、磁盘布局与自升级信任链。">
+<meta name="description" content="omtc 设备端安装、直连地址与身份指纹、会话管理、配置文件和升级。">
 <link rel="canonical" href="https://ohmyterm.com/docs/omtc.html">
 <meta name="theme-color" content="#08090d">
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../styles.css?v=76256bca95">
+<link rel="stylesheet" href="../styles.css?v=2b9006c387">
 <script>
 (function () {
   var t = null;
@@ -52,7 +52,7 @@
       <a href="../index.html#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
       <a href="../docs.html"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
       <a href="../index.html#deploy"><span class="l-zh">部署</span><span class="l-en">Deploy</span></a>
-      <a href="../pricing.html"><span class="l-zh">价格</span><span class="l-en">Pricing</span></a>
+      <a href="../pricing.html"><span class="l-zh">开源与费用</span><span class="l-en">License &amp; costs</span></a>
       <a href="../getting-started.html#download"><span class="l-zh">下载</span><span class="l-en">Download</span></a>
     </nav>
     <div class="nav-actions">
@@ -75,21 +75,28 @@
     <div class="wrap">
       <a class="doc-back" href="../docs.html"><span class="l-zh">← 文档首页</span><span class="l-en">← Documentation</span></a>
       <h1 class="sec-title"><span class="l-zh">设备端 omtc</span><span class="l-en">Device agent omtc</span></h1>
-      <p class="sec-sub"><span class="l-zh">omtc 运行在你要连接的机器上，负责保留终端会话。这里介绍怎么安装、连接本机会话和升级。</span><span class="l-en">omtc runs on the machines you connect to and keeps terminal sessions alive. Learn how to install it, attach locally, and update it.</span></p>
+      <p class="sec-sub"><span class="l-zh">omtc 运行在目标机器上。用它查看设备地址、核对指纹、连接本机会话，或检查服务状态。</span><span class="l-en">The omtc agent runs on the target machine. Use it to check addresses and fingerprints, attach to local sessions or inspect service status.</span></p>
     </div>
   </header>
 
   <div class="wrap docs-layout">
     <details class="doc-side" id="docSide" open hidden>
       <summary><span class="l-zh">目录</span><span class="l-en">Contents</span></summary>
-      <nav class="doc-nav" id="docNav" aria-label="Documentation"></nav>
+      <nav class="doc-nav" id="docNav" aria-label="Documentation" data-aria-zh="文档目录" data-aria-en="Documentation"></nav>
     </details>
 
     <article class="doc-article">
     <section class="doc-sec" aria-labelledby="omtc-install">
-      <h2 id="omtc-install"><span class="l-zh">安装与注册</span><span class="l-en">Install &amp; registration</span></h2>
-      <p><span class="l-zh">在客户端点「添加机器」。桌面版可以通过 SSH 直接安装，也可以复制向导生成的命令到目标机器上运行。安装脚本会校验下载文件并完成注册；等机器显示在线，就能创建第一个会话。</span><span class="l-en">Choose Add a machine in the client. Use SSH install from desktop, or run the wizard's command on the target machine. The installer verifies the binary and registers the device. Once the machine is online, create your first session.</span></p>
-      <p><span class="l-zh">首次连接弹出信任确认时，在目标机器上查看 <code>~/.omt/bootstrap-commit</code> 里的 16 位设备指纹，确认一致后再继续。</span><span class="l-en">When the client prompts for first-connection verification, read the 16-character fingerprint in <code>~/.omt/bootstrap-commit</code> on the target machine and confirm it matches before continuing.</span></p>
+      <h2 id="omtc-install"><span class="l-zh">安装和连接</span><span class="l-en">Installation and connection</span></h2>
+      <p><span class="l-zh">第一次安装时，请在客户端打开<a href="../getting-started.html#pair">「添加设备」向导</a>。选择直连后，命令会安装 omtc 并授权该客户端的公钥。选择账号后，向导还会把这台机器注册到服务器。</span><span class="l-en">For a first install, follow the <a href="../getting-started.html#pair">Add a device wizard</a>. In Direct mode, the command installs omtc and authorizes this client’s public key. Choosing an account also registers the machine with the server.</span></p>
+      <p><span class="l-zh">已经装好？运行 <code>omtc status</code> 查看服务状态，再用 <code>omtc tofu</code> 获取直连信息。如果<a href="../getting-started.html#troubleshoot">连接超时或提示未授权</a>，先检查实际地址、端口和目标用户。</span><span class="l-en">Already installed? Run <code>omtc status</code> to check the agent, then <code>omtc tofu</code> for connection details. For a <a href="../getting-started.html#troubleshoot">timeout or authorization error</a>, start by checking the address, port and target user.</span></p>
+      <h3 id="omtc-direct"><span class="l-zh">已有二进制文件，如何直接运行？</span><span class="l-en">Already have the binary?</span></h3>
+      <p><span class="l-zh">以下步骤适用于首次启动的独立设备。先确认目标用户的授权文件包含当前客户端的公钥。已通过向导安装的设备可以直接查看状态。</span><span class="l-en">Use these steps for a new standalone device. First confirm the target user’s authorization file contains the current client’s public key. If you used the installer, go straight to the status check.</span></p>
+      <pre class="doc-pre"><code>omtc init --bootstrap-only
+omtc start --direct</code></pre>
+      <p><span class="l-zh">让这个终端保持运行。在目标机器上以同一用户另开一个终端，查看连接信息。</span><span class="l-en">Leave that terminal open. On the same machine, open a second terminal as the same user to get the connection details.</span></p>
+      <pre class="doc-pre"><code>omtc tofu</code></pre>
+      <p><span class="l-zh">直连端口默认从 <code>4222</code> 开始。请以输出中的实际地址和端口为准。已经注册到账号的设备要更改模式时，先看 <code>omtc mode --help</code>。离开账号模式可能会注销设备。</span><span class="l-en">Direct mode starts at port <code>4222</code>. Use the actual address and port in the output. On an account-registered device, check <code>omtc mode --help</code> before switching modes. Leaving account mode can deregister the device.</span></p>
     </section>
 
     <section class="doc-sec" aria-labelledby="omtc-cmds">
@@ -98,8 +105,10 @@
     <div class="doc-table-wrap"><table role="table" class="doc-table">
       <thead role="rowgroup"><tr role="row"><th role="columnheader"><span class="l-zh">命令</span><span class="l-en">Command</span></th><th role="columnheader"><span class="l-zh">说明</span><span class="l-en">Description</span></th></tr></thead>
       <tbody role="rowgroup">
+        <tr><td><code>omtc tofu</code></td><td><span class="l-zh">查看直连地址、首连指纹和完整身份指纹。可在运行时查看。</span><span class="l-en">Show direct addresses, the first-connection code and full identity fingerprint while the agent is running.</span></td></tr>
+        <tr><td><code>omtc mode status</code></td><td><span class="l-zh">查看当前连接模式，不更改配置。</span><span class="l-en">Inspect the connection mode without changing it.</span></td></tr>
         <tr role="row"><td role="cell"><code>omtc register</code></td><td role="cell"><span class="l-zh">向 omts 注册设备。常用参数：<code>-n/--name</code>（设备名）、<code>-r/--reg-token</code>（注册令牌）或 <code>-c/--code</code>（<code>&lt;server-url&gt;/&lt;token&gt;</code> 一体码）、<code>-s/--server-url</code>、<code>--release-pubkey</code>（升级通道公钥）、<code>--insecure</code>（自签 TLS 测试端点）。注册前打印解析出的服务器地址并要求交互确认（<code>-y</code> 跳过）。</span><span class="l-en">Register the device with omts. Common flags: <code>-n/--name</code>, <code>-r/--reg-token</code> or <code>-c/--code</code> (<code>&lt;server-url&gt;/&lt;token&gt;</code>), <code>-s/--server-url</code>, <code>--release-pubkey</code> (update-channel key), <code>--insecure</code> (self-signed TLS test endpoints). Prints the resolved server URL and asks for confirmation (<code>-y</code> skips).</span></td></tr>
-        <tr role="row"><td role="cell"><code>omtc init</code></td><td role="cell"><span class="l-zh">首装引导：记录升级公钥（<code>--release-pubkey</code>）、生成或复用 16 位 Bootstrap Commit 并展示（<code>--bootstrap-only</code> 只出指纹；<code>--force</code> 轮换；<code>--identity</code> 指定 SSH 私钥）。</span><span class="l-en">First-install bootstrap: records the release pubkey (<code>--release-pubkey</code>), creates or reuses the 16-hex Bootstrap Commit and displays it (<code>--bootstrap-only</code> prints the fingerprint only; <code>--force</code> rotates; <code>--identity</code> selects an SSH key).</span></td></tr>
+        <tr role="row"><td role="cell"><code>omtc init</code></td><td role="cell"><span class="l-zh">生成或显示首次连接要核对的 16 位十六进制指纹。<code>--bootstrap-only</code> 不配置签名更新。用 <code>--release-pubkey</code> 指定可信的发布公钥，<code>--identity</code> 可指定身份密钥路径。</span><span class="l-en">Create or show the 16-digit hexadecimal fingerprint used on first connection. <code>--bootstrap-only</code> skips update setup. Use <code>--release-pubkey</code> for a trusted release key and <code>--identity</code> for a custom identity key path.</span></td></tr>
         <tr role="row"><td role="cell"><code>omtc re-register</code></td><td role="cell"><span class="l-zh">只清升级公钥，供可信安装器写入轮换后的 key；设备身份与令牌保留。</span><span class="l-en">Clears only the release pubkey so a trusted installer can write the rotated key; device identity and tokens are preserved.</span></td></tr>
         <tr role="row"><td role="cell"><code>omtc passwd [--clear]</code></td><td role="cell"><span class="l-zh">设置可选的设备连接密码。当前客户端使用 OPAQUE 协议验证密码，密码本身不经网络发送。用 <code>--clear</code> 清除。</span><span class="l-en">Set an optional device password. Current clients verify it with OPAQUE, a protocol that keeps the password off the wire. Use <code>--clear</code> to remove it.</span></td></tr>
       </tbody>
@@ -110,12 +119,12 @@
     <div class="doc-table-wrap"><table role="table" class="doc-table">
       <thead role="rowgroup"><tr role="row"><th role="columnheader"><span class="l-zh">命令</span><span class="l-en">Command</span></th><th role="columnheader"><span class="l-zh">说明</span><span class="l-en">Description</span></th></tr></thead>
       <tbody role="rowgroup">
-        <tr role="row"><td role="cell"><code>omtc start</code></td><td role="cell"><span class="l-zh">启动到 omts 的常驻传输（可重复执行）：已在正常运行时不重复启动，需要恢复时自动接管，否则前台运行（开机自启执行的就是这条命令）。</span><span class="l-en">Start the persistent transport to omts (idempotent): does nothing when already healthy, takes over automatically if recovery is needed, or runs in the foreground (this is what autostart invokes).</span></td></tr>
+        <tr role="row"><td role="cell"><code>omtc start</code></td><td role="cell"><span class="l-zh">在前台启动连接服务。已有正常运行的服务时不会重复启动。首次使用独立直连时加 <code>--direct</code>。</span><span class="l-en">Start the connection service in the foreground. A healthy service keeps running. Use <code>--direct</code> for a standalone direct connection.</span></td></tr>
         <tr role="row"><td role="cell"><code>omtc stop [-y]</code></td><td role="cell"><span class="l-zh">同时停止传输进程与 pty-holder，<b>正在运行的会话会被终止</b>。默认会询问确认，加 <code>-y</code> 跳过。</span><span class="l-en">Stop both the transport and pty-holder. <b>Live sessions are terminated.</b> Prompts for confirmation unless <code>-y</code> is passed.</span></td></tr>
         <tr role="row"><td role="cell"><code>omtc takeover</code></td><td role="cell"><span class="l-zh">保会话重启：只重启传输进程，pty-holder 和所有在线会话继续运行。升级后通常执行这条命令。</span><span class="l-en">Session-preserving restart: replaces only the transport while pty-holder and all live sessions keep running. Standard step after an upgrade.</span></td></tr>
         <tr role="row"><td role="cell"><code>omtc restart [-y]</code></td><td role="cell"><span class="l-zh">完整重启：同时重启传输进程和 pty-holder，<b>正在运行的会话会丢失</b>（想保留会话请用 <code>omtc takeover</code>）。</span><span class="l-en">Full restart: restarts both transport and holder. <b>Live sessions are lost</b> (use <code>omtc takeover</code> to keep them).</span></td></tr>
-        <tr role="row"><td role="cell"><code>omtc upgrade</code></td><td role="cell"><span class="l-zh">自升级：未指定 <code>release_host</code> 时自动并发竞速 GitHub、Gitee、gh-proxy 三个官方镜像（哪个最先返回更新就用哪个），核对 Ed25519 签名与 SHA-256 后原地替换并自动执行 <code>takeover</code>。<code>-y</code> 免确认；<code>--release-host</code> 可指定自定义发布源。</span><span class="l-en">Self-update: when <code>release_host</code> is unset, races GitHub, Gitee, and gh-proxy mirrors concurrently, verifies Ed25519 signature + SHA-256, replaces itself atomically, and runs <code>takeover</code>. <code>-y</code> skips prompts; <code>--release-host</code> pins a custom channel.</span></td></tr>
-        <tr role="row"><td role="cell"><code>omtc mode …</code></td><td role="cell"><span class="l-zh">切换运行模式：<code>omtc mode direct</code> / <code>omtc mode tailscale</code> / <code>omtc mode omts</code>。默认启用 <code>txt://stun.ohmyterm.com</code> 官方纯打洞节点，可通过 <code>--derp</code> 或安装变量 <code>OMT_DERP_URL</code> 指定自建 omts/DERP 节点。</span><span class="l-en">Switch transport mode: <code>omtc mode direct</code>, <code>omtc mode tailscale</code>, or <code>omtc mode omts</code>. Defaults to <code>txt://stun.ohmyterm.com</code> (punch-only); pass <code>--derp</code> or <code>OMT_DERP_URL</code> to use a custom omts/DERP server.</span></td></tr>
+        <tr role="row"><td role="cell"><code>omtc upgrade</code></td><td role="cell"><span class="l-zh">检查并安装签名更新。默认保留会话。用 <code>--release-host</code> 指定发布源，<code>-y</code> 跳过确认。加 <code>--restart-holder</code> 更新会话守护进程时会结束现有会话。</span><span class="l-en">Check for and install a signed update. Sessions stay open by default. Use <code>--release-host</code> to choose a source or <code>-y</code> to skip confirmation. Updating the session holder with <code>--restart-holder</code> ends live sessions.</span></td></tr>
+        <tr role="row"><td role="cell"><code>omtc mode …</code></td><td role="cell"><span class="l-zh">用 <code>omtc mode direct</code> 切换到 IP 直连。用 <code>omtc mode tailscale --derp URL</code> 设置组网节点，加 <code>--direct</code> 可同时保留 IP 直连。切换前确认是否需要保留账号注册。</span><span class="l-en">Use <code>omtc mode direct</code> for IP access. Use <code>omtc mode tailscale --derp URL</code> to set a node, adding <code>--direct</code> for direct IP access too. Check whether you need to keep an account registration before switching.</span></td></tr>
         <tr role="row"><td role="cell"><code>omtc status</code></td><td role="cell"><span class="l-zh">查看状态概览：当前版本、注册的服务端地址、传输与 holder 进程、运行中的进程是否与当前二进制版本一致、开机自启状态。</span><span class="l-en">Status summary: version, registered server, transport and holder processes, whether running processes match the installed binary, and autostart state.</span></td></tr>
         <tr role="row"><td role="cell"><code>omtc ls</code></td><td role="cell"><span class="l-zh">列出本机 holder 里的会话（ID 前缀、名称、末行输出）。走本机通信，即使连不上 omts 也能用。</span><span class="l-en">List sessions in the local holder (id prefix, display name, last screen line). Uses local IPC, so it works even when omts is unreachable.</span></td></tr>
         <tr role="row"><td role="cell"><code>omtc attach [&lt;id&gt;]</code></td><td role="cell"><span class="l-zh">把本机会话直接接到当前终端，不经过 omts，可与远程客户端同时查看同一会话。不带 ID 时弹出交互选择器；退出连接按 <code>Ctrl+A D</code>（见下表）。</span><span class="l-en">Attach a session to your local terminal without going through omts; can be used alongside remote clients watching the same session. Opens an interactive picker when no id is given; detach with <code>Ctrl+A D</code> (below).</span></td></tr>
@@ -147,7 +156,7 @@
       <thead role="rowgroup"><tr role="row"><th role="columnheader">key</th><th role="columnheader"><span class="l-zh">默认</span><span class="l-en">Default</span></th><th role="columnheader"><span class="l-zh">说明</span><span class="l-en">Description</span></th></tr></thead>
       <tbody role="rowgroup">
         <tr role="row"><td role="cell"><code>device_id</code> / <code>device_token</code></td><td role="cell" class="mono"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span>—</td><td role="cell"><span class="l-zh">注册时写入的设备身份与令牌。</span><span class="l-en">Device identity and token, written at registration.</span></td></tr>
-        <tr role="row"><td role="cell"><code>server_url_cache</code></td><td role="cell" class="mono"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span>—</td><td role="cell"><span class="l-zh">注册的 omts 地址缓存（自升级取 metainfo 的基准）。</span><span class="l-en">Cached omts URL (the base for metainfo during self-update).</span></td></tr>
+        <tr role="row"><td role="cell"><code>server_url_cache</code></td><td role="cell" class="mono"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span>—</td><td role="cell"><span class="l-zh">已注册的 omts 服务器地址。</span><span class="l-en">Address of the omts server where this device is registered.</span></td></tr>
         <tr role="row"><td role="cell"><code>release_pubkey_b64</code></td><td role="cell" class="mono"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span>—</td><td role="cell"><span class="l-zh">自升级验签用的 Ed25519 发布公钥。发布清单轮换公钥时，<code>omtc upgrade</code> 会自动更新保存的新公钥。</span><span class="l-en">Pinned Ed25519 release public key used to verify updates. When a manifest rotates the key, <code>omtc upgrade</code> adopts the new value automatically.</span></td></tr>
         <tr role="row"><td role="cell"><code>output_flush_ms</code></td><td role="cell" class="mono"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span>5</td><td role="cell"><span class="l-zh">holder→WS 终端输出合并窗口（毫秒，1–1000）。</span><span class="l-en">Holder→WS terminal output coalescing window in ms (1–1000).</span></td></tr>
         <tr role="row"><td role="cell"><code>activity_echo_window_secs</code></td><td role="cell" class="mono"><span class="doc-mobile-label" aria-hidden="true"><span class="l-zh">默认</span><span class="l-en">Default</span></span>5</td><td role="cell"><span class="l-zh">客户端触发刷新或调整窗口大小后，这段时间内的输出视为界面回显，不计入 Working（运行中）状态（0 表示关闭，范围 0–60）。</span><span class="l-en">Output within this window after a client-driven resize or refresh counts as viewer echo rather than Working activity (0 disables, range 0–60).</span></td></tr>
@@ -168,7 +177,7 @@
       <tbody role="rowgroup">
         <tr role="row"><td role="cell" class="mono">~/.omt/client.conf</td><td role="cell"><span class="l-zh">配置（上表）。</span><span class="l-en">Config (table above).</span></td></tr>
         <tr role="row"><td role="cell" class="mono">~/.omt/bootstrap-commit</td><td role="cell"><span class="l-zh">16 位设备指纹（TOFU 校验用）。</span><span class="l-en">The 16-hex device fingerprint (for TOFU verification).</span></td></tr>
-        <tr role="row"><td role="cell" class="mono">~/.omt/identity.ed25519</td><td role="cell"><span class="l-zh">设备 Ed25519 身份密钥。</span><span class="l-en">The device's Ed25519 identity key.</span></td></tr>
+        <tr role="row"><td role="cell" class="mono">~/.omt/identity.ed25519<br>~/.omt/identity.p384</td><td role="cell"><span class="l-zh">设备的身份私钥。请勿发送给他人。</span><span class="l-en">Private identity key for this device. Keep it secret.</span></td></tr>
         <tr role="row"><td role="cell" class="mono">~/.omt/passwd</td><td role="cell"><span class="l-zh">可选的设备连接密码记录，权限为 0600。</span><span class="l-en">Optional device password record, with mode 0600.</span></td></tr>
         <tr role="row"><td role="cell" class="mono">~/.ssh/authorized_keys</td><td role="cell"><span class="l-zh">已授权连接本机终端的客户端公钥（与 SSH 共用格式，独立于 ~/.omt）。</span><span class="l-en">Client public keys authorized to connect to this machine's terminals (same mechanism as SSH, separate from ~/.omt).</span></td></tr>
         <tr role="row"><td role="cell" class="mono">~/.omt/takeover.lock 等</td><td role="cell"><span class="l-zh">运行时文件：takeover 文件锁、pty-holder 版本记录、密码防重放记录。</span><span class="l-en">Runtime files: takeover lock, pty-holder version stamp, and password replay record.</span></td></tr>
@@ -179,10 +188,10 @@
     <section class="doc-sec" aria-labelledby="omtc-updates">
       <h2 id="omtc-updates"><span class="l-zh">自升级验证流程</span><span class="l-en">How self-updates are verified</span></h2>
     <ol>
-      <li><span class="l-zh">拉取 <code>{server_url_cache}/metainfo.json</code>，按当前平台和版本选出对应条目。</span><span class="l-en">Fetch <code>{server_url_cache}/metainfo.json</code> and pick the entry matching this platform and version.</span></li>
+      <li><span class="l-zh">从指定发布源获取 <code>metainfo.json</code>，查找当前平台的更新。未指定发布源时，设备端同时查询 GitHub、Gitee 和 gh-proxy。</span><span class="l-en">Fetch <code>metainfo.json</code> from the selected release source and check for an update for the current platform. Without a custom source, the agent checks GitHub, Gitee and gh-proxy in parallel.</span></li>
       <li><span class="l-zh">用本地保存的发布公钥（<code>release_pubkey_b64</code>）验证内联 manifest 的 Ed25519 签名，通过后才信任其中的 SHA-256。</span><span class="l-en">Verify the inline manifest's Ed25519 signature against the pinned <code>release_pubkey_b64</code> before trusting its SHA-256 hash.</span></li>
       <li><span class="l-zh">下载新二进制、核对哈希并原地替换运行中的程序；如果 manifest 轮换了发布公钥，同步更新本地保存的公钥。</span><span class="l-en">Download the binary, verify its hash, and atomically replace the running binary; adopt a rotated release key if included in the manifest.</span></li>
-      <li><span class="l-zh">如果新版本变动了运行协议，提示确认（或加 <code>-y</code>）后自动执行 <code>takeover</code>，原有会话不中断。</span><span class="l-en">If the runtime changed, confirm <code>takeover</code> (or pass <code>-y</code>) so existing sessions keep running.</span></li>
+      <li><span class="l-zh">默认只切换连接服务。会话守护进程继续运行。如需应用它的更新，请先保存工作，再运行 <code>omtc restart</code>。</span><span class="l-en">By default only the connection service is replaced. The session holder keeps running. To apply a holder update, save your work before running <code>omtc restart</code>.</span></li>
     </ol>
     </section>
 
@@ -198,7 +207,7 @@
     </table></div>
     </section>
 
-      <nav class="doc-pager" id="docPager" aria-label="Adjacent chapters" hidden></nav>
+      <nav class="doc-pager" id="docPager" aria-label="Adjacent chapters" data-aria-zh="相邻章节" data-aria-en="Adjacent chapters" hidden></nav>
     </article>
   </div>
 </main>
@@ -209,7 +218,7 @@
       <img class="brand-mark" src="../logo-mark.png" alt="" aria-hidden="true">
       <div>
         <div class="foot-name">oh-my-term</div>
-        <div class="foot-tag"><span class="l-zh">为 Vibe Coding 而生的终端管理器</span><span class="l-en">The terminal manager built for Vibe Coding</span></div>
+        <div class="foot-tag"><span class="l-zh">电脑和手机上的远程终端</span><span class="l-en">Remote terminals on desktop and mobile</span></div>
       </div>
     </div>
     <div class="foot-links">
@@ -222,7 +231,7 @@
   </div>
 </footer>
 
-<script src="../app.js?v=246de7f1b4"></script>
-<script src="docs-nav.js?v=479fdddcf5"></script>
+<script src="../app.js?v=41a2f132f0"></script>
+<script src="docs-nav.js?v=2cc7a84a47"></script>
 </body>
 </html>

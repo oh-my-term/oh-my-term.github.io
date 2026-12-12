@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#08090d">
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../styles.css?v=76256bca95">
+<link rel="stylesheet" href="../styles.css?v=2b9006c387">
 <script>
 (function () {
   var t = null;
@@ -52,7 +52,7 @@
       <a href="../index.html#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
       <a href="../docs.html"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
       <a href="../index.html#deploy"><span class="l-zh">部署</span><span class="l-en">Deploy</span></a>
-      <a href="../pricing.html"><span class="l-zh">价格</span><span class="l-en">Pricing</span></a>
+      <a href="../pricing.html"><span class="l-zh">开源与费用</span><span class="l-en">License &amp; costs</span></a>
       <a href="../getting-started.html#download"><span class="l-zh">下载</span><span class="l-en">Download</span></a>
     </nav>
     <div class="nav-actions">
@@ -75,14 +75,14 @@
     <div class="wrap">
       <a class="doc-back" href="../docs.html"><span class="l-zh">← 文档首页</span><span class="l-en">← Documentation</span></a>
       <h1 class="sec-title"><span class="l-zh">客户端手册</span><span class="l-en">Client manual</span></h1>
-      <p class="sec-sub"><span class="l-zh">了解怎么排列分屏、接回会话、使用软键盘、处理远端文件和在设备间直传。</span><span class="l-en">Arrange Split View panes, reconnect to sessions, use the soft keyboard, and work with files on and between devices.</span></p>
+      <p class="sec-sub"><span class="l-zh">从这里了解如何新建或接回会话、使用分屏和软键盘，以及在手机上查看文件和回复编程助手。</span><span class="l-en">Open or resume a session, arrange panes, use the touch keyboard, and work with files and coding agents from a phone.</span></p>
     </div>
   </header>
 
   <div class="wrap docs-layout">
     <details class="doc-side" id="docSide" open hidden>
       <summary><span class="l-zh">目录</span><span class="l-en">Contents</span></summary>
-      <nav class="doc-nav" id="docNav" aria-label="Documentation"></nav>
+      <nav class="doc-nav" id="docNav" aria-label="Documentation" data-aria-zh="文档目录" data-aria-en="Documentation"></nav>
     </details>
 
     <article class="doc-article">
@@ -94,27 +94,34 @@
         <tr role="row"><td role="cell">Windows x64</td><td role="cell"><span class="l-zh">可下载（zip）。</span><span class="l-en">Available (zip).</span></td></tr>
         <tr role="row"><td role="cell">macOS Apple Silicon</td><td role="cell"><span class="l-zh">可下载（签名 .app.tar.gz）。</span><span class="l-en">Available (signed .app.tar.gz).</span></td></tr>
         <tr role="row"><td role="cell">Linux x64 / ARM64</td><td role="cell"><span class="l-zh">可下载。</span><span class="l-en">Available.</span></td></tr>
-        <tr role="row"><td role="cell">Android</td><td role="cell"><span class="l-zh">可在 <a href="https://play.google.com/store/apps/details?id=com.ohmyterm.mobile">Google Play</a> 免费下载使用（100% 开源免费，无并发限制）。</span><span class="l-en">Free and open-source on <a href="https://play.google.com/store/apps/details?id=com.ohmyterm.mobile">Google Play</a> (all features unlocked, no session limit).</span></td></tr>
-        <tr role="row"><td role="cell">iOS / iPadOS</td><td role="cell"><span class="l-zh">可在 <a href="https://apps.apple.com/app/oh-my-term/id6812598428">App Store</a> 免费下载（请用非中国大陆区 Apple 账户搜索，100% 开源免费，无并发限制）。</span><span class="l-en">Free and open-source on the <a href="https://apps.apple.com/app/oh-my-term/id6812598428">App Store</a> with a non-mainland-China Apple Account (all features unlocked, no session limit).</span></td></tr>
+        <tr role="row"><td role="cell">Android</td><td role="cell"><span class="l-zh">可在 <a href="https://play.google.com/store/apps/details?id=com.ohmyterm.mobile">Google Play</a> 下载。</span><span class="l-en">Download on <a href="https://play.google.com/store/apps/details?id=com.ohmyterm.mobile">Google Play</a>.</span></td></tr>
+        <tr role="row"><td role="cell">iOS / iPadOS</td><td role="cell"><span class="l-zh">可在 <a href="https://apps.apple.com/app/oh-my-term/id6812598428">App Store</a> 下载，供应地区以商店为准。</span><span class="l-en">Download on the <a href="https://apps.apple.com/app/oh-my-term/id6812598428">App Store</a>. Availability varies by region.</span></td></tr>
       </tbody>
     </table></div>
     <p>
-      <span class="l-zh">Windows、macOS 和 Linux 版可以<a href="../getting-started.html?platform=desktop#download">免费下载</a>。安装后，在「添加机器」向导里连接第一台设备。</span>
-      <span class="l-en">The Windows, macOS, and Linux apps are <a href="../getting-started.html?platform=desktop#download">free to download</a>. After installation, use Add a machine to connect your first device.</span>
+      <span class="l-zh">还没有客户端？<a href="../getting-started.html#download">下载应用</a>，然后按<a href="../getting-started.html#pair">添加设备指南</a>连接第一台机器。</span>
+      <span class="l-en"><a href="../getting-started.html#download">Download the app</a>, then follow the <a href="../getting-started.html#pair">device setup guide</a> to connect your first machine.</span>
     </p>
     </section>
 
     <section class="doc-sec" aria-labelledby="omtn-terms">
       <h2 id="omtn-terms"><span class="l-zh">主界面与会话</span><span class="l-en">Main UI &amp; sessions</span></h2>
     <ul>
-      <li><span class="l-zh"><b>侧栏</b>：Sessions / Devices 两个页签。会话按自定义分组折叠展示，分组可重排、重命名、删除；会话支持拖拽排序与跨组拖动，排序随账号漫游。</span><span class="l-en"><b>Sidebar</b>: Sessions / Devices tabs. Sessions fold into custom groups (reorderable, renamable, deletable); sessions themselves drag-sort within and across groups, and the order roams with your account.</span></li>
+      <li><span class="l-zh">在侧栏的「会话」中重新打开已有终端。可以按项目分组、拖动排序，或在「设备」里查看能连接的机器。</span><span class="l-en">Reopen a terminal from <strong>Sessions</strong> in the sidebar. Group sessions by project, drag to reorder them or open <strong>Devices</strong> to see available machines.</span></li>
       <li><span class="l-zh"><b>过滤器</b>：三个常用开关，分别是只看已连接（attached）、只看已完成待查看（Done）、只看待办（pending 旗标，在会话右键菜单切换）。</span><span class="l-en"><b>Filters</b>: three toggles for attached only, done-but-unseen only, and pending-flagged only (toggle the flag from the session context menu).</span></li>
       <li><span class="l-zh"><b>会话行</b>：状态徽章（running / starting / offline / lost / exited）+ 活动指示（「工作中」圆点 / 「完成待看」对勾，跨设备同步）；悬停出状态卡（状态、P2P 通路、可复制的完整会话 ID）。名字未通过签名校验时显示 ❔。</span><span class="l-en"><b>Session rows</b>: status badge (running / starting / offline / lost / exited) + activity indicator ("working" dot / "done" checkmark, synced across devices); hover for a status card (state, P2P path, copyable full session id). An ❔ badge appears when the name fails signature verification.</span></li>
       <li><span class="l-zh"><b>右键 / 长按菜单</b>：重命名（防篡改签名）、在同机快速新建、新窗口打开（桌面）、移动分组、detach、会话详情、关闭（offline 会话额外确认）。</span><span class="l-en"><b>Context menu</b>: rename (tamper-proofed by signature), quick-new on the same machine, open in a new window (desktop), move group, detach, session details, close (with extra confirmation for offline sessions).</span></li>
-      <li><span class="l-zh"><b>新建会话</b>：选择设备（搜索 / 按最近或字母排序）、可选名称与高级参数（命令、参数、工作目录、分组）；默认 shell 按设备 OS 解析（zsh / bash / cmd.exe）。</span><span class="l-en"><b>New session</b>: pick a device (searchable, sortable by recency or name), optional name and advanced parameters (command, args, working directory, group); the default shell resolves by the device OS (zsh / bash / cmd.exe).</span></li>
+      <li><span class="l-zh">点「新建会话」，选择目标设备。第一次可以保留默认命令。需要时再设置会话名、工作目录、命令、参数或分组。</span><span class="l-en">Select <strong>New session</strong> and choose a device. Start with the default command, or set a name, working directory, command, arguments and group.</span></li>
     </ul>
     </section>
 
+
+    <section class="doc-sec" aria-labelledby="omtn-agent">
+      <h2 id="omtn-agent"><span class="l-zh">终端和 Agent 会话怎么选</span><span class="l-en">Terminal or agent session?</span></h2>
+      <p><span class="l-zh">已经习惯用命令行启动 Codex 或 Claude Code？新建终端会话，和在目标机器上操作一样运行命令。命令行界面、输出和快捷键都保留。</span><span class="l-en">If you normally launch Codex or Claude Code from a shell, open a terminal session and run the same command. You keep the command-line interface, its output and its shortcuts.</span></p>
+      <p><span class="l-zh">想在手机上逐条读回复、查看工具调用或处理权限请求，可以新建 Agent 会话。客户端通过 ACP（Agent Client Protocol）和目标机器上的助手通信。可用的模型、权限和恢复选项取决于助手。</span><span class="l-en">To read replies, inspect tool calls or handle permissions on your phone, create an Agent session. The app uses the Agent Client Protocol (ACP) to talk to the agent on the target machine. Models, permission options and resume support vary by agent.</span></p>
+      <p><span class="l-zh">如果列表里没有目标助手，先在目标机器上用运行 omtc 的同一用户确认助手已安装并完成登录。需要使用的模型服务由你自行配置。</span><span class="l-en">If an agent is missing, check that it’s installed and signed in under the same user that runs omtc. Configure your own model provider as needed.</span></p>
+    </section>
     <section class="doc-sec" aria-labelledby="omtn-split">
       <h2 id="omtn-split"><span class="l-zh">分屏</span><span class="l-en">Split View</span></h2>
     <ul>
@@ -173,7 +180,7 @@
     <section class="doc-sec" aria-labelledby="omtn-devices">
       <h2 id="omtn-devices"><span class="l-zh">设备管理</span><span class="l-en">Device management</span></h2>
     <ul>
-      <li><span class="l-zh"><b>添加设备向导</b>：生成 Linux/macOS 与 Windows 安装命令（一次性令牌）、公钥展示、令牌状态跟踪、安装进度（issued → registered → online）。</span><span class="l-en"><b>Add-device wizard</b>: generates the Linux/macOS and Windows install commands (one-time token), shows the public key, tracks token state and install progress (issued → registered → online).</span></li>
+      <li><span class="l-zh"><b>直连</b>可以直接填写目标地址，也可以粘贴 <code>omtc tofu</code> 的输出。<b>账号模式</b>使用向导生成的一次性安装命令注册设备。</span><span class="l-en">For a <b>direct connection</b>, enter the address or paste the output of <code>omtc tofu</code>. In <b>account mode</b>, register the device with the one-time command from the wizard.</span></li>
       <li><span class="l-zh"><b>SSH 安装</b>：桌面客户端可以通过 SSH 在目标机器上安装并注册 omtc。在添加设备向导中选择「SSH 安装」，测试连接后确认安装。</span><span class="l-en"><b>SSH install.</b> The desktop app can install and register omtc over SSH. Choose SSH install in the add-device wizard, test the connection, then confirm the install.</span></li>
       <li><span class="l-zh"><b>每设备设置</b>：P2P 开关、剪贴板文件粘贴开关、该机会话的默认覆盖项。</span><span class="l-en"><b>Per-device settings</b>: P2P toggle, clipboard-file-paste toggle, default overrides for sessions on that machine.</span></li>
       <li><span class="l-zh"><b>生命周期</b>：设备分组管理、重命名、吊销 / 恢复、删除。</span><span class="l-en"><b>Lifecycle</b>: device grouping, rename, revoke / resume, delete.</span></li>
@@ -183,7 +190,7 @@
     <section class="doc-sec" aria-labelledby="omtn-trust">
       <h2 id="omtn-trust"><span class="l-zh">连接与信任</span><span class="l-en">Connection &amp; trust</span></h2>
     <ul>
-      <li><span class="l-zh"><b>首次连接核验（TOFU）</b>：首次连某台机器时，需核对机器上的 16 位设备指纹（或 26 位身份信任码）。也提供「跳过验证」（需确认存在中间人风险），但如果机器密钥发生轮换，必须重新验证，无法跳过。</span><span class="l-en"><b>First-connect verification (TOFU)</b>: verify the target machine's 16-hex fingerprint (or 26-char identity trust code) on first connect. "Skip verification" is available after confirming the risk, but key rotation always requires verification.</span></li>
+      <li><span class="l-zh">在目标机器上运行 <code>omtc tofu</code>。直连时可以填入完整的 <code>identity_sha256</code>。如果出现首次信任提示，请核对 <code>tofu_fingerprint</code> 的 16 位字符。<a href="../getting-started.html#troubleshoot">指纹不一致时先排查</a>。</span><span class="l-en">Run <code>omtc tofu</code> on the target. For a direct connection, you can enter the full <code>identity_sha256</code>. If prompted on first contact, verify the 16 characters of <code>tofu_fingerprint</code>. <a href="../getting-started.html#troubleshoot">Investigate any mismatch</a>.</span></li>
       <li><span class="l-zh"><b>连接密钥</b>：设置里展示本机公钥与二维码，支持复制和导入；桌面客户端使用系统原生密钥库，支持自定义密钥文件和多钥匙管理（默认密钥、按机器绑定）。</span><span class="l-en"><b>Connection keys</b>: settings display your public key and QR code for copying or importing; the desktop client uses the native keystore with custom key files and a multi-key registry (default key and per-machine binding).</span></li>
       <li><span class="l-zh"><b>设备连接密码</b>：在目标机器上用 <code>omtc passwd</code> 设置密码后，新客户端可直接凭密码连接（通过 OPAQUE 协议认证，密码本身不经网络发送）。</span><span class="l-en"><b>Device password</b>: after setting a password with <code>omtc passwd</code> on the target machine, new clients can connect with it using OPAQUE authentication (the password never crosses the wire).</span></li>
       <li><span class="l-zh"><b>签名确认</b>：授权公钥等敏感操作在桌面客户端的原生确认弹窗里完成，私钥不经过页面脚本。</span><span class="l-en"><b>Signed approvals</b>: sensitive actions like authorizing a public key happen in the desktop app's native confirmation dialog, so private keys never touch page scripts.</span></li>
@@ -229,7 +236,7 @@
     </ul>
     </section>
 
-      <nav class="doc-pager" id="docPager" aria-label="Adjacent chapters" hidden></nav>
+      <nav class="doc-pager" id="docPager" aria-label="Adjacent chapters" data-aria-zh="相邻章节" data-aria-en="Adjacent chapters" hidden></nav>
     </article>
   </div>
 </main>
@@ -240,7 +247,7 @@
       <img class="brand-mark" src="../logo-mark.png" alt="" aria-hidden="true">
       <div>
         <div class="foot-name">oh-my-term</div>
-        <div class="foot-tag"><span class="l-zh">为 Vibe Coding 而生的终端管理器</span><span class="l-en">The terminal manager built for Vibe Coding</span></div>
+        <div class="foot-tag"><span class="l-zh">电脑和手机上的远程终端</span><span class="l-en">Remote terminals on desktop and mobile</span></div>
       </div>
     </div>
     <div class="foot-links">
@@ -253,7 +260,7 @@
   </div>
 </footer>
 
-<script src="../app.js?v=246de7f1b4"></script>
-<script src="docs-nav.js?v=479fdddcf5"></script>
+<script src="../app.js?v=41a2f132f0"></script>
+<script src="docs-nav.js?v=2cc7a84a47"></script>
 </body>
 </html>
