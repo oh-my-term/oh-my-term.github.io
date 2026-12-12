@@ -94,12 +94,24 @@
       <h2><span class="l-zh">只需要中继时</span><span class="l-en">Standalone relay</span></h2>
       <p><span class="l-zh">官方 <code>txt://stun.ohmyterm.com</code> 节点只协助两端建立直连。如果网络限制导致直连失败，需要另行提供转发流量的节点。</span><span class="l-en">The default <code>txt://stun.ohmyterm.com</code> nodes assist with direct connections only. If your networks block that path, supply a relay that forwards traffic.</span></p>
       <ol>
-        <li><span class="l-zh">用 <code>omts --derp-only</code> 运行独立节点。它不需要 MySQL，也没有登录和管理页面。使用 <code>--derp-no-relay</code> 会禁用持续转发。</span><span class="l-en">Run <code>omts --derp-only</code> for a standalone node without MySQL, sign-in or admin pages. The <code>--derp-no-relay</code> flag disables ongoing traffic forwarding.</span></li>
-        <li><span class="l-zh">先配置访问限制。独立模式未配置令牌时默认允许公开访问。可通过网络访问规则限制来源，或使用 <code>--derp-policy token</code> 并通过环境变量 <code>OMT_DERP_TOKEN</code> 提供共享令牌。</span><span class="l-en">Set access controls before making the node reachable. Standalone mode defaults to public access without a token. Restrict the allowed networks or use <code>--derp-policy token</code> with a shared token supplied through <code>OMT_DERP_TOKEN</code>.</span></li>
+        <li><span class="l-zh">先用防火墙或 VPN 限制 HTTPS 和 STUN UDP 的访问来源，再运行 <code>omts --derp-only --derp-policy public</code>。能访问节点的设备都可以使用这个中继。独立模式无需 MySQL，也没有登录或管理页面。只想协助建立直连时，加 <code>--derp-no-relay</code>。</span><span class="l-en">Restrict HTTPS and STUN UDP access with a firewall or VPN, then run <code>omts --derp-only --derp-policy public</code>. Any device that can reach this relay can use it. Standalone mode requires no MySQL, sign-in or admin pages. Add <code>--derp-no-relay</code> if you only want to help devices connect directly.</span></li>
         <li><span class="l-zh">为节点配置 HTTPS，确认代理能转发 <code>/derp</code> 的连接升级。需要协助打洞时，配置 <code>--stun-listen</code> 和 <code>--stun-public-addr</code>，检查对应 UDP 端口是否可达。</span><span class="l-en">Configure HTTPS and allow connection upgrades on <code>/derp</code> at the reverse proxy. For STUN, set <code>--stun-listen</code> and <code>--stun-public-addr</code>, then check that the advertised UDP port is reachable.</span></li>
       </ol>
-      <p><span class="l-zh">已初始化的独立设备可以使用 <code>omtc mode tailscale --derp https://relay.example.com</code>，将示例地址换成自己的节点。如需保留 IP 直连，加 <code>--direct</code>。切换模式前先确认设备没有使用需要保留的账号注册。</span><span class="l-en">On an initialized standalone device, use <code>omtc mode tailscale --derp https://relay.example.com</code> with your relay URL. Add <code>--direct</code> to keep direct IP access. Before switching, check whether the device has an account registration you need to retain.</span></p>
-      <p><span class="l-zh">运行 <code>omtc tofu</code>，把输出粘贴到客户端的「添加设备」向导。确认两端使用同一组节点后，新建会话验证连接。</span><span class="l-en">Run <code>omtc tofu</code> and paste the output into <strong>Add a device</strong>. Check that both ends use the same nodes, then open a session to verify the connection.</span></p>
+      <p><span class="l-zh">在已经初始化、尚未注册账号的目标设备上，运行 <code>omtc mode tailscale --derp https://relay.example.com --direct</code>，换成自己的中继地址。<code>--direct</code> 会保留 IP 直连。然后运行 <code>omtc tofu</code>，把输出粘贴到客户端的「添加设备」向导，打开会话验证。</span><span class="l-en">On an initialized device that has not been registered with an account, run <code>omtc mode tailscale --derp https://relay.example.com --direct</code> with your relay’s URL. <code>--direct</code> keeps direct IP connections available. Run <code>omtc tofu</code>, paste the output into <strong>Add a device</strong>, then open a session to verify the connection.</span></p>
+      <h3 id="relay-token"><span class="l-zh">为已注册设备配置令牌中继</span><span class="l-en">Set up a token-protected relay for registered devices</span></h3>
+      <ol>
+        <li><span class="l-zh">在<a href="#deploy">账号服务</a>的 <code>.env</code> 中启用内置中继，填写该服务通过 HTTPS 对外提供的 <code>/derp</code> 地址和共享令牌。让反向代理通过 HTTP/1.1 将此路径转发给 omts，并转发 <code>Upgrade</code> 和 <code>Connection</code> 请求头，然后重建 omts 容器。账号服务会把中继地址发布给已登录的客户端和已注册设备。</span><span class="l-en">Enable the built-in relay in the <a href="#deploy">account service</a>’s <code>.env</code>. Set its public HTTPS <code>/derp</code> URL and the shared token. Proxy that path to omts over HTTP/1.1 and forward the <code>Upgrade</code> and <code>Connection</code> headers. Then recreate the omts container. The account service publishes the relay URL to signed-in clients and registered devices.</span>
+          <pre class="doc-pre" tabindex="0">OMT_DERP_ENABLE=true
+OMT_DERP_POLICY=token
+OMT_DERP_PUBLIC_URL=https://omts.example.com/derp
+OMT_DERP_TOKEN=REPLACE_WITH_SHARED_RELAY_TOKEN</pre>
+        </li>
+        <li><span class="l-zh">用桌面 omtn 登录该账号服务，选择「添加设备 → 账号」，在目标设备以日常运行 omtc 的用户执行向导生成的一次性注册命令。</span><span class="l-en">Sign in to that account service in desktop omtn and choose <strong>Add a device → Account</strong>. On the target device, run the one-time registration command from the wizard as the user who runs omtc.</span></li>
+        <li><span class="l-zh">在目标设备上，将同一个令牌写成一行，保存到 <code>~/.omt/derp.token</code>，与 <code>client.conf</code> 同目录，只允许 omtc 的运行用户读取。服务环境中的 <code>OMT_DERP_TOKEN</code> 和 <code>client.conf</code> 中的 <code>tailscale_derp_token</code> 优先于此文件。执行 <code>omtc mode omts --device-relay</code>，再用 <code>omtc tailscale status</code> 查看账号服务发布的节点。</span><span class="l-en">On the target device, put the same token on one line in <code>~/.omt/derp.token</code>, next to <code>client.conf</code>. Restrict the file to the user running omtc. The service’s <code>OMT_DERP_TOKEN</code> environment variable and <code>tailscale_derp_token</code> in <code>client.conf</code> take precedence over this file. Run <code>omtc mode omts --device-relay</code>, then use <code>omtc tailscale status</code> to check the relay advertised by the account service.</span></li>
+        <li><span class="l-zh">在桌面 omtn 可读取的用户主目录中创建 <code>~/.config/oh-my-term/derp-tokens.json</code>，以中继的来源为键，写协议和主机，使用非默认端口时加上端口，省略 <code>/derp</code> 等路径。这里的主目录以应用进程的 <code>HOME</code> 为准，Windows 未设置 <code>HOME</code> 时使用 <code>USERPROFILE</code>。保护好文件，再用同一个账号打开设备会话验证连接。</span><span class="l-en">In desktop omtn’s home directory, create <code>~/.config/oh-my-term/derp-tokens.json</code>. Use the relay’s origin as the key. Include the scheme, host and any non-default port. Leave out <code>/derp</code> and any other path. The app uses its own <code>HOME</code>, or <code>USERPROFILE</code> on Windows when <code>HOME</code> is unset. Restrict access to the file, then open a device session from the same account to verify the connection.</span>
+          <pre class="doc-pre" tabindex="0">{"https://omts.example.com": "REPLACE_WITH_SHARED_RELAY_TOKEN"}</pre>
+        </li>
+      </ol>
     </section>
     <section class="doc-sec" id="topology">
       <h2><span class="l-zh">部署方式对照</span><span class="l-en">Deployment options</span></h2>
@@ -112,9 +124,9 @@
           </tr></thead>
           <tbody role="rowgroup">
             <tr role="row">
-              <td role="cell"><span class="l-zh">公网纯 DERP / 打洞节点（推荐公网形态）</span><span class="l-en">Public DERP-only / punch node (recommended for public hosts)</span></td>
+              <td role="cell"><span class="l-zh">独立 DERP / 打洞节点</span><span class="l-en">Standalone DERP or hole-punching node</span></td>
               <td role="cell"><span class="l-zh">仅提供 Tailscale/DERP + STUN（可加 <code>--derp-no-relay</code> 限制为纯打洞），无数据库、无登录界面暴露面</span><span class="l-en">Tailscale/DERP + STUN only (add <code>--derp-no-relay</code> for punch-only); zero DB, zero login surface</span></td>
-              <td role="cell"><span class="l-zh">单二进制 <code>omts --derp-only [--derp-no-relay] --derp-policy public|token --stun-listen 0.0.0.0:3478</code> + nginx HTTPS 反代</span><span class="l-en">Single binary <code>omts --derp-only [--derp-no-relay] --derp-policy public|token --stun-listen 0.0.0.0:3478</code> behind nginx TLS</span></td>
+              <td role="cell"><span class="l-zh">单二进制 <code>omts --derp-only [--derp-no-relay] --derp-policy public --stun-listen 0.0.0.0:3478</code> + nginx HTTPS 反代</span><span class="l-en">Single binary <code>omts --derp-only [--derp-no-relay] --derp-policy public --stun-listen 0.0.0.0:3478</code> behind nginx TLS</span></td>
             </tr>
             <tr role="row">
               <td role="cell"><span class="l-zh">单机 · 仅 API（建议仅放内网 / VPN）</span><span class="l-en">Single · API-only (prefer private network / VPN)</span></td>
@@ -141,10 +153,12 @@
       <h2><span class="l-zh">部署账号服务</span><span class="l-en">Deploy the account service</span></h2>
 
       <h3 id="d-host"><span class="l-zh">2.1 主机准备</span><span class="l-en">2.1 Host preparation</span></h3>
-      <p><span class="l-zh">准备一台能运行 Docker 的 Linux 主机和一个指向它的域名，由 nginx（或你的 CDN / 负载均衡）处理 HTTPS。先建好目录并设好属主：</span><span class="l-en">Start with a Linux host that runs Docker and a domain pointed to it, with TLS handled by nginx (or your CDN/LB). Create the directories and set ownership:</span></p>
-      <pre class="doc-pre" tabindex="0">sudo mkdir -p /opt/omts/{bin,data,mysql-data} &amp;&amp; cd /opt/omts
-sudo install -d -o 65532 -g 65532 data          <span class="l-zh"># omts 容器内 UID（初始管理员密码写在这里）</span><span class="l-en"># omts container UID (bootstrap password lands here)</span>
-sudo install -d -o 999 -g 999 mysql-data         <span class="l-zh"># MySQL 容器内 UID</span><span class="l-en"># MySQL container UID</span></pre>
+      <p><span class="l-zh">准备一台能运行 Docker 的 Linux 主机和一个指向它的域名，由 nginx、CDN 或负载均衡处理 HTTPS。首次安装时，用有 sudo 权限且能运行 Docker 的部署账号执行下列命令。</span><span class="l-en">Set up a Linux host with Docker and a domain name pointing to it. Use nginx, a CDN or a load balancer for HTTPS. For a first install, run these commands as the deployment user, with sudo access and permission to run Docker.</span></p>
+      <pre class="doc-pre" tabindex="0">sudo install -d -m 700 -o "$(id -u)" -g "$(id -g)" /opt/omts
+install -d -m 755 /opt/omts/bin
+sudo install -d -m 700 -o 65532 -g 65532 /opt/omts/data
+sudo install -d -m 700 -o 999 -g 999 /opt/omts/mysql-data
+cd /opt/omts</pre>
       <div class="doc-note">
         <b><span class="l-zh">属主别配错</span><span class="l-en">Mind the owners</span></b>：
         <span class="l-zh">如果 <code>data/</code> 不可写，omts 会直接退出并反复重启（初始密码必须落盘才能启动）；MySQL 目录属主不对同样起不来。容器启动后立刻退出，先查这两处目录权限。</span>
