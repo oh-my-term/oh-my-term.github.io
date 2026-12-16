@@ -172,7 +172,7 @@ omtc start --direct</code></pre>
 
     <section class="doc-sec" aria-labelledby="omtc-llm">
       <h2 id="omtc-llm"><span class="l-zh">在设备上配置模型提供商</span><span class="l-en">Configure model providers on the device</span></h2>
-      <p><span class="l-zh">在目标机器上，用运行 omtc 的同一用户执行 <code>omtc llm list</code>，查看可供 Agent 会话选择的配置。omtc 会读取 <code>~/.config/claude-env/</code> 中已登记的提供商，供 Claude Code、Codex、Pi 和 OpenCode 共用。也可以用 <code>omtc llm add</code> 建立独立配置。使用 <code>omtc help llm</code> 查看参数。提供商 ID 相同时，以 omtc 的独立配置为准。</span><span class="l-en">On the target machine, run <code>omtc llm list</code> as the user running omtc to see the providers available to Agent sessions. Claude Code, Codex, Pi and OpenCode can share providers listed under <code>~/.config/claude-env/</code>. To add a separate configuration, use <code>omtc llm add</code>. See the arguments with <code>omtc help llm</code>. An omtc configuration takes precedence when the provider IDs match.</span></p>
+      <p><span class="l-zh">在目标机器上，用运行 omtc 的同一用户执行 <code>omtc llm list</code>，查看可供 Agent 会话选择的配置。omtc 会读取 <code>~/.config/claude-env/</code> 中已登记的提供商，供 Claude Code、Codex、Qoder、Pi 和 OpenCode 共用。也可以用 <code>omtc llm add</code> 建立独立配置。使用 <code>omtc help llm</code> 查看参数。提供商 ID 相同时，以 omtc 的独立配置为准。</span><span class="l-en">On the target machine, run <code>omtc llm list</code> as the user running omtc to see the providers available to Agent sessions. Claude Code, Codex, Qoder, Pi and OpenCode can share providers listed under <code>~/.config/claude-env/</code>. To add a separate configuration, use <code>omtc llm add</code>. See the arguments with <code>omtc help llm</code>. An omtc configuration takes precedence when the provider IDs match.</span></p>
       <h3 id="omtc-claude-env"><span class="l-zh">沿用 claude-env 的配置</span><span class="l-en">Reuse a claude-env profile</span></h3>
       <ul>
         <li><span class="l-zh">提供商 ID 要登记在 <code>providers.json</code> 的 <code>providers</code> 中。对应的 <code>settings-&lt;id&gt;.json</code> 在 <code>env</code> 中填 <code>ANTHROPIC_BASE_URL</code> 和凭据。优先读取 <code>ANTHROPIC_AUTH_TOKEN</code>，该字段未设置时读取 <code>ANTHROPIC_API_KEY</code>。</span><span class="l-en">List the provider ID under <code>providers</code> in <code>providers.json</code>. In the corresponding <code>settings-&lt;id&gt;.json</code>, set <code>ANTHROPIC_BASE_URL</code> and the credential under <code>env</code>. omtc checks <code>ANTHROPIC_AUTH_TOKEN</code> first and reads <code>ANTHROPIC_API_KEY</code> when the token field is absent.</span></li>
@@ -248,7 +248,7 @@ omtc start --direct</code></pre>
       <img class="brand-mark" src="../logo-mark.png" alt="" aria-hidden="true">
       <div>
         <div class="foot-name">oh-my-term</div>
-        <div class="foot-tag"><span class="l-zh">电脑和手机上的远程终端</span><span class="l-en">Remote terminals on desktop and mobile</span></div>
+        <div class="foot-tag"><span class="l-zh">跨设备使用编程助手和终端</span><span class="l-en">Coding agents and terminals across devices</span></div>
       </div>
     </div>
     <div class="foot-links">

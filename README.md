@@ -7,7 +7,8 @@ detected from the browser and switchable in the nav (persisted in `localStorage`
 
 ## Notable
 
-- The homepage demo switches between desktop and mobile, with Normal View and
+- The homepage opens with a local, simulated Agent session. Switching sessions and reviewing a sample command never invokes an agent or a shell. The six agent icons come from the v5 visual registry.
+- The terminal demo switches between desktop and mobile, with Normal View and
   Split View on each. Hover with a mouse, tap on a touchscreen, or use the buttons
   with a keyboard. The terminal shares the client's xterm.js 5.5.0 and Fit addon
   (MIT, see `assets/xterm/`). The workspace runs locally with sample devices,
@@ -28,7 +29,7 @@ detected from the browser and switchable in the nav (persisted in `localStorage`
 - `test-kb.html` drives the iframe demo headlessly and asserts the full chain
   (expand-by-default, Esc / Ctrl+C through the pointer shim, input rendered by xterm,
   storage isolation, i18n bridge): all 15 checks print PASS.
-- The social preview (`assets/og.png`) is a 1200 × 630 screenshot of `og.html`.
+- The social preview (`assets/og.png`) is a 1200 × 630 screenshot of `og.html`. Serve the site locally and wait for the demo to load before capturing it.
 - Fonts are self-hosted latin subsets (IBM Plex Mono, Instrument Serif — both
   OFL, license texts in `fonts/`).
 - Deploy: push to `main`, Pages serves from the branch root (`.nojekyll` set).

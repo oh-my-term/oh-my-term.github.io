@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>oh-my-term — 开始使用 · Get Started</title>
-<meta name="description" content="在电脑或手机上安装 oh-my-term，直连第一台设备，核对设备指纹并打开远程终端。附连接超时和公钥授权排查步骤。">
+<meta name="description" content="在电脑或手机上安装 oh-my-term，直连第一台设备，核对设备指纹并新建 Agent 或终端会话。附连接超时和公钥授权排查步骤。">
 <link rel="canonical" href="https://ohmyterm.com/getting-started.html">
 <meta property="og:title" content="oh-my-term — Get Started">
 <meta property="og:description" content="Install the app, connect your first machine and verify its identity. Includes troubleshooting for timeouts and key authorization.">
@@ -77,7 +77,7 @@
 <section class="gs-hero">
   <div class="wrap">
     <h1 class="sec-title"><span class="l-zh">连接第一台设备</span><span class="l-en">Connect your first machine</span></h1>
-    <p class="sec-sub"><span class="l-zh">准备一台要运行命令的电脑和一部能访问它的手机或电脑。两边在同一局域网或 VPN 里时，可以直接连接，无需注册账号。</span><span class="l-en">Start with the computer that will run your commands and a phone or laptop that can reach it. On the same local network or VPN, you can connect directly without an account.</span></p>
+    <p class="sec-sub"><span class="l-zh">准备一台运行编程助手的电脑，再用手机或另一台电脑连上它。两边在同一局域网或 VPN 里时，可以直接连接，无需注册账号。</span><span class="l-en">Start with the computer that will run your coding agent and a phone or laptop that can reach it. On the same local network or VPN, you can connect directly without an account.</span></p>
     <nav class="gs-jumps" aria-label="Guide" data-aria-zh="上手步骤" data-aria-en="Guide">
       <a href="#download"><span class="l-zh">下载客户端</span><span class="l-en">Download</span></a>
       <a href="#pair"><span class="l-zh">添加设备</span><span class="l-en">Add a device</span></a>
@@ -92,7 +92,7 @@
   <div class="wrap">
     <h2 class="gs-step"><span class="gs-num">1</span><span class="l-zh">安装客户端</span><span class="l-en">Install the app</span><span class="gs-ver" id="dlVer" hidden></span></h2>
 
-    <p class="gs-copy"><span class="l-zh">在用来操作终端的手机或电脑上，下载对应版本。目标机器上的程序在下一步安装。</span><span class="l-en">Download the app on the phone or computer you’ll use to control the terminal. You’ll install the device agent on the other machine in step 2.</span></p>
+    <p class="gs-copy"><span class="l-zh">在用来查看会话的手机或电脑上，下载对应版本。目标机器上的程序在下一步安装。</span><span class="l-en">Download the app on the phone or computer you’ll use to access your sessions. You’ll install the device agent on the other machine in step 2.</span></p>
     <div class="dl-tabs" id="dlTabs" role="tablist" aria-label="Platform" data-aria-zh="平台" data-aria-en="Platform">
       <button type="button" class="dl-tab" role="tab" aria-selected="false" data-tab="windows">Windows</button>
       <button type="button" class="dl-tab" role="tab" aria-selected="false" data-tab="macos">macOS</button>
@@ -151,7 +151,7 @@
         </div>
         <div class="dl-actions">
           <a class="gs-dl-btn" href="https://play.google.com/store/apps/details?id=com.ohmyterm.mobile"><span class="l-zh">在 Google Play 下载</span><span class="l-en">Get it on Google Play</span></a>
-          <a class="gs-dl" href="pricing.html#google-play"><span class="l-zh">开源说明 →</span><span class="l-en">Open-source info →</span></a>
+          <a class="gs-dl" href="pricing.html#google-play"><span class="l-zh">费用说明 →</span><span class="l-en">Costs →</span></a>
         </div>
       </div>
       <div class="dl-pane" data-pane="ios" role="tabpanel" hidden>
@@ -163,7 +163,7 @@
         </div>
         <div class="dl-actions">
           <a class="gs-dl-btn" href="https://apps.apple.com/app/oh-my-term/id6812598428"><span class="l-zh">在 App Store 下载</span><span class="l-en">Download on the App Store</span></a>
-          <a class="gs-dl" href="pricing.html#app-store"><span class="l-zh">开源说明 →</span><span class="l-en">Open-source info →</span></a>
+          <a class="gs-dl" href="pricing.html#app-store"><span class="l-zh">费用说明 →</span><span class="l-en">Costs →</span></a>
         </div>
       </div>
     </div>
@@ -176,7 +176,7 @@
 <section class="gs-sec" id="pair">
   <div class="wrap">
     <h2 class="gs-step"><span class="gs-num">2</span><span class="l-zh">在目标机器上安装 omtc</span><span class="l-en">Set up omtc on the target</span></h2>
-    <p class="gs-copy"><span class="l-zh">在客户端点「添加设备」，选择「直连」。<code>omtc</code> 是在目标机器上运行终端会话的程序。</span><span class="l-en">In the app, choose <strong>Add a device</strong>, then <strong>Direct connection</strong>. The <code>omtc</code> agent runs your terminal sessions on the target machine.</span></p>
+    <p class="gs-copy"><span class="l-zh">在客户端点「添加设备」，选择「直连」。<code>omtc</code> 是在目标机器上运行 Agent 和终端会话的程序。</span><span class="l-en">In the app, choose <strong>Add a device</strong>, then <strong>Direct connection</strong>. The <code>omtc</code> service runs your coding agents and terminals on the target machine.</span></p>
     <div class="gs-grid">
       <article class="gs-card">
         <h3><span class="l-zh">未安装 omtc</span><span class="l-en">Not installed yet</span></h3>
@@ -197,11 +197,12 @@
 
 <section class="gs-sec" id="session">
   <div class="wrap">
-    <h2 class="gs-step"><span class="gs-num">3</span><span class="l-zh">核对身份，打开终端</span><span class="l-en">Verify the device and open a terminal</span></h2>
-    <p class="gs-copy"><span class="l-zh">在「新建会话」中选刚添加的设备，用默认命令打开终端。</span><span class="l-en">Choose <strong>New session</strong>, select the device and open a terminal with its default command.</span></p>
+    <h2 class="gs-step"><span class="gs-num">3</span><span class="l-zh">核对设备，开启 Agent 会话</span><span class="l-en">Verify the device and start an agent session</span></h2>
+    <p class="gs-copy"><span class="l-zh">在「新建会话」里选择刚添加的设备，切到「Agent」。选择 Codex、Claude Code 等助手，把工作目录设为项目所在的文件夹。</span><span class="l-en">In <strong>New session</strong>, choose your device and select <strong>Agent</strong>. Pick a coding agent such as Codex or Claude Code and set the working directory to your project folder.</span></p>
     <p class="gs-copy"><span class="l-zh">如果已填入 <code>identity_sha256</code>，客户端会校验该指纹。如果弹出首次信任确认，请从目标机器的 <code>omtc tofu</code> 输出中核对 <code>tofu_fingerprint</code> 的 16 位字符。对不上就拒绝连接，先检查地址和设备身份。</span><span class="l-en">If you supplied <code>identity_sha256</code>, the app checks that fingerprint. If a first-connection prompt appears, compare the 16 characters in <code>tofu_fingerprint</code> from <code>omtc tofu</code> on the target. Reject a mismatch and check the address and device identity.</span></p>
-    <p class="gs-copy"><span class="l-zh">出现命令提示符后，输入 <code>whoami</code>，确认看到的是目标机器上的用户名。暂时离开时，断开连接或退出客户端。只要目标机器和会话进程仍在运行，回来后从会话列表重新打开即可。</span><span class="l-en">At the prompt, type <code>whoami</code>. You should see the user name on the target machine. To step away, disconnect or quit the app. As long as the target and session process keep running, reopen the same session from your list.</span></p>
-    <p class="gs-copy"><span class="l-zh">连上后，可以<a href="docs/omtn.html#omtn-create">给设备命名并选择工作目录</a>，或<a href="docs/omtn.html#omtn-agent">用 Agent 会话和编程助手对话</a>。</span><span class="l-en">Once connected, <a href="docs/omtn.html#omtn-create">name your device and choose a working directory</a>, or <a href="docs/omtn.html#omtn-agent">start an Agent session with a coding agent</a>.</span></p>
+    <p class="gs-copy"><span class="l-zh">如果助手标为「未安装」，选中它，按提示核对安装命令后点「帮我安装」。在目标电脑上登录助手或<a href="docs/omtc.html#omtc-llm">配置模型服务</a>。已有登录时可以沿用默认配置。</span><span class="l-en">If the agent is marked <strong>Not installed</strong>, select it, check the proposed command and choose <strong>Install for me</strong>. Sign in on the target computer or <a href="docs/omtc.html#omtc-llm">configure a model provider</a>. Keep the default to use an existing sign-in.</span></p>
+    <p class="gs-copy"><span class="l-zh">试着发送「读一下 README，告诉我怎么运行测试，先别改文件」。如果出现权限请求，点「查看」核对操作。保持电脑和会话进程运行，就能在另一台已连接的设备上从侧栏<a href="docs/omtn.html#omtn-agent">接回同一段对话</a>。</span><span class="l-en">Try “Read the README and tell me how to run tests without changing files.” Select <strong>Review</strong> on any permission request. Keep the machine and session running to <a href="docs/omtn.html#omtn-agent">resume from the sidebar</a> on another connected device.</span></p>
+    <p class="gs-copy"><span class="l-zh">只想用命令行？新建「终端」会话，输入 <code>whoami</code> 确认目标机器上的用户名。</span><span class="l-en">For a shell, start a <strong>Terminal</strong> session and run <code>whoami</code> to check the remote user name.</span></p>
   </div>
 </section>
 
@@ -254,7 +255,7 @@
     <div class="foot-brand">
       <img class="brand-mark" src="logo-mark.png" alt="" aria-hidden="true">
       <span class="foot-name">oh-my-term</span>
-      <span class="foot-tag"><span class="l-zh">电脑和手机上的远程终端</span><span class="l-en">Remote terminals on desktop and mobile</span></span>
+      <span class="foot-tag"><span class="l-zh">跨设备使用编程助手和终端</span><span class="l-en">Coding agents and terminals across devices</span></span>
     </div>
     <div class="foot-links">
       <a href="index.html"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
