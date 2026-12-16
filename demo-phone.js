@@ -15,12 +15,12 @@
       root.dataset.view = view;
       root.dataset.nativeInput = 'false';
       workspace.modeChanged();
-      for (var session of workspace.sessions.values()) session.screen.terminal.textarea.inputMode = device === 'mobile' ? 'none' : 'text';
+      for (var session of workspace.sessions.values()) if (session.screen) session.screen.terminal.textarea.inputMode = device === 'mobile' ? 'none' : 'text';
     }
     if (theme && theme !== root.dataset.theme) {
       root.dataset.theme = theme;
       document.body.classList.toggle('theme-light', theme === 'light');
-      for (var session of workspace.sessions.values()) session.screen.theme(theme);
+      for (var session of workspace.sessions.values()) session.screen?.theme(theme);
     }
     if (nextLang && nextLang !== lang) window.__setLang(nextLang);
   };
@@ -81,10 +81,15 @@
     isMobile: function () { return root.dataset.device === 'mobile'; },
     canSend: function () { return workspace.visible.length > 0; },
     send: function (seq) { sent.push(seq); workspace.send(seq); },
-    requestFit: function () { for (var id of workspace.visible) workspace.sessions.get(id).screen.resize(); },
+    requestFit: function () { for (var id of workspace.visible) workspace.sessions.get(id).screen?.resize(); },
     syncGeometry: function () {},
     inputSuppressed: function () { return false; },
-    forEachTextarea: function (visit) { for (var id of workspace.visible) visit(workspace.sessions.get(id).screen.terminal.textarea); },
+    forEachTextarea: function (visit) {
+      for (var id of workspace.visible) {
+        var screen = workspace.sessions.get(id).screen;
+        if (screen) visit(screen.terminal.textarea);
+      }
+    },
     focusTerminal: function () {},
     normalFloatingKeyboardMode: function () { return root.dataset.view === 'normal' ? floatingKeyboard : null; },
     isFloatingKeyboard: function () { return root.dataset.view === 'normal' && floatingKeyboard; },
@@ -94,7 +99,7 @@
       window.__omtKb.collapseSoftKeyboard();
       root.dataset.nativeInput = 'true';
       var session = workspace.activeSession;
-      if (session) {
+      if (session?.screen) {
         session.screen.terminal.textarea.inputMode = 'text';
         session.screen.terminal.focus();
       }

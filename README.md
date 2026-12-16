@@ -7,7 +7,7 @@ detected from the browser and switchable in the nav (persisted in `localStorage`
 
 ## Notable
 
-- The homepage opens with a local, simulated Agent session. Switching sessions and reviewing a sample command never invokes an agent or a shell. The six agent icons come from the v5 visual registry.
+- The homepage opens with a 2 × 2 Split View (`demo-phone.html?device=desktop&view=split&agents`). The top panes simulate Codex approval and Claude Code tool activity. The bottom panes accept local sample commands in xterm.js. No real agent or shell runs. The six agent icons come from the v5 visual registry.
 - The terminal demo switches between desktop and mobile, with Normal View and
   Split View on each. Hover with a mouse, tap on a touchscreen, or use the buttons
   with a keyboard. The terminal shares the client's xterm.js 5.5.0 and Fit addon
@@ -26,6 +26,7 @@ detected from the browser and switchable in the nav (persisted in `localStorage`
   python3 tools/build_kb.py --omta <path-to-omta-checkout>/web/src --inject
   ```
 
+- Open `tools/test-home.html` on the local site to check the bilingual layout, full-width copy and mixed panes at desktop and mobile sizes.
 - `test-kb.html` drives the iframe demo headlessly and asserts the full chain
   (expand-by-default, Esc / Ctrl+C through the pointer shim, input rendered by xterm,
   storage isolation, i18n bridge): all 15 checks print PASS.

@@ -41,6 +41,21 @@
   ];
 
   const initial = {
+    tests: () => [
+      ok('$ ') + 'cargo test',
+      info('   Compiling ') + 'api v0.8.2',
+      dim('    Finished test profile in 1.24s'),
+      '',
+      ...testResults,
+      ''
+    ],
+    logs: () => [
+      ok('$ ') + 'tail -n 6 app.log',
+      ...timeline,
+      '11:42:08  ' + ok('INFO') + '  GET /api/items 200',
+      '11:42:09  ' + ok('INFO') + '  GET /ready 200',
+      ''
+    ],
     claude: cols => [
       '\x1b[38;2;215;119;87m ▐\x1b[48;2;0;0;0m▛\x1b[49m███\x1b[48;2;0;0;0m▛\x1b[49m█\x1b[0m  ' + bold('Claude Code') + ' ' + dim('v2.1'),
       '\x1b[38;2;215;119;87m▝▜██████▀\x1b[0m  ' + dim('Opus 4.6 · high effort'),
@@ -79,6 +94,15 @@
     ]
   };
   const compact = {
+    tests: () => [
+      ok('$ ') + 'cargo test', info('Compiling api'), '', 'running 24 tests',
+      'timeout ... ' + ok('ok'), 'retries ... ' + ok('ok'), '', ok('24 passed'), ok('0 failed')
+    ],
+    logs: () => [
+      ok('$ ') + 'tail app.log', '',
+      ok('INFO') + ' API ready', ok('INFO') + ' GET /health', '  200 OK',
+      warn('WARN') + ' Timeout', info('Retrying...'), ok('INFO') + ' 200 OK'
+    ],
     claude: () => [coral('▐▛██▛█') + ' ' + bold('Claude Code') + ' ' + coral('✻ Pondering…')],
     codex: () => [info('>_') + ' ' + bold('OpenAI Codex') + ' ' + ok('✓ 24 passed')],
     antigravity: () => [gblue('▲ Antigravity CLI') + ' ' + ok('✓ 14 passed') + ' ' + warn('● verifying…')]
@@ -133,7 +157,8 @@
       if (!this.viewport.clientWidth || !this.viewport.clientHeight) return;
       const oldCols = this.terminal.cols;
       this.fitAddon.fit();
-      const useCompact = this.terminal.rows <= 5 && !!compact[this.id];
+      const useCompact = !!compact[this.id] && (this.terminal.rows <= 5 ||
+        (this.terminal.cols < 38 && (this.id === 'tests' || this.id === 'logs')));
       if (!this.ready) {
         this.ready = true;
         this.isCompact = useCompact;

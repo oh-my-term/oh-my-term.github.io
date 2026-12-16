@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh" class="lang-zh" data-title-zh="oh-my-term — 在手机和电脑上接着用编程 Agent" data-title-en="oh-my-term — Coding agents on your own machine">
+<html lang="zh" class="lang-zh" data-title-zh="oh-my-term — 换设备，不换会话" data-title-en="oh-my-term — Your agents, wherever you go">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>oh-my-term — 在手机和电脑上接着用编程 Agent</title>
-<meta name="description" content="用 oh-my-term 在自己的电脑上运行 Codex、Claude Code 等编程助手。在手机上接回 Agent 会话、查看工具调用、处理审批，也能使用远程终端。">
-<meta property="og:title" content="oh-my-term — Coding agents on your own machine">
-<meta property="og:description" content="Run Codex or Claude Code on your machine. Review tool calls, approve commands and continue the same conversation from your phone.">
+<title>oh-my-term — 换设备，不换会话</title>
+<meta name="description" content="在笔记本、台式机或云服务器上运行 Agent 和终端会话。用 oh-my-term 在手机、平板和电脑之间无缝续接，支持 Codex、Claude Code 等主流助手。">
+<meta property="og:title" content="oh-my-term — Your agents, wherever you go">
+<meta property="og:description" content="Run agents and terminals on your laptop, desktop or cloud server. Resume the same session from your phone, tablet or computer.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ohmyterm.com/">
 <link rel="canonical" href="https://ohmyterm.com/">
-<meta property="og:image" content="https://ohmyterm.com/assets/og.png?v=5">
+<meta property="og:image" content="https://ohmyterm.com/assets/og.png?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ohmyterm.com/assets/og.png?v=5">
+<meta name="twitter:image" content="https://ohmyterm.com/assets/og.png?v=6">
 <meta name="theme-color" content="#08090d">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -48,7 +48,7 @@
     : r.getAttribute('data-title-en')) || document.title;
 })();
 </script>
-<link rel="stylesheet" href="agent.css">
+<link rel="stylesheet" href="agent.css?v=d17b6e6df5">
 </head>
 <body>
 
@@ -87,55 +87,18 @@
   <div class="wrap lead">
     <div class="pitch">
       <a class="release" href="docs/omtn.html#omtn-agent"><b>v5</b> <span class="l-zh">Agent 会话 · 支持 ACP</span><span class="l-en">Agent sessions via ACP</span> ↗</a>
-      <h1><span class="l-zh">电脑上跑 Agent<br><strong>手机上接着聊</strong></span><span class="l-en">Your coding agents,<br><strong>wherever you go.</strong></span></h1>
-      <p><span class="l-zh">让 Codex、Claude Code 在你的电脑上改代码。出门后，用手机看进度、审批命令、追加指令。</span><span class="l-en">Run Codex or Claude Code on your own machine. Check progress, approve commands and send the next prompt from your phone.</span></p>
+      <h1><span class="l-zh">换设备，<strong>不换会话</strong></span><span class="l-en">Your agents, <strong>wherever you go.</strong></span></h1>
+      <p><span class="l-zh">让 Codex、Claude Code 和终端会话在你的笔记本、台式机或云服务器上运行。关掉应用，任务继续。换到手机、平板或另一台电脑，打开原会话就能接着用。</span><span class="l-en">Run Codex, Claude Code and shell sessions on your laptop, desktop or cloud server. Close the app and your tasks keep running. Pick up the same session on your phone, tablet or another computer.</span></p>
       <div class="actions">
         <a class="btn btn-primary" href="getting-started.html"><span class="l-zh">开启第一个会话</span><span class="l-en">Get started</span> →</a>
         <a class="btn btn-ghost" href="getting-started.html#download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span class="l-zh">下载应用</span><span class="l-en">Download</span></a>
       </div>
-      <small>macOS · Windows · Linux · iOS · Android</small>
+      <small>macOS · Windows · Linux · iOS · iPadOS · Android</small>
     </div>
-    <div class="studio" role="group" aria-label="Interactive sample" data-aria-zh="模拟会话，仅供体验" data-aria-en="Interactive sample">
-      <div class="bar"><i></i><code>workstation &nbsp; / &nbsp; ~/atlas</code><span><span class="l-zh">模拟会话</span><span class="l-en">Sample session</span></span></div>
-      <div class="sessions">
-        <button aria-pressed="true" aria-controls="fix"><svg aria-hidden="true"><use href="assets/agents.svg#codex"/></svg>Codex<i></i></button>
-        <button aria-pressed="false" aria-controls="tests"><svg aria-hidden="true"><use href="assets/agents.svg#claude"/></svg>Claude Code</button>
-        <button aria-pressed="false" aria-controls="shell">&gt;_ <span class="l-zh">终端</span><span class="l-en">Terminal</span></button>
-      </div>
-      <div id="fix" class="thread">
-        <p class="ask"><span class="l-zh">搜索框清空后还显示旧结果，帮我修一下。</span><span class="l-en">Fix the stale results when I clear the search box.</span></p>
-        <b><svg aria-hidden="true"><use href="assets/agents.svg#codex"/></svg>Codex</b>
-        <p><span class="l-zh">空查询直接返回了。我已改成先清空结果，再退出搜索。</span><span class="l-en">The empty query returns early. I changed it to clear the results first.</span></p>
-        <div class="patch"><code>src/search.ts</code> <span>+1</span> <s>−1</s>
-          <code>− if (!query) return;</code><code>+ if (!query) return setResults([]);</code>
-        </div>
-        <div class="review" aria-live="polite">
-          <div class="pending">
-            <p><span class="l-zh">允许运行测试吗？</span><span class="l-en">Allow this test run?</span> <code>npm test -- search</code></p>
-            <button data-choice="yes"><span class="l-zh">允许一次</span><span class="l-en">Allow once</span></button>
-            <button data-choice="no"><span class="l-zh">拒绝</span><span class="l-en">Deny</span></button>
-          </div>
-          <div class="result" hidden>
-            <p id="yes" hidden>✓ <span class="l-zh">测试通过 · 清空搜索框后，结果列表已清空。</span><span class="l-en">Tests passed. Clearing the search now resets the list.</span></p>
-            <p id="no" hidden><span class="l-zh">已拒绝。代码已修改，测试未运行。</span><span class="l-en">Denied. The edit remains untested.</span></p>
-            <button data-choice="reset">↺ <span class="l-zh">再试一次</span><span class="l-en">Try again</span></button>
-          </div>
-        </div>
-      </div>
-      <div id="tests" class="thread" hidden>
-        <p class="ask"><span class="l-zh">给搜索框补一条回归测试。</span><span class="l-en">Add a regression test for search.</span></p>
-        <b><svg aria-hidden="true"><use href="assets/agents.svg#claude"/></svg>Claude Code</b>
-        <p><span class="l-zh">已加上先搜索、再清空输入框的场景。</span><span class="l-en">I added a case that searches, then clears the input.</span></p>
-        <details open><summary><span class="l-zh">查看工具调用</span><span class="l-en">Inspect tool call</span> · search.test.ts</summary>
-          <code>await user.type(input, "atlas");<br>await user.clear(input);<br>expect(results).toBeEmptyDOMElement();</code>
-        </details>
-        <p><span class="l-zh">切回 Codex 查看测试状态。</span><span class="l-en">Switch to Codex to check the test status.</span></p>
-      </div>
-      <div id="shell" class="thread" hidden>
-        <code>~/atlas $ git status --short<br> M src/search.ts<br> M src/search.test.ts<br><br>~/atlas $ git diff --stat<br> src/search.ts &nbsp; | 2 +-<br> src/search.test.ts | 6 ++++++<br><br>~/atlas $ ▋</code>
-        <a href="#terminal-demo"><span class="l-zh">试用交互终端 ↓</span><span class="l-en">Try the interactive terminal ↓</span></a>
-      </div>
-    </div>
+    <figure class="preview">
+      <iframe class="studio" src="demo-phone.html?device=desktop&amp;view=split&amp;agents&amp;v=6e0b9b900c" title="Agent and terminal split view" data-aria-zh="Agent 与终端分屏演示" data-aria-en="Agent and terminal split view"></iframe>
+      <figcaption><span class="l-zh">模拟会话 · 试试审批命令、展开工具调用，或在下方终端输入命令</span><span class="l-en">Sample sessions · Review a command, inspect tools or type in a terminal</span></figcaption>
+    </figure>
   </div>
 </section>
 <div class="wrap roster">
@@ -143,12 +106,12 @@
   <b><svg aria-hidden="true"><use href="assets/agents.svg#codex"/></svg>Codex</b><b><svg aria-hidden="true"><use href="assets/agents.svg#claude"/></svg>Claude Code</b><b><svg aria-hidden="true"><use href="assets/agents.svg#opencode"/></svg>OpenCode</b><b><svg aria-hidden="true"><use href="assets/agents.svg#pi"/></svg>Pi</b><b><svg aria-hidden="true"><use href="assets/agents.svg#qoder"/></svg>Qoder</b><b><svg aria-hidden="true"><use href="assets/agents.svg#antigravity"/></svg>Antigravity</b>
 </div>
 <section class="wrap workflow" id="features">
-  <h2><span class="l-zh">换个设备，继续同一个任务</span><span class="l-en">One conversation across devices</span></h2>
-  <p><span class="l-zh">oh-my-term 通过 ACP（Agent Client Protocol）连接电脑上的编程助手，把回复、工具调用和权限请求分开展示。</span><span class="l-en">With ACP (Agent Client Protocol), oh-my-term shows replies, tool calls and permission requests separately, even on a small screen.</span></p>
+  <h2><span class="l-zh">一个会话，所有设备都能接着用</span><span class="l-en">One session across all your devices</span></h2>
+  <p><span class="l-zh">在电脑上交给 Agent 的任务，出门后可以用手机查看进度、审批命令，回到桌前继续对话。</span><span class="l-en">Start a task at your desk, review a command on your phone and continue the conversation when you get back.</span></p>
   <div class="steps">
-    <a href="docs/omtn.html#omtn-agent-model"><small>01 ↗</small><h3><span class="l-zh">从项目目录开始</span><span class="l-en">Start in your project</span></h3><p><span class="l-zh">选一台电脑、一个工作目录和一个助手。沿用电脑上的登录配置，或选择已经配置好的模型服务。</span><span class="l-en">Choose a machine, folder and agent. Use its existing sign-in or pick a model provider configured on the machine.</span></p></a>
-    <a href="docs/omtn.html#omtn-agent-activity"><small>02 ↗</small><h3><span class="l-zh">只看需要你决定的事</span><span class="l-en">Review pending actions</span></h3><p><span class="l-zh">会话列表里找到「待确认」，打开工具调用，核对命令后允许或拒绝。其他会话可以继续跑。</span><span class="l-en">Look for a pending request, check the command and allow or deny it while other sessions keep running.</span></p></a>
-    <a href="docs/omtn.html#omtn-agent-history"><small>03 ↗</small><h3><span class="l-zh">接着聊，或另试一条路</span><span class="l-en">Resume or fork</span></h3><p><span class="l-zh">从侧栏打开原会话，向上翻看之前的回复。助手支持时，还可以从历史会话创建分支，试试另一种改法。</span><span class="l-en">Reopen the session from the sidebar and scroll back through replies. Where supported, fork a past session to try another approach.</span></p></a>
+    <a href="getting-started.html#pair"><small>01 ↗</small><h3><span class="l-zh">会话留在远端</span><span class="l-en">Run on your own machine</span></h3><p><span class="l-zh">在目标机器上安装 omtc。只要机器和会话进程还在运行，关闭应用或切换网络都不会中断任务。</span><span class="l-en">Install omtc on the host. As long as the host and session process stay up, closing the app or switching networks won’t stop the task.</span></p></a>
+    <a href="getting-started.html#download"><small>02 ↗</small><h3><span class="l-zh">全平台无缝续接</span><span class="l-en">Pick up on any device</span></h3><p><span class="l-zh">用桌面或移动应用（omtn）连接同一台机器，从侧栏打开原会话。之前的对话和终端输出都还在。</span><span class="l-en">Connect to the same host from any desktop or mobile app (omtn). Reopen the session in the sidebar to see your conversation or terminal output.</span></p></a>
+    <a href="docs/omtn.html#omtn-agent"><small>03 ↗</small><h3><span class="l-zh">支持主流 Agent</span><span class="l-en">Use your preferred agent</span></h3><p><span class="l-zh">通过 ACP（Agent Client Protocol）接入 Codex、Claude Code 等助手，沿用远端的登录和模型配置。</span><span class="l-en">Use Codex, Claude Code and other agents via ACP (Agent Client Protocol), with the sign-in and models already set up on the host.</span></p></a>
   </div>
 </section>
 <section class="wrap companion" id="split-view">
@@ -176,7 +139,7 @@
           <button type="button" data-demo-view="normal" aria-pressed="false"><span class="l-zh">普通视图</span><span class="l-en">Normal View</span></button>
         </div>
       </div>
-      <iframe loading="lazy" class="terminal-demo-frame phone-frame" src="demo-phone.html?device=desktop&amp;view=split&amp;v=0d1214496c" title="Interactive oh-my-term terminal demo" width="656" height="398"></iframe>
+      <iframe loading="lazy" class="terminal-demo-frame phone-frame" src="demo-phone.html?device=desktop&amp;view=split&amp;v=6e0b9b900c" title="Interactive oh-my-term terminal demo" width="656" height="398"></iframe>
       <figcaption><span class="l-zh">示例会话 · 可切换窗格、试输入</span><span class="l-en">Sample sessions · Switch panes and try typing</span></figcaption>
     </figure>
 </section>
@@ -255,6 +218,6 @@
 
 <script src="app.js?v=41a2f132f0"></script>
 <script src="home-demo.js?v=cb37c3707f"></script>
-<script src="agent.js"></script>
+<script src="agent.js?v=650b5ea9ed"></script>
 </body>
 </html>

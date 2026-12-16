@@ -56,14 +56,28 @@
         { id: 'laptop', name: 'mac-pro', os: 'macOS', version: 'omtc · arm64' }
       ];
       this.layouts = { desktop: layout(2, 2, true), mobile: layout(1, 4, false) };
+      const mixed = root.dataset.mixed === 'true';
+      if (mixed) {
+        this.layouts.desktop.slots = new Map([
+          ['codex', { col: 0, row: 0 }], ['claude', { col: 1, row: 0 }],
+          ['tests', { col: 0, row: 1 }], ['logs', { col: 1, row: 1 }]
+        ]);
+      }
       this.layouts.mobile.heights[3] = 0.56;
       this.nextSession = 1;
       this.label = $('demoTarget');
-      this.active = 'claude';
+      this.active = mixed ? 'codex' : 'claude';
       this.visible = [];
-      this.addSession('claude', ['Claude Code', 'Claude Code'], 'dev', { activity: 'working' });
-      this.addSession('codex', ['Codex', 'Codex'], 'build', { activity: 'done' });
-      this.addSession('antigravity', ['Antigravity', 'Antigravity'], 'laptop', { activity: 'working' });
+      if (mixed) {
+        this.addSession('codex', 'Codex', 'dev', { agent: true });
+        this.addSession('claude', 'Claude Code', 'dev', { agent: true, activity: 'done' });
+        this.addSession('tests', ['单元测试', 'Tests'], 'build');
+        this.addSession('logs', ['服务日志', 'Logs'], 'dev');
+      } else {
+        this.addSession('claude', ['Claude Code', 'Claude Code'], 'dev', { activity: 'working' });
+        this.addSession('codex', ['Codex', 'Codex'], 'build', { activity: 'done' });
+        this.addSession('antigravity', ['Antigravity', 'Antigravity'], 'laptop', { activity: 'working' });
+      }
       this.bind();
       this.resizeObserver = new ResizeObserver(() => {
         this.updateDividers();
@@ -93,12 +107,26 @@
       this.grid.append(pane);
       const viewport = pane.querySelector('.demo-viewport');
       session.pane = pane;
-      session.screen = new window.DemoTerminal(session, viewport, sequence => {
-        if (this.visible.includes(id)) {
-          if (this.active !== id) this.select(id);
-          this.send(sequence);
-        }
-      });
+      if (session.agent) {
+        pane.classList.add('agent-pane');
+        viewport.append($(id + 'Sample').content.cloneNode(true));
+        viewport.addEventListener('click', event => {
+          const action = event.target.closest('[data-choice]');
+          if (!action) return;
+          const state = action.dataset.choice;
+          viewport.querySelectorAll('[data-state]').forEach(item => {
+            item.hidden = item.dataset.state !== state;
+          });
+          viewport.querySelector('[data-state]:not([hidden]) button').focus({ preventScroll: true });
+        });
+      } else {
+        session.screen = new window.DemoTerminal(session, viewport, sequence => {
+          if (this.visible.includes(id)) {
+            if (this.active !== id) this.select(id);
+            this.send(sequence);
+          }
+        });
+      }
       title.addEventListener('click', () => this.select(id));
       title.addEventListener('pointerup', event => {
         if (event.pointerType === 'touch') this.select(id);
@@ -121,7 +149,8 @@
       pane.querySelectorAll('[data-demo-font]').forEach(control => control.addEventListener('click', () => {
         session.font = Math.min(19, Math.max(9, session.font + Number(control.dataset.demoFont)));
         pane.querySelector('output').textContent = session.font + 'px';
-        session.screen.font(session.font);
+        if (session.agent) viewport.style.fontSize = session.font + 'px';
+        else session.screen.font(session.font);
       }));
       pane.querySelector('[data-pane-action="minimize"]').addEventListener('click', () => this.removePane(id, true));
       pane.querySelector('[data-pane-action="expand"]').addEventListener('click', () => this.expand(id));
@@ -196,6 +225,7 @@
         const selected = session.id === this.active && !session.pane.hidden;
         session.pane.dataset.active = String(selected);
         session.pane.querySelector('.demo-pane-heading').setAttribute('aria-pressed', String(selected));
+        if (session.agent) continue;
         session.screen.terminal.textarea.tabIndex = selected ? 0 : -1;
         session.screen.terminal.textarea.setAttribute('aria-label', tr('终端', 'Terminal') + ' · ' + this.name(session));
       }
@@ -226,7 +256,7 @@
       this.renderSessions();
       this.renderDevices();
       this.updateGridControls();
-      $('demoBroadcast').disabled = !state.slots.size && !state.minimized.size;
+      $('demoBroadcast').disabled = !this.broadcastTargets().length;
       $('demoMinimized').disabled = !state.minimized.size;
       $('demoMinimizedCount').textContent = state.minimized.size;
       this.renderMinimized();
@@ -533,7 +563,7 @@
         antigravity: ['src/relay/drain.rs', 'tests/failover.rs', 'deploy/compose.yml']
       };
       const items = itemsBySession[this.active] || ['src/client.rs', 'tests/retry.rs', 'Cargo.toml'];
-      $('demoFilePath').textContent = this.activeSession.screen.directory;
+      $('demoFilePath').textContent = this.activeSession.screen?.directory || '~/workspace/api';
       $('demoFileList').replaceChildren(...items.map(item => make('li', '', item)));
     }
 
@@ -630,11 +660,16 @@
       $('demoCopyStatus').textContent = '';
     }
 
+    broadcastTargets() {
+      return [...this.layout.slots.keys(), ...this.layout.minimized.keys()]
+        .filter(id => !this.sessions.get(id).agent);
+    }
+
     openBroadcast() {
       const title = $('demoBroadcastText');
       title.value = '';
       title.placeholder = tr('输入要发送的内容', 'Text to send');
-      const targets = [...this.layout.slots.keys(), ...this.layout.minimized.keys()];
+      const targets = this.broadcastTargets();
       $('demoBroadcastTargets').replaceChildren(...targets.map(id => {
         const session = this.sessions.get(id);
         const label = make('label', 'demo-broadcast-target');
@@ -659,7 +694,7 @@
     }
 
     send(sequence) {
-      if (this.visible.length && this.activeSession) this.activeSession.screen.input(sequence);
+      if (this.visible.length && this.activeSession) this.activeSession.screen?.input(sequence);
     }
 
     toast(message) {

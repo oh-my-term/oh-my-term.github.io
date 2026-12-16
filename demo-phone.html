@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="assets/kb.css?v=23c9cff9af">
 <link rel="stylesheet" href="assets/xterm/xterm.css?v=ba8e698566">
-<link rel="stylesheet" href="demo-phone.css?v=49b235fbc2">
+<link rel="stylesheet" href="demo-phone.css?v=1c975d4aae">
 <script>
 /* Storage shim BEFORE any component script: the demo keyboard must not read or
    write the product's real keys (terminal_kb_*, terminal_snippets), and a
@@ -33,6 +33,7 @@
   var query = new URLSearchParams(location.search);
   root.dataset.device = query.get('device') === 'desktop' ? 'desktop' : 'mobile';
   root.dataset.view = query.get('view') === 'split' ? 'split' : 'normal';
+  root.dataset.mixed = String(query.has('agents') && root.dataset.device === 'desktop' && root.dataset.view === 'split');
   var lang = (navigator.language || 'en').toLowerCase().startsWith('zh') ? 'zh' : 'en';
   var theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   try {
@@ -126,6 +127,30 @@
       <ul id="demoFileList"></ul>
     </section>
   </main>
+  <template id="codexSample">
+    <div class="agent-meta"><svg aria-hidden="true"><use href="assets/agents.svg#codex"/></svg><code>~/workspace/api</code><span class="l-zh">问询</span><span class="l-en">Ask</span></div>
+    <p class="agent-ask"><span class="l-zh">给超时重试补个测试。</span><span class="l-en">Test retries.</span></p>
+    <p class="agent-reply"><span class="l-zh">已补上重试成功和次数耗尽两种情况。</span><span class="l-en">Added two retry cases.</span></p>
+    <div class="approval" aria-live="polite">
+      <div data-state="pending">
+        <strong><span class="l-zh">请求工具授权</span><span class="l-en">Approval needed</span></strong>
+        <code>cargo test retry</code>
+        <button data-choice="allowed"><span class="l-zh">允许一次</span><span class="l-en">Allow once</span></button>
+        <button data-choice="denied"><span class="l-zh">拒绝</span><span class="l-en">Deny</span></button>
+      </div>
+      <div data-state="allowed" hidden>✓ <span class="l-zh">两项重试测试均已通过。</span><span class="l-en">Both retry tests passed.</span><br><button data-choice="pending"><span class="l-zh">重新体验</span><span class="l-en">Reset demo</span></button></div>
+      <div data-state="denied" hidden><span class="l-zh">已拒绝，未运行命令。</span><span class="l-en">Denied. Command skipped.</span><br><button data-choice="pending"><span class="l-zh">重新体验</span><span class="l-en">Reset demo</span></button></div>
+    </div>
+  </template>
+  <template id="claudeSample">
+    <div class="agent-meta"><svg aria-hidden="true"><use href="assets/agents.svg#claude"/></svg><code>~/workspace/api</code><span class="l-zh">问询</span><span class="l-en">Ask</span></div>
+    <p class="agent-ask"><span class="l-zh">检查一下重试逻辑。</span><span class="l-en">Review retries.</span></p>
+    <details class="agent-tools">
+      <summary><span class="l-zh">执行过程 · 2 次工具调用</span><span class="l-en">Activity · 2 tool calls</span> ✓</summary>
+      <code>src/client.rs<br>tests/retry.rs</code>
+    </details>
+    <p class="agent-reply"><span class="l-zh">超时后最多重试 3 次。建议只重试幂等请求，避免重复提交。</span><span class="l-en">Up to 3 retries. Only retry idempotent requests to avoid duplicates.</span></p>
+  </template>
   <template id="demoPaneTemplate">
     <section class="demo-pane">
       <header class="demo-pane-header">
@@ -423,8 +448,8 @@
 <script src="assets/kb.js?v=50bd91bad4"></script>
 <script src="assets/xterm/xterm.js?v=5697350a5a"></script>
 <script src="assets/xterm/addon-fit.js?v=4df3789fa7"></script>
-<script src="demo-terminal.js?v=f1034957bb"></script>
-<script src="demo-workspace.js?v=b201ccbbb1"></script>
-<script src="demo-phone.js?v=e130d1a124"></script>
+<script src="demo-terminal.js?v=6ee8ce6633"></script>
+<script src="demo-workspace.js?v=2c9c729140"></script>
+<script src="demo-phone.js?v=b5940bc692"></script>
 </body>
 </html>

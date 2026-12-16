@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Homepage layout checks</title>
+<pre id="report">Checking…</pre>
+<iframe title="Homepage" width="1280" height="900" src="../index.html"></iframe>
+<script>
+const frame = document.querySelector('iframe');
+const report = document.querySelector('#report');
+frame.addEventListener('load', async () => {
+  const doc = frame.contentDocument;
+  const demo = doc.querySelector('.studio').contentDocument;
+  await Promise.all([doc.fonts.ready, demo.fonts.ready]);
+  const failures = [];
+  for (const width of [1280, 390, 320]) {
+    frame.width = width;
+    for (const lang of ['zh', 'en']) {
+      const root = doc.documentElement;
+      root.lang = lang;
+      root.className = 'lang-' + lang;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      function check(ok, message) {
+        if (!ok) failures.push(width + ' ' + lang + ' ' + message);
+      }
+      const intro = doc.querySelector('.workflow > p');
+      check(intro.offsetWidth === doc.querySelector('.steps').offsetWidth, 'intro uses the full row');
+      if (width === 1280) {
+        check(intro.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(intro).lineHeight)), 'intro fits one line');
+      }
+      check(doc.body.scrollWidth <= width, 'page fits the viewport');
+      const panes = [...demo.querySelectorAll('.demo-pane:not([hidden])')];
+      check(panes.length === 4 && new Set(panes.map(p => p.offsetTop)).size === 2 &&
+        new Set(panes.map(p => p.offsetLeft)).size === 2, '2 × 2 grid');
+      check(demo.querySelectorAll('.agent-pane').length === 2 && demo.querySelectorAll('.xterm').length === 2, 'mixed sessions');
+      for (const viewport of demo.querySelectorAll('.agent-pane .demo-viewport')) {
+        check(viewport.scrollHeight <= viewport.clientHeight + 1, 'agent content fits');
+      }
+    }
+  }
+  report.textContent = failures.join('\n') || 'ALL PASS';
+});
+</script>
+</html>
