@@ -48,7 +48,7 @@
     : r.getAttribute('data-title-en')) || document.title;
 })();
 </script>
-<link rel="stylesheet" href="agent.css?v=d17b6e6df5">
+<link rel="stylesheet" href="agent.css?v=81d394e897">
 </head>
 <body>
 
@@ -102,46 +102,95 @@
   </div>
 </section>
 <div class="wrap roster">
-  <small><span class="l-zh">支持的助手</span><span class="l-en">Supported agents</span></small>
+  <small><span class="l-zh">支持的主流助手</span><span class="l-en">Supported agents</span></small>
   <b><svg aria-hidden="true"><use href="assets/agents.svg#codex"/></svg>Codex</b><b><svg aria-hidden="true"><use href="assets/agents.svg#claude"/></svg>Claude Code</b><b><svg aria-hidden="true"><use href="assets/agents.svg#opencode"/></svg>OpenCode</b><b><svg aria-hidden="true"><use href="assets/agents.svg#pi"/></svg>Pi</b><b><svg aria-hidden="true"><use href="assets/agents.svg#qoder"/></svg>Qoder</b><b><svg aria-hidden="true"><use href="assets/agents.svg#antigravity"/></svg>Antigravity</b>
 </div>
 <section class="wrap workflow" id="features">
-  <h2><span class="l-zh">一个会话，所有设备都能接着用</span><span class="l-en">One session across all your devices</span></h2>
-  <p><span class="l-zh">在电脑上交给 Agent 的任务，出门后可以用手机查看进度、审批命令，回到桌前继续对话。</span><span class="l-en">Start a task at your desk, review a command on your phone and continue the conversation when you get back.</span></p>
+  <h2><span class="l-zh">离开电脑，任务还在跑</span><span class="l-en">Your work keeps running when you leave</span></h2>
+  <p><span class="l-zh">只要远端机器和会话进程还在运行，关掉应用或切换网络都不会打断任务。</span><span class="l-en">Close the app or switch networks. Your task continues as long as the host and session stay running.</span></p>
   <div class="steps">
-    <a href="getting-started.html#pair"><small>01 ↗</small><h3><span class="l-zh">会话留在远端</span><span class="l-en">Run on your own machine</span></h3><p><span class="l-zh">在目标机器上安装 omtc。只要机器和会话进程还在运行，关闭应用或切换网络都不会中断任务。</span><span class="l-en">Install omtc on the host. As long as the host and session process stay up, closing the app or switching networks won’t stop the task.</span></p></a>
-    <a href="getting-started.html#download"><small>02 ↗</small><h3><span class="l-zh">全平台无缝续接</span><span class="l-en">Pick up on any device</span></h3><p><span class="l-zh">用桌面或移动应用（omtn）连接同一台机器，从侧栏打开原会话。之前的对话和终端输出都还在。</span><span class="l-en">Connect to the same host from any desktop or mobile app (omtn). Reopen the session in the sidebar to see your conversation or terminal output.</span></p></a>
-    <a href="docs/omtn.html#omtn-agent"><small>03 ↗</small><h3><span class="l-zh">支持主流 Agent</span><span class="l-en">Use your preferred agent</span></h3><p><span class="l-zh">通过 ACP（Agent Client Protocol）接入 Codex、Claude Code 等助手，沿用远端的登录和模型配置。</span><span class="l-en">Use Codex, Claude Code and other agents via ACP (Agent Client Protocol), with the sign-in and models already set up on the host.</span></p></a>
+    <div class="timeline" role="group" aria-label="Session timeline" data-aria-zh="选择时间点查看会话进度" data-aria-en="Explore the session timeline">
+      <button type="button" aria-pressed="false" aria-controls="moment-0"><time>09:12</time><strong><span class="l-zh">电脑上发起任务</span><span class="l-en">Start at your desk</span></strong><span class="story-copy"><span class="l-zh">在云服务器的项目目录里打开 Codex，让它给超时重试逻辑补上测试。</span><span class="l-en">Open Codex in your project on a cloud server and ask it to test timeout retries.</span></span></button>
+      <button type="button" aria-pressed="true" aria-controls="moment-1"><time>09:18</time><strong><span class="l-zh">路上用手机审批</span><span class="l-en">Review on your phone</span></strong><span class="story-copy"><span class="l-zh">关掉桌面应用后，Codex 继续工作。在手机上打开同一会话，核对它要执行的测试命令。</span><span class="l-en">Codex keeps working after you quit the desktop app. Open the same session on your phone to review the test command.</span></span></button>
+      <button type="button" aria-pressed="false" aria-controls="moment-2"><time>09:32</time><strong><span class="l-zh">回到电脑看结果</span><span class="l-en">Check the result back at your desk</span></strong><span class="story-copy"><span class="l-zh">从侧栏打开原会话，查看测试结果和改动的文件。之前的对话还在，可以直接追问。</span><span class="l-en">Reopen the session from the sidebar to see the test results and changed files. Ask a follow-up with the full conversation in view.</span></span></button>
+    </div>
+    <figure class="route" data-moment="1">
+      <svg viewBox="0 0 600 310" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <defs>
+          <pattern id="mesh" width="44" height="24" patternUnits="userSpaceOnUse">
+            <path d="M0 0L44 24M44 0L0 24" stroke="currentColor" opacity=".09" stroke-width="1"/>
+          </pattern>
+          <g id="rack">
+            <path d="M-67 0v22L0 57l67-35V0" fill="var(--bg3)"/>
+            <path d="M-67 0L0-35 67 0 0 35Z" fill="var(--bg1)"/>
+            <path d="M0 35v22M-53 19l22 12m8 4 4 2m37 0 6-3m9-5 6-3m9-5 6-3"/>
+          </g>
+        </defs>
+        <path fill="url(#mesh)" stroke="none" d="M0 0h600v310H0z"/>
+        <g class="paths" stroke-width="3">
+          <path class="desk" d="M109 232l94-51v-32l76-41"/>
+          <path class="pocket" d="M490 232l-94-51v-32l-76-41"/>
+        </g>
+        <g transform="translate(300 56)" stroke="var(--amber)">
+          <use href="#rack" y="58"/><use href="#rack" y="29"/><use href="#rack"/>
+          <path d="M-18-5l10 5-10 5M0 6h15" stroke-width="4"/>
+        </g>
+        <g class="desk" transform="translate(26 147)">
+          <path d="M0 74l91 47 70-37-92-47Z" fill="var(--bg3)"/>
+          <path d="M0 74V-6q0-6 6-3l84 43q4 2 4 7v81Z" fill="var(--bg1)"/>
+          <path d="M0 74l94 48 67-36v5l-67 36L0 79z" fill="var(--bg2)"/>
+          <g transform="translate(9 6) skewY(27)">
+            <rect width="76" height="62" rx="3" fill="var(--bg2)"/>
+            <path d="M0 12h76M18 12v50M6 6h1m4 0h1m4 0h1M6 21h6m-6 8h6m-6 8h6M27 23l5 4-5 4m11 0h9m-20 9h34m-34 8h21"/>
+          </g>
+        </g>
+        <g class="pocket" transform="translate(457 147) skewY(-26)">
+          <rect x="5" y="4" width="71" height="132" rx="11" fill="var(--bg3)"/>
+          <rect width="71" height="132" rx="11" fill="var(--bg1)"/>
+          <path d="M27 9h17M25 123h21"/>
+          <rect x="23" y="23" width="40" height="20" rx="5" fill="var(--bg3)"/>
+          <path d="M31 33h23M10 55h43M10 63h27"/>
+          <rect x="9" y="76" width="53" height="32" rx="6" fill="var(--bg2)"/>
+          <path d="M17 84h27m-26 12 4 4 8-9m12 2 7 7m-7 0 7-7"/>
+        </g>
+        <g fill="currentColor" stroke="none" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="14">
+          <text x="300" y="202">omtc · dev-box</text>
+          <text x="109" y="298">omtn · Desktop</text>
+          <text x="492" y="298">omtn · Mobile</text>
+        </g>
+      </svg>
+      <figcaption aria-live="polite">
+        <div id="moment-0" hidden><span class="l-zh">Codex 正在编辑</span><span class="l-en">Codex is editing</span> <code>tests/retry.rs</code></div>
+        <div id="moment-1"><span class="l-zh">等待确认</span><span class="l-en">Awaiting approval</span> <code>cargo test retry</code></div>
+        <div id="moment-2" hidden><span class="l-zh">测试通过</span><span class="l-en">Tests passed</span> <code>2 passed · 0 failed</code></div>
+      </figcaption>
+    </figure>
   </div>
+  <div class="how"><a class="detail-link" href="docs/overview.html"><span class="l-zh">了解设备端 omtc 和应用 omtn 如何配合</span><span class="l-en">How the host (omtc) and app (omtn) work together</span> →</a></div>
 </section>
-<section class="wrap companion" id="split-view">
-  <div id="mobile">
-    <h2><span class="l-zh">要自己动手？打开终端</span><span class="l-en">Need a shell?</span></h2>
-    <p><span class="l-zh">在同一台机器上开终端，跑测试、看日志。分屏可以同时盯着多个任务，手机软键盘也能输入 Esc 和 Ctrl 组合键。</span><span class="l-en">Open a terminal on the same machine to run tests or tail logs. Watch multiple panes in Split View and use Esc and Ctrl from the touch keyboard.</span></p>
-    <a href="docs/omtn.html#omtn-files"><span class="l-zh">浏览和编辑远端文件</span><span class="l-en">Browse and edit remote files</span> →</a>
-    <a href="docs/omtn.html#omtn-split"><span class="l-zh">分屏指南</span><span class="l-en">Split View guide</span> →</a>
-    <a href="#terminal-demo" data-demo-preset="mobile"><span class="l-zh">试用手机键盘</span><span class="l-en">Try the touch keyboard</span> ↓</a>
-    <div id="product-video"><span class="l-zh">终端分屏演示</span><span class="l-en">Split View video</span><br>
-          <a class="detail-link l-zh" lang="zh" data-promo-video="youtube" href="https://youtu.be/Dau27SOGmJ4" target="_blank" rel="noopener">在 YouTube 观看 ↗</a>
-          <a class="detail-link l-zh" lang="zh" data-promo-video="bilibili" href="https://www.bilibili.com/video/BV1RBkkzvECS/" target="_blank" rel="noopener">在哔哩哔哩观看 ↗</a>
-          <a class="detail-link l-en" lang="en" data-promo-video="youtube" href="https://youtu.be/_-p996xKcQQ" target="_blank" rel="noopener">Watch on YouTube ↗</a>
-          <a class="detail-link l-en" lang="en" data-promo-video="bilibili" href="https://www.bilibili.com/video/BV1vBkkzvEFB/" target="_blank" rel="noopener">Watch on Bilibili ↗</a>
+<section class="agent-guide">
+  <div class="wrap">
+    <p class="sec-eyebrow">ACP · Agent Client Protocol</p>
+    <h2><span class="l-zh">在手机上也能看清 Agent 做了什么</span><span class="l-en">Follow your agent’s work on a small screen</span></h2>
+    <p><span class="l-zh">沿用远端的助手和模型配置。回复、工具调用和权限请求分开展示，长对话也能按需展开。</span><span class="l-en">Keep the agents and model settings on your host. Read replies, expand tool calls and review requests separately.</span></p>
+    <div class="guide-grid">
+      <a href="docs/omtn.html#omtn-agent-prompt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h6l2 2h9v11H3V7zM3 7V4h7l2 3h7v2"/></svg>
+        <h3><span class="l-zh">引用项目文件</span><span class="l-en">Reference project files</span> ↗</h3>
+        <p><span class="l-zh">输入 <kbd>@</kbd> 选择文件，附上截图说明问题。助手还在工作时，可以把下一条要求排进队列。</span><span class="l-en">Type <kbd>@</kbd> to pick a file or attach a screenshot. Queue follow-ups while the agent works.</span></p>
+      </a>
+      <a href="docs/omtn.html#omtn-agent-activity">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6"/></svg>
+        <h3><span class="l-zh">检查工具调用</span><span class="l-en">Inspect tool calls</span> ↗</h3>
+        <p><span class="l-zh">展开执行过程，查看助手读过哪些文件、运行过哪些命令。遇到「待确认」，核对后再允许或拒绝。</span><span class="l-en">Expand the activity to see files read and commands run. Review pending requests before allowing or denying them.</span></p>
+      </a>
+      <a href="docs/omtn.html#omtn-agent-history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 8v8m12-8c0 7-12 2-12 8"/></svg>
+        <h3><span class="l-zh">从历史会话分支</span><span class="l-en">Branch from history</span> ↗</h3>
+        <p><span class="l-zh">想换个思路时，可以从历史对话创建分支，保留原来的方案。此功能需要助手支持。</span><span class="l-en">Try another approach by forking an earlier conversation when the agent supports it. The original stays available.</span></p>
+      </a>
     </div>
   </div>
-    <figure class="terminal-demo reveal d2" id="terminal-demo" data-device="desktop">
-      <div class="demo-switches" hidden>
-        <div class="demo-switch-group" role="group" aria-label="Device" data-label-zh="设备" data-label-en="Device">
-          <button type="button" data-demo-device="desktop" aria-pressed="true"><span class="l-zh">桌面端</span><span class="l-en">Desktop</span></button>
-          <button type="button" data-demo-device="mobile" aria-pressed="false"><span class="l-zh">移动端</span><span class="l-en">Mobile</span></button>
-        </div>
-        <div class="demo-switch-group" role="group" aria-label="View" data-label-zh="视图" data-label-en="View">
-          <button type="button" data-demo-view="split" aria-pressed="true"><span class="l-zh">分屏</span><span class="l-en">Split View</span></button>
-          <button type="button" data-demo-view="normal" aria-pressed="false"><span class="l-zh">普通视图</span><span class="l-en">Normal View</span></button>
-        </div>
-      </div>
-      <iframe loading="lazy" class="terminal-demo-frame phone-frame" src="demo-phone.html?device=desktop&amp;view=split&amp;v=6e0b9b900c" title="Interactive oh-my-term terminal demo" width="656" height="398"></iframe>
-      <figcaption><span class="l-zh">示例会话 · 可切换窗格、试输入</span><span class="l-en">Sample sessions · Switch panes and try typing</span></figcaption>
-    </figure>
 </section>
 <section class="security" id="security">
   <div class="wrap">
@@ -156,8 +205,13 @@
     </p>
 
     <p class="boundary"><span class="l-zh">使用在线模型时，助手会按配置把请求发给模型提供商。</span><span class="l-en">When you use a hosted model, the agent sends requests to its provider according to your configuration.</span></p>
-    <a class="detail-link" href="architecture/trust.html"><span class="l-zh">查看信任链</span><span class="l-en">Explore the trust chain</span> ↗</a>
-    <a class="detail-link" href="docs/overview.html"><span class="l-zh">系统架构</span><span class="l-en">Architecture</span> →</a>
+    <details class="diagram">
+      <summary><span class="l-zh">查看设备身份验证与端到端加密示意图</span><span class="l-en">Explore device trust and encryption</span></summary>
+      <figure class="arch-fig">
+        <iframe class="arch-live" src="architecture/trust.html?theme=dark&amp;embed=1" title="Explore device trust and encryption" loading="lazy" width="1280" height="800"></iframe>
+        <figcaption><a class="arch-link" href="architecture/trust.html" target="_blank" rel="noopener"><span class="l-zh">单独打开英文交互图</span><span class="l-en">Open interactive diagram</span> ↗</a></figcaption>
+      </figure>
+    </details>
   </div>
 </section>
 <section class="deploy" id="deploy">
@@ -188,6 +242,13 @@
         <p><span class="l-zh">需要用账号管理多台设备时，在内网或 VPN 后部署 omts 和 MySQL。<a href="docs/omts.html#deploy">部署指南 →</a></span><span class="l-en">To manage devices through accounts, host omts and MySQL on a private network or behind a VPN. <a href="docs/omts.html#deploy">Deployment guide →</a></span></p>
       </article>
     </div>
+    <details class="diagram">
+      <summary><span class="l-zh">查看自建部署拓扑</span><span class="l-en">Explore the self-hosted deployment</span></summary>
+      <figure class="arch-fig">
+        <iframe class="arch-live" src="architecture/deploy.html?theme=dark&amp;embed=1" title="Explore the self-hosted deployment" loading="lazy" width="1280" height="800"></iframe>
+        <figcaption><a class="arch-link" href="architecture/deploy.html" target="_blank" rel="noopener"><span class="l-zh">单独打开英文交互图</span><span class="l-en">Open interactive diagram</span> ↗</a></figcaption>
+      </figure>
+    </details>
     <div class="actions"><a class="btn btn-primary" href="getting-started.html"><span class="l-zh">连接第一台电脑</span><span class="l-en">Connect your first machine</span> →</a>
       <a class="btn btn-ghost" href="docs/omtn.html#omtn-agent"><span class="l-zh">Agent 会话指南</span><span class="l-en">Agent session guide</span></a></div>
   </div>
@@ -217,7 +278,6 @@
 </footer>
 
 <script src="app.js?v=41a2f132f0"></script>
-<script src="home-demo.js?v=cb37c3707f"></script>
-<script src="agent.js?v=650b5ea9ed"></script>
+<script src="agent.js?v=931028d3ba"></script>
 </body>
 </html>

@@ -8,12 +8,7 @@ detected from the browser and switchable in the nav (persisted in `localStorage`
 ## Notable
 
 - The homepage opens with a 2 × 2 Split View (`demo-phone.html?device=desktop&view=split&agents`). The top panes simulate Codex approval and Claude Code tool activity. The bottom panes accept local sample commands in xterm.js. No real agent or shell runs. The six agent icons come from the v5 visual registry.
-- The terminal demo switches between desktop and mobile, with Normal View and
-  Split View on each. Hover with a mouse, tap on a touchscreen, or use the buttons
-  with a keyboard. The terminal shares the client's xterm.js 5.5.0 and Fit addon
-  (MIT, see `assets/xterm/`). The workspace runs locally with sample devices,
-  sessions, commands and output. Split View supports broadcast, grid sizing,
-  draggable dividers and pane actions.
+- The session timeline follows one sample task between desktop and phone. The split workspace uses xterm.js 5.5.0 and Fit (MIT, see `assets/xterm/`).
 - The mobile demo uses the product's **Soft Keyboard v3** from omta 4.2.106,
   including the Pinyin dictionary and clipboard history. It runs inside the
   same-origin `demo-phone.html` iframe with memory-backed storage and a sample

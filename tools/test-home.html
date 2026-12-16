@@ -22,6 +22,12 @@ frame.addEventListener('load', async () => {
       function check(ok, message) {
         if (!ok) failures.push(width + ' ' + lang + ' ' + message);
       }
+      check(!doc.querySelector('#terminal-demo, #product-video'), 'no duplicate terminal demo');
+      for (const step of doc.querySelectorAll('.timeline button')) {
+        step.click();
+        check(!doc.getElementById(step.getAttribute('aria-controls')).hidden &&
+          doc.querySelectorAll('.route figcaption > div:not([hidden])').length === 1, 'one session milestone');
+      }
       const intro = doc.querySelector('.workflow > p');
       check(intro.offsetWidth === doc.querySelector('.steps').offsetWidth, 'intro uses the full row');
       if (width === 1280) {
