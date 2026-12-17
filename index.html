@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh" class="lang-zh" data-title-zh="oh-my-term — 换设备，不换会话" data-title-en="oh-my-term — Your agents, wherever you go">
+<html lang="zh" class="lang-zh" data-title-zh="Oh My Term — 无论身在何处，会话触手可达" data-title-en="Oh My Term — Your agents, wherever you go">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>oh-my-term — 换设备，不换会话</title>
-<meta name="description" content="在笔记本、台式机或云服务器上运行 Agent 和终端会话。用 oh-my-term 在手机、平板和电脑之间无缝续接，支持 Codex、Claude Code 等主流助手。">
-<meta property="og:title" content="oh-my-term — Your agents, wherever you go">
+<title>Oh My Term — 无论身在何处，会话触手可达</title>
+<meta name="description" content="用 Oh My Term 在手机、平板和电脑上打开同一个会话。Codex、Claude Code 和终端都在你自己的电脑或云服务器上运行。">
+<meta property="og:title" content="Oh My Term — Your agents, wherever you go">
 <meta property="og:description" content="Run agents and terminals on your laptop, desktop or cloud server. Resume the same session from your phone, tablet or computer.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ohmyterm.com/">
 <link rel="canonical" href="https://ohmyterm.com/">
-<meta property="og:image" content="https://ohmyterm.com/assets/og.png?v=6">
+<meta property="og:image" content="https://ohmyterm.com/assets/og.png?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ohmyterm.com/assets/og.png?v=6">
+<meta name="twitter:image" content="https://ohmyterm.com/assets/og.png?v=7">
 <meta name="theme-color" content="#08090d">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -48,16 +48,16 @@
     : r.getAttribute('data-title-en')) || document.title;
 })();
 </script>
-<link rel="stylesheet" href="agent.css?v=81d394e897">
+<link rel="stylesheet" href="agent.css?v=2cd855f232">
 </head>
 <body>
 
 <!-- ============================== NAV ============================== -->
 <header class="nav" id="top">
   <div class="wrap nav-inner">
-    <a class="brand" href="#top" aria-label="oh-my-term">
+    <a class="brand" href="#top" aria-label="Oh My Term">
       <img class="brand-mark" src="logo-mark.png" alt="" aria-hidden="true">
-      <span class="brand-name">oh-my-term</span>
+      <span class="brand-name">Oh My Term</span>
     </a>
     <nav class="nav-links">
       <a class="nav-start nav-cta" href="getting-started.html"><span class="l-zh">开始使用</span><span class="l-en">Get started</span></a>
@@ -86,33 +86,33 @@
 <section class="intro">
   <div class="wrap lead">
     <div class="pitch">
-      <a class="release" href="docs/omtn.html#omtn-agent"><b>v5</b> <span class="l-zh">Agent 会话 · 支持 ACP</span><span class="l-en">Agent sessions via ACP</span> ↗</a>
-      <h1><span class="l-zh">换设备，<strong>不换会话</strong></span><span class="l-en">Your agents, <strong>wherever you go.</strong></span></h1>
-      <p><span class="l-zh">让 Codex、Claude Code 和终端会话在你的笔记本、台式机或云服务器上运行。关掉应用，任务继续。换到手机、平板或另一台电脑，打开原会话就能接着用。</span><span class="l-en">Run Codex, Claude Code and shell sessions on your laptop, desktop or cloud server. Close the app and your tasks keep running. Pick up the same session on your phone, tablet or another computer.</span></p>
+      <div class="pitch-brand"><img src="logo-mark.png" alt="" width="128" height="128">Oh My Term</div>
+      <h1><span class="l-zh">无论身在何处<strong>会话触手可达</strong></span><span class="l-en">Your agents, <strong>wherever you go.</strong></span></h1>
+      <p><span class="l-zh">Codex、Claude Code 和终端都在你的笔记本、台式机或云服务器上运行。换到手机、平板或另一台电脑，打开同一个会话就能接着用。</span><span class="l-en">Run Codex, Claude Code and shell sessions on your laptop, desktop or cloud server. Close the app and your tasks keep running. Pick up the same session on your phone, tablet or another computer.</span></p>
       <div class="actions">
-        <a class="btn btn-primary" href="getting-started.html"><span class="l-zh">开启第一个会话</span><span class="l-en">Get started</span> →</a>
+        <a class="btn btn-primary" href="getting-started.html"><span class="l-zh">连接第一台设备</span><span class="l-en">Get started</span> →</a>
         <a class="btn btn-ghost" href="getting-started.html#download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span class="l-zh">下载应用</span><span class="l-en">Download</span></a>
       </div>
       <small>macOS · Windows · Linux · iOS · iPadOS · Android</small>
     </div>
     <figure class="preview">
       <iframe class="studio" src="demo-phone.html?device=desktop&amp;view=split&amp;agents&amp;v=6e0b9b900c" title="Agent and terminal split view" data-aria-zh="Agent 与终端分屏演示" data-aria-en="Agent and terminal split view"></iframe>
-      <figcaption><span class="l-zh">模拟会话 · 试试审批命令、展开工具调用，或在下方终端输入命令</span><span class="l-en">Sample sessions · Review a command, inspect tools or type in a terminal</span></figcaption>
+      <figcaption><span class="l-zh">交互演示 · 在上方查看和批准操作，在下方终端试试命令</span><span class="l-en">Sample sessions · Review a command, inspect tools or type in a terminal</span></figcaption>
     </figure>
   </div>
 </section>
 <div class="wrap roster">
-  <small><span class="l-zh">支持的主流助手</span><span class="l-en">Supported agents</span></small>
+  <small><span class="l-zh">支持的 Agent</span><span class="l-en">Supported agents</span></small>
   <b><svg aria-hidden="true"><use href="assets/agents.svg#codex"/></svg>Codex</b><b><svg aria-hidden="true"><use href="assets/agents.svg#claude"/></svg>Claude Code</b><b><svg aria-hidden="true"><use href="assets/agents.svg#opencode"/></svg>OpenCode</b><b><svg aria-hidden="true"><use href="assets/agents.svg#pi"/></svg>Pi</b><b><svg aria-hidden="true"><use href="assets/agents.svg#qoder"/></svg>Qoder</b><b><svg aria-hidden="true"><use href="assets/agents.svg#antigravity"/></svg>Antigravity</b>
 </div>
 <section class="wrap workflow" id="features">
-  <h2><span class="l-zh">离开电脑，任务还在跑</span><span class="l-en">Your work keeps running when you leave</span></h2>
-  <p><span class="l-zh">只要远端机器和会话进程还在运行，关掉应用或切换网络都不会打断任务。</span><span class="l-en">Close the app or switch networks. Your task continues as long as the host and session stay running.</span></p>
+  <h2><span class="l-zh">人出门了，任务还在跑</span><span class="l-en">Your work keeps running when you leave</span></h2>
+  <p><span class="l-zh">只要远端电脑和会话还在运行，关掉应用、切换网络都不会打断任务。</span><span class="l-en">Close the app or switch networks. Your task continues as long as the host and session stay running.</span></p>
   <div class="steps">
     <div class="timeline" role="group" aria-label="Session timeline" data-aria-zh="选择时间点查看会话进度" data-aria-en="Explore the session timeline">
-      <button type="button" aria-pressed="false" aria-controls="moment-0"><time>09:12</time><strong><span class="l-zh">电脑上发起任务</span><span class="l-en">Start at your desk</span></strong><span class="story-copy"><span class="l-zh">在云服务器的项目目录里打开 Codex，让它给超时重试逻辑补上测试。</span><span class="l-en">Open Codex in your project on a cloud server and ask it to test timeout retries.</span></span></button>
-      <button type="button" aria-pressed="true" aria-controls="moment-1"><time>09:18</time><strong><span class="l-zh">路上用手机审批</span><span class="l-en">Review on your phone</span></strong><span class="story-copy"><span class="l-zh">关掉桌面应用后，Codex 继续工作。在手机上打开同一会话，核对它要执行的测试命令。</span><span class="l-en">Codex keeps working after you quit the desktop app. Open the same session on your phone to review the test command.</span></span></button>
-      <button type="button" aria-pressed="false" aria-controls="moment-2"><time>09:32</time><strong><span class="l-zh">回到电脑看结果</span><span class="l-en">Check the result back at your desk</span></strong><span class="story-copy"><span class="l-zh">从侧栏打开原会话，查看测试结果和改动的文件。之前的对话还在，可以直接追问。</span><span class="l-en">Reopen the session from the sidebar to see the test results and changed files. Ask a follow-up with the full conversation in view.</span></span></button>
+      <button type="button" aria-pressed="false" aria-controls="moment-0"><time>09:12</time><strong><span class="l-zh">出门前，交给 Codex</span><span class="l-en">Start at your desk</span></strong><span class="story-copy"><span class="l-zh">从电脑连上云服务器，让 Codex 补两条测试，看看请求超时后能不能正常重试。</span><span class="l-en">Open Codex in your project on a cloud server and ask it to test timeout retries.</span></span></button>
+      <button type="button" aria-pressed="true" aria-controls="moment-1"><time>09:18</time><strong><span class="l-zh">路上，打开手机</span><span class="l-en">Review on your phone</span></strong><span class="story-copy"><span class="l-zh">Codex 写好了测试，正等你确认。打开刚才的会话，看过命令后，点「允许一次」。</span><span class="l-en">Codex keeps working after you quit the desktop app. Open the same session on your phone to review the test command.</span></span></button>
+      <button type="button" aria-pressed="false" aria-controls="moment-2"><time>09:32</time><strong><span class="l-zh">回到桌前，看结果</span><span class="l-en">Check the result back at your desk</span></strong><span class="story-copy"><span class="l-zh">两条测试都通过了。打开原来的对话，还可以接着问「如果一直超时呢？」</span><span class="l-en">Reopen the session from the sidebar to see the test results and changed files. Ask a follow-up with the full conversation in view.</span></span></button>
     </div>
     <figure class="route" data-moment="1">
       <svg viewBox="0 0 600 310" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
@@ -171,23 +171,23 @@
 <section class="agent-guide">
   <div class="wrap">
     <p class="sec-eyebrow">ACP · Agent Client Protocol</p>
-    <h2><span class="l-zh">在手机上也能看清 Agent 做了什么</span><span class="l-en">Follow your agent’s work on a small screen</span></h2>
-    <p><span class="l-zh">沿用远端的助手和模型配置。回复、工具调用和权限请求分开展示，长对话也能按需展开。</span><span class="l-en">Keep the agents and model settings on your host. Read replies, expand tool calls and review requests separately.</span></p>
+    <h2><span class="l-zh">Agent 改了什么，手机上一看就知道</span><span class="l-en">Follow your agent’s work on a small screen</span></h2>
+    <p><span class="l-zh">沿用电脑上配置好的助手和模型。先看回复，想了解细节时，再展开它执行过的操作。</span><span class="l-en">Keep the agents and model settings on your host. Read replies, expand tool calls and review requests separately.</span></p>
     <div class="guide-grid">
       <a href="docs/omtn.html#omtn-agent-prompt">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h6l2 2h9v11H3V7zM3 7V4h7l2 3h7v2"/></svg>
         <h3><span class="l-zh">引用项目文件</span><span class="l-en">Reference project files</span> ↗</h3>
-        <p><span class="l-zh">输入 <kbd>@</kbd> 选择文件，附上截图说明问题。助手还在工作时，可以把下一条要求排进队列。</span><span class="l-en">Type <kbd>@</kbd> to pick a file or attach a screenshot. Queue follow-ups while the agent works.</span></p>
+        <p><span class="l-zh">输入 <kbd>@</kbd> 选中项目里的文件，也可以直接附上截图。助手还没忙完，下一条消息可以先排队。</span><span class="l-en">Type <kbd>@</kbd> to pick a file or attach a screenshot. Queue follow-ups while the agent works.</span></p>
       </a>
       <a href="docs/omtn.html#omtn-agent-activity">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6"/></svg>
-        <h3><span class="l-zh">检查工具调用</span><span class="l-en">Inspect tool calls</span> ↗</h3>
-        <p><span class="l-zh">展开执行过程，查看助手读过哪些文件、运行过哪些命令。遇到「待确认」，核对后再允许或拒绝。</span><span class="l-en">Expand the activity to see files read and commands run. Review pending requests before allowing or denying them.</span></p>
+        <h3><span class="l-zh">查看执行过程</span><span class="l-en">Inspect tool calls</span> ↗</h3>
+        <p><span class="l-zh">助手读了哪些文件、跑过哪些命令，都能展开看。遇到「待确认」，由你决定是否放行。</span><span class="l-en">Expand the activity to see files read and commands run. Review pending requests before allowing or denying them.</span></p>
       </a>
       <a href="docs/omtn.html#omtn-agent-history">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 8v8m12-8c0 7-12 2-12 8"/></svg>
-        <h3><span class="l-zh">从历史会话分支</span><span class="l-en">Branch from history</span> ↗</h3>
-        <p><span class="l-zh">想换个思路时，可以从历史对话创建分支，保留原来的方案。此功能需要助手支持。</span><span class="l-en">Try another approach by forking an earlier conversation when the agent supports it. The original stays available.</span></p>
+        <h3><span class="l-zh">保留原对话，另试一种方案</span><span class="l-en">Branch from history</span> ↗</h3>
+        <p><span class="l-zh">如果助手支持会话分支，就能从之前的对话另开一条分支。两种方案可以分别继续。</span><span class="l-en">Try another approach by forking an earlier conversation when the agent supports it. The original stays available.</span></p>
       </a>
     </div>
   </div>
@@ -200,11 +200,11 @@
       <span class="l-en">Verify devices and protect session data</span>
     </h2>
     <p class="sec-sub reveal d2">
-      <span class="l-zh">首次连接时核对目标机器的指纹。连接建立后，终端输入、输出和文件内容都在两端加解密。</span>
+      <span class="l-zh">第一次连接时，请核对远端设备的指纹。连接后，终端输入、输出和传输的文件都经过端到端加密。</span>
       <span class="l-en">Check the target’s fingerprint on the first connection. Both ends encrypt and decrypt terminal input, output and file contents.</span>
     </p>
 
-    <p class="boundary"><span class="l-zh">使用在线模型时，助手会按配置把请求发给模型提供商。</span><span class="l-en">When you use a hosted model, the agent sends requests to its provider according to your configuration.</span></p>
+    <p class="boundary"><span class="l-zh">使用在线模型时，助手仍会向你选择的模型提供商发送请求。</span><span class="l-en">When you use a hosted model, the agent sends requests to its provider according to your configuration.</span></p>
     <details class="diagram">
       <summary><span class="l-zh">查看设备身份验证与端到端加密示意图</span><span class="l-en">Explore device trust and encryption</span></summary>
       <figure class="arch-fig">
@@ -259,7 +259,7 @@
     <div class="foot-brand">
       <img class="brand-mark" src="logo-mark.png" alt="" aria-hidden="true">
       <div>
-        <div class="foot-name">oh-my-term</div>
+        <div class="foot-name">Oh My Term</div>
         <div class="foot-tag"><span class="l-zh">跨设备使用编程助手和终端</span><span class="l-en">Coding agents and terminals across devices</span></div>
       </div>
     </div>

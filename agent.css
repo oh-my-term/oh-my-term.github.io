@@ -18,18 +18,17 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.52fr);
   gap: 3.5%;
 }
-.release {
+.pitch-brand {
   display: inline-flex;
-  gap: 10px;
   align-items: center;
-  color: var(--amber);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
+  gap: .24em;
+  font: 750 clamp(32px, 3.4vw, 44px)/1.1 var(--font-cjk);
+  letter-spacing: -.045em;
 }
-.release b { padding: 3px 8px; border-radius: 6px; background: var(--amber-soft); font: 600 14px var(--font-mono); }
+.pitch-brand img { width: 1.4em; height: 1.4em; }
 .pitch h1 { font: 720 clamp(39px, 4vw, 49px)/1.12 var(--font-cjk); letter-spacing: -.055em; margin: 23px 0; }
 .lang-zh .pitch h1 { font-size: clamp(45px, 5vw, 64px); line-height: 1.25; letter-spacing: -.035em; }
+.lang-zh .pitch strong { display: block; }
 .pitch strong { color: var(--amber); font-weight: inherit; white-space: nowrap; }
 .pitch p, .agent-guide .wrap > p, .workflow > p, .boundary { color: var(--dim); font-size: 18px; line-height: 1.72; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 17px; }
@@ -94,7 +93,7 @@
 .guide-grid svg { width: 30px; color: var(--cyan); }
 .guide-grid h3 { font-size: 18px; margin: 8px 0; }
 .guide-grid p { color: var(--dim); font-size: 15px; }
-.guide-grid a:hover, .release:hover { color: var(--amber); border-color: var(--amber); }
+.guide-grid a:hover { color: var(--amber); border-color: var(--amber); }
 .diagram { border-block: 1px solid var(--line2); margin-top: 24px; }
 .diagram summary { cursor: pointer; padding-block: 15px; color: var(--amber); font-weight: 600; }
 .diagram .arch-fig { margin: 0 0 20px; }

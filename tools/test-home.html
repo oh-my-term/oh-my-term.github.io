@@ -28,6 +28,13 @@ frame.addEventListener('load', async () => {
         check(!doc.getElementById(step.getAttribute('aria-controls')).hidden &&
           doc.querySelectorAll('.route figcaption > div:not([hidden])').length === 1, 'one session milestone');
       }
+      const brand = doc.querySelector('.pitch-brand');
+      check(brand.textContent.trim() === 'Oh My Term' && brand.querySelector('img').naturalWidth, 'brand and logo');
+      if (lang === 'zh') {
+        const title = doc.querySelector('.pitch h1');
+        check(title.innerText === '无论身在何处\n会话触手可达', 'Chinese headline');
+        check(title.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(title).lineHeight) * 2), 'two lines');
+      }
       const intro = doc.querySelector('.workflow > p');
       check(intro.offsetWidth === doc.querySelector('.steps').offsetWidth, 'intro uses the full row');
       if (width === 1280) {
